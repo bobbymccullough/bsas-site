@@ -79,7 +79,9 @@ section{scroll-margin-top:80px}
 .tag-kind{margin-left:0;color:#b9c0d8;border:1px solid var(--line2);font-family:var(--body);font-size:13px;letter-spacing:0}
 
 /* ---------- Hero: showcase ---------- */
-.hero-show{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:#080a16 center/cover no-repeat;border-bottom:1px solid #161a2a}
+.hero-show{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:#080a16;isolation:isolate;border-bottom:1px solid #161a2a}
+.hero-show::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-img) center/cover no-repeat}
+.hero-show.flip::after{transform:scaleX(-1)}
 .hero-show::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,15,.92) 0%,rgba(7,8,15,.55) 45%,rgba(7,8,15,.05) 100%),linear-gradient(0deg,rgba(7,8,15,.9) 0%,transparent 40%)}
 .hero-show .wrap{position:relative;padding-top:80px;padding-bottom:56px;width:100%}
 .hero-show .badge{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}

@@ -81,7 +81,7 @@ def pagehead(eyebrow, h1, lead):
 SKY_SCRIPTS = ["assets/vendor/astronomy.browser.min.js","assets/vendor/satellite.min.js","assets/data/iss-tle.js","assets/data/deep-sky.js","assets/js/sky.js"]
 
 # ---------------- Home ----------------
-home = '''<div id="hero-slot"><section class="hero-show" style="background-image:url('assets/img/photo-of-the-month.jpg')"><div class="wrap"><div class="badge">90 years under Nashville skies</div><h1>The sky has been our meeting place since 1928.</h1><p class="lead">Free public star parties, monthly talks, and a community that will help you find your first galaxy.</p><div class="btns"><a class="btn btn-gold" href="faq.html">Start here: your first night out</a><a class="btn btn-ghost" href="events.html">See upcoming events</a></div></div></section></div>
+home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div class="badge">90 years under Nashville skies</div><h1>The sky has been our meeting place since 1928.</h1><p class="lead">Free public star parties, monthly talks, and a community that will help you find your first galaxy.</p><div class="btns"><a class="btn btn-gold" href="faq.html">Start here: your first night out</a><a class="btn btn-ghost" href="events.html">See upcoming events</a></div></div></section></div>
 
 <section class="band" aria-labelledby="coming-h"><div class="wrap">
   <div class="sec-head"><h2 id="coming-h">Coming up</h2><span class="src" id="coming-src">Club Google Calendar</span></div>

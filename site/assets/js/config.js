@@ -69,7 +69,10 @@ window.BSAS_CONFIG = {
     title: "Tadpole Nebula (IC 410)",
     member: "Test image (photographer credit to come)",
     details: "Glowing hydrogen and oxygen gas in Auriga, about 12,000 light-years away. The two 'tadpoles' near the top right are streamers of gas shaped by the young star cluster inside.",
-    month: "December 2026"
+    month: "December 2026",
+    // true = show the photo mirrored behind the homepage headline, so the main subject sits
+    // to the right of the text. The Photo of the month section always shows it the right way round.
+    flipOnHomepage: true
   },
 
   social: {

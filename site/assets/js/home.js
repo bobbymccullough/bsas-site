@@ -56,7 +56,7 @@
 
   function renderShowcaseHero(next, now) {
     var P = CFG.photoOfTheMonth;
-    var html = '<section class="hero-show" style="background-image:url(\'' + esc(P.image) + '\')" aria-labelledby="hero-title"><div class="wrap">' +
+    var html = '<section class="hero-show' + (P.flipOnHomepage ? " flip" : "") + '" style="--hero-img:url(\'' + esc(new URL(P.image, location.href).href) + '\')" aria-labelledby="hero-title"><div class="wrap">' +
       '<div class="badge">90 years under Nashville skies</div>' +
       '<h1 id="hero-title">The sky has been our meeting place since 1928.</h1>' +
       '<p class="lead">Free public star parties, monthly talks, and a community that will help you find your first galaxy.</p>' +
