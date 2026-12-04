@@ -16,7 +16,7 @@
 
 var SETTINGS = {
   // The club calendar's ID (Google Calendar > Settings for the calendar > Integrate calendar).
-  CALENDAR_ID: "PASTE-CALENDAR-ID-HERE@group.calendar.google.com",
+  CALENDAR_ID: "51bed3853e38a6b5c2a0240b04ed735a3450069217dfe33cad52593610aa6f32@group.calendar.google.com",
 
   // How far ahead to copy events, in days.
   DAYS_AHEAD: 400,

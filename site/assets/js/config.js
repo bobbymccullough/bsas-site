@@ -22,9 +22,9 @@ window.BSAS_CONFIG = {
      If the live calendar can't be reached, the site quietly falls back to the samples
      and says so in small print.                                                         */
   events: {
-    source: "sample",
+    source: "google",
     google: {
-      calendarId: "",          // e.g. "abc123@group.calendar.google.com"
+      calendarId: "51bed3853e38a6b5c2a0240b04ed735a3450069217dfe33cad52593610aa6f32@group.calendar.google.com",
       apiKey: ""               // a browser API key restricted to bsasnashville.com
     },
     icsUrl: "events.ics",
