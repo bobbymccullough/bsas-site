@@ -64,8 +64,8 @@ window.BSAS_CONFIG = {
   // Photo of the month. Swap the image file and these words once a month
   // (or let the nightly job copy them from the shared Drive folder).
   photoOfTheMonth: {
-    image: "assets/img/photo-of-the-month.jpg",
-    imageSmall: "assets/img/photo-of-the-month-small.jpg",
+    image: "assets/img/photo-of-the-month.jpg?v=2026-12a",   // change the letters after v= whenever you swap the photo
+    imageSmall: "assets/img/photo-of-the-month-small.jpg?v=2026-12a",
     title: "Tadpole Nebula (IC 410)",
     member: "Test image (photographer credit to come)",
     details: "Glowing hydrogen and oxygen gas in Auriga, about 12,000 light-years away. The two 'tadpoles' near the top right are streamers of gas shaped by the young star cluster inside.",

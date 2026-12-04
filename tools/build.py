@@ -209,6 +209,18 @@ contact = pagehead("Contact","Get in touch","Questions about star parties, joini
 </div></div></div>
 '''
 page("contact.html","Contact · BSAS","contact.html",contact)
+# Cache-busting: add ?v=<fingerprint> to every CSS/JS/image link, so visitors get the new
+# file as soon as it changes instead of a copy their browser saved up to 10 minutes earlier.
+import hashlib, re
+def _fp(rel):
+    f = OUT / rel
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else None
+for page_file in OUT.glob("*.html"):
+    t = page_file.read_text(encoding="utf-8")
+    t = re.sub(r"""(assets/[\w./-]+\.(?:css|js|jpg|webp|png))(\?v=\w+)?(?=["')])""",
+               lambda m: m.group(1) + (f"?v={_fp(m.group(1))}" if _fp(m.group(1)) else ""), t)
+    page_file.write_text(t, encoding="utf-8")
+
 # Files that tell search engines to stay away while this is a test site.
 (OUT/"robots.txt").write_text("User-agent: *\nDisallow: /\n" if TEST_SITE else "User-agent: *\nAllow: /\n", encoding="utf-8")
 (OUT/"_headers").write_text(("/*\n  X-Robots-Tag: noindex, nofollow\n" if TEST_SITE else "") +
