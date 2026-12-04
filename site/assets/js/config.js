@@ -25,7 +25,7 @@ window.BSAS_CONFIG = {
     source: "google",
     google: {
       calendarId: "51bed3853e38a6b5c2a0240b04ed735a3450069217dfe33cad52593610aa6f32@group.calendar.google.com",
-      apiKey: ""               // a browser API key restricted to bsasnashville.com
+      apiKey: "AIzaSyADOldxES0G3r8Z96plB5WcPu0JcznAayw"   // browser key: only works on BSAS sites, read-only Calendar API
     },
     icsUrl: "events.ics",
     daysAhead: 400
