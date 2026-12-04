@@ -41,7 +41,7 @@ function run(ics, cal, settings = {}) {
     CalendarApp: { getCalendarById: () => cal },
     UrlFetchApp: { fetch: () => ({ getResponseCode: () => 200, getContentText: () => ics }) } };
   vm.createContext(ctx); vm.runInContext(code, ctx);
-  Object.assign(ctx.SETTINGS, settings);
+  Object.assign(ctx.SETTINGS, { DRY_RUN: false }, settings);   // tests never depend on the saved DRY_RUN value
   return { result: ctx.syncNsnEvents(), logs };
 }
 

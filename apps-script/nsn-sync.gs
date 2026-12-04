@@ -35,7 +35,7 @@ var SETTINGS = {
   MAX_DELETES_PER_RUN: 5,
 
   // true = only write to the log what it WOULD do. Use for the first test run.
-  DRY_RUN: true
+  DRY_RUN: false
 };
 
 var TAG_KEY = "nsnEventId";           // invisible label stored on each synced event
