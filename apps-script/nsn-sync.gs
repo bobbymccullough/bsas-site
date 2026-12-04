@@ -59,6 +59,16 @@ function syncNsnEvents() {
   var existing = {};
   cal.getEvents(from, to).forEach(function (ev) {
     var id = ev.getTag(TAG_KEY);
+    if (!id) {
+      // An NSN event without the invisible label, e.g. after the calendar was moved to another
+      // account by export and import. Recognise it by the "NSN event #123" line and adopt it,
+      // so it isn't added a second time.
+      var m = (ev.getDescription() || "").match(/NASA Night Sky Network event #(\d+)/);
+      if (m && !existing[m[1]]) {
+        id = m[1];
+        if (!SETTINGS.DRY_RUN) ev.setTag(TAG_KEY, id);
+      }
+    }
     if (id) existing[id] = ev;
   });
 

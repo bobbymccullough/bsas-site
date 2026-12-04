@@ -113,3 +113,12 @@ assert.equal(parsed[0].start.toISOString(), "2026-12-13T00:30:00.000Z");   // 6:
 assert.equal(parsed[11].start.toISOString(), "2027-07-11T02:00:00.000Z");  // 9:00 pm CDT (summer time)
 assert.equal(parsed[0].location, "Shelby Bottoms Nature Center, 1900 Shelby Bottoms Greenway, Nashville, TN 37206");
 console.log("Real NSN download parsed: " + parsed.length + " events.");
+
+// 11. Calendar moved by export/import (labels lost): NSN events are adopted, not duplicated.
+const moved = fakeCalendar(cal.items.map(e => ({ title: e.title, start: e.start, end: e.end, location: e.location, description: e.description })));
+const countBefore = moved.items.length;
+r = run(feed4, moved).result;
+assert.equal(r.added.length, 0); assert.equal(moved.items.length, countBefore);
+assert.equal(moved.items.find(e => /Shelby/.test(e.title)).tags.nsnEventId, "123456");
+assert.equal(moved.items.find(e => /Shelby/.test(e.title)).title, "ON: Public Star Party at Shelby Bottoms");
+console.log("Moved-calendar check passed.");
