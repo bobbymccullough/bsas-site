@@ -1,0 +1,84 @@
+/* =====================================================================
+   BSAS website settings
+   This is the only file most people will ever need to change.
+   Lines starting with // are notes and are ignored by the browser.
+   ===================================================================== */
+window.BSAS_CONFIG = {
+
+  // Where the club is. Used for Tonight's Sky and ISS passes.
+  site: {
+    name: "Nashville",
+    latitude: 36.1627,
+    longitude: -86.7816,
+    elevationMeters: 150,
+    timeZone: "America/Chicago"
+  },
+
+  /* ---------------- Club events ----------------
+     source can be:
+       "sample"  - the built-in example events in assets/js/sample-events.js (works offline)
+       "google"  - the club's public Google Calendar (needs calendarId and a free Google API key)
+       "ics"     - an .ics calendar file published on the same website (e.g. events.ics)
+     If the live calendar can't be reached, the site quietly falls back to the samples
+     and says so in small print.                                                         */
+  events: {
+    source: "sample",
+    google: {
+      calendarId: "",          // e.g. "abc123@group.calendar.google.com"
+      apiKey: ""               // a browser API key restricted to bsasnashville.com
+    },
+    icsUrl: "events.ics",
+    daysAhead: 400
+  },
+
+  /* ---------------- Sky events this month ----------------
+     "computed" works them out in the visitor's browser (moon phases, solstices, eclipses,
+     planet highlights, plus the major meteor showers).
+     "google" reads the separate "BSAS Sky Events" Google Calendar instead.             */
+  skyEvents: {
+    source: "computed",
+    google: { calendarId: "", apiKey: "" }
+  },
+
+  // Smart switching: the homepage leads with the next-event card when a star party
+  // or meeting is this many days away (or closer). Otherwise it shows the showcase.
+  smartSwitchDays: 3,
+
+  // ISS orbit data. The site tries these in order, then uses the copy saved in
+  // assets/data/iss-tle.js. Passes are only shown if the orbit data is under 14 days old.
+  iss: {
+    tleUrls: [
+      "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE",
+      "https://api.wheretheiss.at/v1/satellites/25544/tles"
+    ],
+    maxTleAgeDays: 14,
+    daysToSearch: 10
+  },
+
+  // Payment links. Replace with the treasurer's real PayPal links.
+  paypal: {
+    donateUrl: "https://www.paypal.com/donate",   // placeholder
+    joinUrl: "join.html"
+  },
+
+  // Photo of the month. Swap the image file and these words once a month
+  // (or let the nightly job copy them from the shared Drive folder).
+  photoOfTheMonth: {
+    image: "assets/img/photo-of-the-month.jpg",
+    imageSmall: "assets/img/photo-of-the-month-small.jpg",
+    title: "Emission nebula (placeholder)",
+    member: "Member name goes here",
+    details: "Placeholder artwork until the first member photo is chosen. The real one will list the telescope, camera and total exposure.",
+    month: "December 2026"
+  },
+
+  social: {
+    facebook: "https://www.facebook.com/bsasnashville",
+    x: "https://x.com/BSASNashville",
+    instagram: "https://www.instagram.com/bsasnashville/",
+    youtube: "https://www.youtube.com/@bsasnashville_astro"
+  },
+
+  contactEmail: "info@bsasnashville.com",
+  mailingAddress: "P.O. Box 150713, Nashville, TN 37215-0713"
+};

@@ -1,0 +1,65 @@
+/* Event detail page: built from the calendar entry plus standard text written once. */
+(function () {
+  "use strict";
+  var B = window.BSAS, esc = B.esc;
+
+  var STAR_PARTY = {
+    expect: ["Members set up telescopes; walk up and take a look", "No tickets or registration needed", "Kids are welcome; keep them close to the scopes in the dark"],
+    bring: ["Warm layers: dress for 20 degrees colder than the forecast", "A red flashlight, if you have one; no white lights near the scopes", "A chair, and binoculars if you own them"]
+  };
+  var MEETING = {
+    expect: ["A talk on an astronomy topic, plus club news", "Time to chat with members about gear and observing", "Visitors are always welcome"],
+    bring: ["Questions about your telescope or what to buy", "Nothing else; just come along"]
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var root = document.getElementById("event-root");
+    var id = B.params.get("id");
+    B.loadEvents().then(function (res) {
+      var ev = id ? res.all.filter(function (e) { return e.id === id; })[0] : res.events[0];
+      if (!ev) { root.innerHTML = "<h1>Event not found</h1><p><a href=\"events.html\">See all events</a></p>"; return; }
+      document.title = ev.title + " · " + B.shortDate(ev.start) + " · BSAS";
+      var std = ev.kind === "meeting" ? MEETING : STAR_PARTY;
+      var cancelled = ev.status === "CANCELLED";
+      var eyebrow = ev.membersOnly ? "Members' night" : ev.kind === "meeting" ? "Member meeting · public welcome" : ev.kind === "observing" ? "Public star party · free, all ages" : "Club event";
+      var map = ev.membersOnly ? "" : B.mapEmbed(ev);
+
+      var html = '<p class="small"><a href="events.html">&larr; All events</a></p><div class="evpage"><div>' +
+        '<div class="eyebrow">' + esc(eyebrow) + "</div><h1 style=\"font-size:clamp(30px,4vw,44px);margin:10px 0 12px\">" + esc(ev.title) + "</h1>" +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' + B.statusBadge(ev, true) + B.sourceTag(ev) + "</div>" +
+        (cancelled ? '<p class="cancel-note">This event is cancelled. Please don\'t make the trip.</p>' : "") +
+        '<dl class="meta"><dt>When</dt><dd>' + esc(B.longDate(ev.start)) + " · " + esc(B.timeRange(ev)) + "</dd><dt>Where</dt><dd>" + esc(ev.location || "To be announced") + "</dd>" +
+        (ev.online ? "<dt>Online</dt><dd>Also on Zoom (link sent to the club Google Group)</dd>" : "") + "</dl>" +
+        (ev.description ? '<p style="white-space:pre-line">' + esc(ev.description) + "</p>" : "") +
+        '<div class="prose"><h2 style="font-size:22px">What to expect</h2><ul>' + std.expect.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        '<h2 style="font-size:22px">What to bring</h2><ul>' + std.bring.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+        (ev.kind === "observing" && !ev.membersOnly ? '<div class="help"><b>Got a new telescope?</b> Bring it and come 30 minutes early. Members will help you set it up and find your first targets.</div>' : "") +
+        "</div><aside class=\"evside\">" +
+        (map ? '<div class="map-box" style="min-height:240px">' + map + '<div class="map-cap">' + esc(B.placeName(ev)) + "</div></div>" : "") +
+        (!cancelled && !ev.membersOnly ? '<a class="btn btn-primary" href="' + esc(B.directionsUrl(ev)) + '" target="_blank" rel="noopener">Get directions</a>' : "") +
+        (!cancelled ? '<a class="btn btn-ghost" href="' + esc(B.googleCalUrl(ev)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
+          '<a class="btn btn-ghost" download="bsas-event.ics" href="' + B.icsDownload(ev) + '">Add to Apple or Outlook calendar</a>' : "") +
+        '<button class="btn btn-ghost" type="button" id="share-btn">Share this event</button>' +
+        '<div class="tsky" id="ev-sky"><h3 style="font-size:18px">Sky that night</h3><p class="loading">Working it out…</p></div>' +
+        "</aside></div>";
+      root.innerHTML = html;
+
+      try {
+        var n = B.sky.night(ev.start);
+        document.getElementById("ev-sky").innerHTML = '<h3 style="font-size:18px">Sky that night <span class="tag-sky">SKY</span></h3>' +
+          '<div class="moonrow">' + B.sky.moonSVG(n.moon.phaseDeg, 44) + "<div><b>" + esc(n.moon.name) + ", " + Math.round(n.moon.lit * 100) + "% lit</b><br>" + esc(n.moon.summary) + "</div></div>" +
+          "<dl>" + B.sky.darknessRows(n, esc) +
+          "<dt>Planets</dt><dd>" + (n.planets.filter(function (p) { return p.first < ev.end; }).map(function (p) { return "<b style=\"color:#fff\">" + esc(p.name) + "</b> " + esc(p.text); }).join("<br>") || "None bright during the event") + "</dd>" +
+          "<dt>Deep sky</dt><dd>" + B.sky.deepSkyHTML(B.sky.deepSky(n, 3), esc) + "</dd></dl>";
+      } catch (e) { console.error(e); }
+
+      document.getElementById("share-btn").addEventListener("click", function () {
+        var data = { title: ev.title, text: ev.title + ", " + B.shortDate(ev.start) + " · BSAS", url: location.href };
+        if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+        var b = this;
+        (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { b.textContent = "Link copied"; })
+          .catch(function () { b.textContent = "Copy the address bar to share"; });
+      });
+    });
+  });
+})();

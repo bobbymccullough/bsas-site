@@ -1,0 +1,40 @@
+/* Events page: every upcoming event, grouped by month, with simple filters. */
+(function () {
+  "use strict";
+  var B = window.BSAS, esc = B.esc;
+  function rowHTML(ev) {
+    var sub = [B.dayName(ev.start) + " " + B.timeRange(ev), B.placeName(ev)].concat(ev.online ? ["also on Zoom"] : []).join(" · ");
+    return '<li class="ev-row' + (ev.status === "CANCELLED" ? " is-cancelled" : "") + '"><div class="date">' + B.monthShort(ev.start) + "<b>" + B.dayNum(ev.start) + "</b></div>" +
+      '<div><a class="title" href="' + esc(B.eventUrl(ev)) + '">' + esc(ev.title) + "</a>" + B.sourceTag(ev) +
+      '<div class="sub">' + esc(sub) + "</div></div>" +
+      '<div class="right">' + (B.statusBadge(ev) || '<span class="tag-kind">' + (ev.kind === "meeting" ? "Meeting" : "Event") + "</span>") + "</div></li>";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var root = document.getElementById("events-all");
+    B.loadEvents().then(function (res) {
+      document.getElementById("events-src").textContent = res.note;
+      function draw(f) {
+        var list = res.events.filter(function (e) {
+          if (f === "all") return true;
+          if (f === "members") return e.membersOnly;
+          return e.kind === f && !e.membersOnly;
+        });
+        if (!list.length) { root.innerHTML = '<p class="muted">No events of this kind on the calendar yet.</p>'; return; }
+        var html = "", month = "";
+        list.forEach(function (e) {
+          var m = B.monthYear(e.start);
+          if (m !== month) { html += (month ? "</ul>" : "") + '<h2 class="month-h">' + esc(m) + '</h2><ul class="ev-list">'; month = m; }
+          html += rowHTML(e);
+        });
+        root.innerHTML = html + "</ul>";
+      }
+      draw("all");
+      document.querySelectorAll(".filters button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".filters button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          draw(b.getAttribute("data-f"));
+        });
+      });
+    });
+  });
+})();

@@ -1,0 +1,196 @@
+/* Homepage: smart switching hero, Coming up, Tonight's Sky, Sky events, ISS. */
+(function () {
+  "use strict";
+  var B = window.BSAS, CFG = window.BSAS_CONFIG, esc = B.esc;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function relDay(ev, now) {
+    var n = B.daysBetween(now, ev.start);
+    if (n <= 0) return ev.kind === "meeting" ? "Today" : "Tonight";
+    if (n === 1) return "Tomorrow";
+    return "In " + n + " days";
+  }
+  function kindLabel(ev) {
+    if (ev.membersOnly) return "Members' night";
+    if (ev.kind === "meeting") return "Member meeting · public welcome";
+    if (ev.kind === "observing") return (/star party/i.test(ev.title) ? "Public star party" : "Public observing") + " · free, all ages";
+    if (ev.kind === "outreach") return "Outreach event";
+    return "Club event";
+  }
+
+  /* ---------- Smart switching ---------- */
+  function pickLayout(events, now) {
+    var forced = B.params.get("layout");
+    var next = events.filter(function (e) { return e.kind !== "other"; })[0];
+    var near = next && B.daysBetween(now, next.start) <= CFG.smartSwitchDays && next.end >= now;
+    if (forced === "event") return { mode: "event", ev: next || events[0], forced: true };
+    if (forced === "showcase") return { mode: "showcase", ev: next, forced: true };
+    return near ? { mode: "event", ev: next } : { mode: "showcase", ev: next };
+  }
+
+  function renderEventHero(ev, now, why) {
+    var cancelled = ev.status === "CANCELLED";
+    var html = '<section class="hero-event" aria-labelledby="next-title"><div class="wrap"><div class="grid">' +
+      '<div class="next-card' + (cancelled ? " is-cancelled" : "") + '">' +
+      '<div class="eyebrow">' + esc(relDay(ev, now)) + " · " + esc(kindLabel(ev)) + "</div>" +
+      '<h1 id="next-title">' + esc(ev.title) + "</h1>" +
+      '<div class="badges">' + B.statusBadge(ev, true) + B.sourceTag(ev) + "</div>" +
+      (cancelled ? '<p class="cancel-note">This event is cancelled. Please don\'t make the trip.</p>' : "") +
+      '<dl class="meta"><dt>When</dt><dd>' + esc(B.longDate(ev.start)) + " · " + esc(B.timeRange(ev)) + "</dd>" +
+      "<dt>Where</dt><dd>" + esc(ev.location || "To be announced") + "</dd>" +
+      (ev.kind === "observing" && !ev.membersOnly ? "<dt>Cost</dt><dd>Free, all ages, no registration</dd>" : "") +
+      (ev.online ? "<dt>Online</dt><dd>Also on Zoom; link in the event details</dd>" : "") +
+      "</dl>" +
+      '<div class="btns">' +
+      (!cancelled && !ev.membersOnly ? '<a class="btn btn-primary" href="' + esc(B.directionsUrl(ev)) + '" target="_blank" rel="noopener">Get directions</a>' : "") +
+      (!cancelled ? '<a class="btn btn-ghost" href="' + esc(B.googleCalUrl(ev)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' : "") +
+      '<a class="btn btn-ghost" href="' + esc(B.eventUrl(ev)) + '">Event details</a>' +
+      "</div></div>";
+    var map = ev.membersOnly ? "" : B.mapEmbed(ev);
+    html += '<div class="map-box">' + (map || '<div style="flex:1;display:grid;place-items:center;color:#8a92ad;padding:20px;text-align:center">' +
+      (ev.membersOnly ? "Members get directions to the dark-sky site by email." : "Map appears here when the place is known.") + "</div>") +
+      '<div class="map-cap">' + esc(B.placeName(ev) || "Location") + "</div></div>";
+    html += "</div>" + (why ? '<p class="mode-note">' + why + "</p>" : "") + "</div></section>";
+    return html;
+  }
+
+  function renderShowcaseHero(next, now) {
+    var P = CFG.photoOfTheMonth;
+    var html = '<section class="hero-show" style="background-image:url(\'' + esc(P.image) + '\')" aria-labelledby="hero-title"><div class="wrap">' +
+      '<div class="badge">90 years under Nashville skies</div>' +
+      '<h1 id="hero-title">The sky has been our meeting place since 1928.</h1>' +
+      '<p class="lead">Free public star parties, monthly talks, and a community that will help you find your first galaxy.</p>' +
+      '<div class="btns"><a class="btn btn-gold" href="faq.html">Start here: your first night out</a>' +
+      '<a class="btn btn-ghost" href="events.html">See upcoming events</a></div></div>' +
+      '<a class="credit" href="#photo">Photo of the month: ' + esc(P.title) + " · " + esc(P.member) + "</a></section>";
+    html += '<div class="wrap"><div class="tiles">' +
+      '<a class="tile" href="#tonight"><span class="k">Tonight\'s sky</span><b id="tile-sky">Working it out…</b><span id="tile-sky-sub"></span><span class="tag-sky">SKY</span></a>';
+    if (next) {
+      html += '<a class="tile" href="' + esc(B.eventUrl(next)) + '"><span class="k">Next ' + (next.kind === "meeting" ? "meeting" : next.kind === "observing" ? "star party" : "event") + "</span><b>" +
+        esc(B.shortDate(next.start)) + "</b>" + esc(B.placeName(next)) + " · " + esc(B.time(next.start)) + " " + B.sourceTag(next) +
+        (next.status ? '<div style="margin-top:8px">' + B.statusBadge(next) + "</div>" : "") + "</a>";
+    }
+    html += '<a class="tile" href="#history"><span class="k">90th anniversary</span><b>Hatch Show poster</b>Limited run of 100 prints, $20 at meetings</a></div></div>';
+    return html;
+  }
+
+  function renderComingUp(events, note) {
+    var list = events.slice(0, 5);
+    if (!list.length) return '<p class="muted">No upcoming events on the calendar yet.</p>';
+    return '<ul class="ev-list">' + list.map(B.eventRow).join("") + "</ul>";
+  }
+
+  B.eventRow = function (ev) {
+    var sub = [B.dayName(ev.start) + " " + B.timeRange(ev), B.placeName(ev)].concat(ev.online ? ["also on Zoom"] : []).join(" · ");
+    return '<li class="ev-row' + (ev.status === "CANCELLED" ? " is-cancelled" : "") + '"><div class="date">' + B.monthShort(ev.start) + "<b>" + B.dayNum(ev.start) + "</b></div>" +
+      '<div><a class="title" href="' + esc(B.eventUrl(ev)) + '">' + esc(ev.title) + "</a>" + B.sourceTag(ev) +
+      '<div class="sub">' + esc(sub) + "</div></div>" +
+      '<div class="right">' + (B.statusBadge(ev) || '<span class="tag-kind">' + (ev.kind === "meeting" ? "Meeting" : "Event") + "</span>") + "</div></li>";
+  };
+
+  /* ---------- Tonight's sky ---------- */
+  function renderTonight(now) {
+    var n = B.sky.night(now);
+    var m = n.moon;
+    var isToday = B.daysBetween(new Date(), now) === 0;
+    $("tonight-when").textContent = isToday ? "Nashville · worked out in your browser" : "Nashville · " + B.shortDate(n.date);
+    $("tsky-body").innerHTML =
+      '<div class="moonrow">' + B.sky.moonSVG(m.phaseDeg, 52) + "<div><b>" + esc(m.name) + ", " + Math.round(m.lit * 100) + "% lit</b><br>" +
+      esc(m.summary) + " · " + esc(m.note) + "</div></div>" +
+      "<dl>" + B.sky.darknessRows(n, esc) +
+      "<dt>Planets</dt><dd>" + (n.planets.length ? n.planets.map(function (p) {
+        return '<span class="planet"><b>' + esc(p.name) + "</b> " + esc(p.text) + "</span>";
+      }).join("") : "No bright planets tonight") + "</dd>" +
+      "<dt>Deep sky</dt><dd>" + (function () { var r = B.sky.deepSky(n, 5); return (r.at ? '<span class="small" style="color:#8d86b8;display:block;margin-bottom:2px">Best around ' + esc(B.time(r.at)) + "</span>" : "") + B.sky.deepSkyHTML(r, esc); })() + "</dd>" +
+      '<dt>ISS</dt><dd id="iss-line"><span class="loading">Checking orbit data…</span></dd></dl>' +
+      '<p class="foot-note">Times are for Nashville.</p>';
+    var tile = $("tile-sky");
+    if (tile) {
+      tile.textContent = m.name + ", " + m.summary.toLowerCase();
+      var p0 = n.planets[0];
+      $("tile-sky-sub").textContent = p0 ? p0.name + " " + p0.text.split(",")[0] : "Sunset " + B.time(n.sunset);
+    }
+  }
+
+  function renderISS(now) {
+    var el = $("iss-line");
+    B.sky.getTLE().then(function (tle) {
+      if (!tle) { el.innerHTML = 'Orbit data unavailable. See <a href="https://spotthestation.nasa.gov/" target="_blank" rel="noopener">NASA Spot the Station</a>.'; return; }
+      var age = B.sky.tleAgeDays(tle, now);
+      if (Math.abs(age) > CFG.iss.maxTleAgeDays) {
+        el.innerHTML = "Pass times need fresh orbit data" + (B.isPreviewDate() ? " for this preview date" : "") +
+          '. See <a href="https://spotthestation.nasa.gov/" target="_blank" rel="noopener">NASA Spot the Station</a>.';
+        return;
+      }
+      // Let the page paint first; the search takes a moment.
+      setTimeout(function () {
+        var passes = B.sky.issPasses(tle, now, CFG.iss.daysToSearch).slice(0, 2);
+        if (!passes.length) { el.textContent = "No visible passes in the next " + CFG.iss.daysToSearch + " days"; return; }
+        el.innerHTML = passes.map(function (p, i) {
+          return (i ? "<br>" : "") + "<b>" + esc(B.shortDate(p.start).replace(/^(\w+), /, "$1 ")) + ", " + esc(B.timeExact(p.start)) + "</b> · " +
+            p.minutes + " min, " + p.from + " to " + p.to + ", " + Math.round(p.maxEl) + "° high" + (p.bright ? " (bright)" : "");
+        }).join("") + (tle.from === "saved copy" ? '<br><span class="small muted">From saved orbit data, ' + Math.round(age) + " days old</span>" : "");
+      }, 30);
+    });
+  }
+
+  /* ---------- Sky events this month ---------- */
+  function renderSkyEvents(now) {
+    var res = B.sky.monthEvents(now);
+    var todayKey = B.dayKey(now);
+    $("skyev-month").textContent = B.monthYear(res.month);
+    $("skyev-list").innerHTML = res.events.filter(function (e) { return !e.minor || e.pair; }).map(function (e) {
+      var k = B.dayKey(e.date);
+      var label = B.monthShort(e.date) + " " + (e.span || B.dayNum(e.date));
+      return '<li class="' + (k < todayKey ? "past" : k === todayKey ? "today" : "") + '"><span class="d">' + esc(label) + "</span><div><span class=\"t\">" +
+        esc(e.title) + '</span><span class="tag-sky">SKY</span><small>' + esc(e.note) + "</small></div></li>";
+    }).join("") || '<li><span class="d"></span><div class="muted">Nothing special this month.</div></li>';
+  }
+
+  /* ---------- Test preview panel ----------
+     Hidden unless the address ends in ?preview (or a ?date= / ?layout= is given),
+     so visitors never see it but testers can still try other days and layouts. */
+  function renderProto(layout) {
+    if (!(B.params.has("preview") || B.params.get("date") || B.params.get("layout"))) return;
+    var cur = { layout: B.params.get("layout") || "", date: B.params.get("date") || "" };
+    function link(k, v, label) {
+      var p = new URLSearchParams(location.search);
+      if (v) p.set(k, v); else p.delete(k);
+      var q = p.toString();
+      return '<a href="index.html' + (q ? "?" + q : "") + '"' + (cur[k] === v ? ' aria-current="true"' : "") + ">" + label + "</a>";
+    }
+    var box = document.createElement("div");
+    box.className = "proto";
+    box.innerHTML = "<details><summary>Test preview</summary><div class=\"body\">" +
+      "<p style=\"margin:0 0 8px\">Showing the <b style=\"color:#fff\">" + (layout.mode === "event" ? "next event" : "dark-sky showcase") + "</b> layout" +
+      (layout.forced ? " (chosen here)" : " (picked automatically from the calendar)") + ".</p>" +
+      '<span class="k">Homepage layout</span><div class="opts">' + link("layout", "", "Automatic") + link("layout", "event", "Next event") + link("layout", "showcase", "Showcase") + "</div>" +
+      '<span class="k">Pretend today is</span><div class="opts">' + link("date", "", "Real today") +
+      link("date", "2026-12-11", "Dec 11 · star party tomorrow") + link("date", "2027-01-08", "Jan 8 · cancelled event") +
+      link("date", "2027-01-23", "Jan 23 · weather check") + "</div>" +
+      '<p class="small" style="margin:0">Only shown on addresses ending in ?preview. Sample dates only make sense with sample events.</p></div></details>';
+    document.body.appendChild(box);
+  }
+
+  /* ---------- Go ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    var now = B.now();
+    var heroSlot = $("hero-slot");
+    // Sky first: it needs no network.
+    try { renderSkyEvents(now); } catch (e) { console.error(e); $("skyev-list").innerHTML = "<li>Sky events could not be worked out.</li>"; }
+
+    B.loadEvents().then(function (res) {
+      var layout = pickLayout(res.events, now);
+      document.body.setAttribute("data-layout", layout.mode);
+      if (layout.mode === "event" && layout.ev) {
+        heroSlot.innerHTML = renderEventHero(layout.ev, now, layout.forced ? "" : "");
+      } else {
+        heroSlot.innerHTML = renderShowcaseHero(layout.ev, now);
+      }
+      $("coming-src").textContent = res.note;
+      $("coming-list").innerHTML = renderComingUp(res.events);
+      try { renderTonight(now); renderISS(now); } catch (e) { console.error(e); $("tsky-body").innerHTML = "<p>Tonight's sky could not be worked out in this browser.</p>"; }
+      renderProto(layout);
+    });
+  });
+})();

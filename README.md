@@ -1,0 +1,59 @@
+# Barnard-Seyfert Astronomical Society website
+
+The new website for the Barnard-Seyfert Astronomical Society (BSAS), Nashville's amateur
+astronomy club since 1928.
+
+It is a plain static website: HTML, CSS and a little JavaScript, with no server, no
+database and no logins. It costs nothing to host and needs almost no upkeep, because
+everything that changes lives somewhere officers already work:
+
+| What changes | Where officers change it | How it reaches the site |
+| --- | --- | --- |
+| Club events, and the ON / WEATHER CHECK / CANCELLED word | The club Google Calendar | Read live by every visitor's browser |
+| Events listed on NASA Night Sky Network (NSN) | NSN, as today | A nightly Google Apps Script copies them into the club calendar |
+| Tonight's sky, ISS passes, sky events | Nobody | Worked out in the visitor's browser |
+| Settings (calendar, PayPal links, photo of the month) | `site/assets/js/config.js` | Published automatically when saved |
+
+## What's in this folder
+
+```
+site/                 The website itself. This folder is what gets published.
+  assets/js/config.js   All the settings, with plain-English notes. Start here.
+apps-script/          The nightly NSN to Google Calendar copy job (runs in the club's Google account)
+tools/build.py        Re-makes the HTML pages from one shared header and footer
+tests/                Automatic checks for the NSN copy job, including a real NSN download
+.github/workflows/    Publishes site/ to GitHub Pages whenever main changes
+SETUP.md              Step-by-step setup: GitHub, Google Calendar, the test address
+```
+
+## Calendar conventions for officers
+
+- Put the status at the start of the event title: `ON: `, `WEATHER CHECK: ` or `CANCELLED: `.
+  The website turns it into a coloured badge. The nightly NSN copy keeps whatever word you set.
+- Events copied from NSN say "From NSN" in the description and show an NSN tag on the site.
+  Change their name, time or place on NSN, not in the calendar; the next night's copy would undo it.
+- Anything you add by hand shows as a club event and is never touched by the copy job.
+
+## Changing the pages
+
+The header and footer are shared by every page, so pages are made by `tools/build.py`
+rather than edited one by one. Edit `tools/build.py`, run `python3 tools/build.py`, and
+commit both the script and the changed files in `site/`.
+
+Small text or setting changes in `config.js` need no build step.
+
+## Test site
+
+While the site lives on its test address, `TEST_SITE = True` in `tools/build.py` keeps it out
+of search engines (a `noindex` tag on every page plus `robots.txt`). On launch day set it to
+`False`, run the build, and commit.
+
+## Checks
+
+`node tests/nsn-sync.test.js` runs the NSN copy job against a pretend calendar. It also runs
+automatically before every publish, so a broken change to the copy job never goes live.
+
+## Credits
+
+Astronomy Engine (MIT licence) and satellite.js (MIT licence) power the sky features.
+Messier data from d3-celestial by Olaf Frohn (BSD-3-Clause licence).

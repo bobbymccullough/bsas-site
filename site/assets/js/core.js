@@ -1,0 +1,284 @@
+/* Shared helpers: dates in Nashville time, the calendar reader, and small UI bits. */
+(function () {
+  "use strict";
+  var CFG = window.BSAS_CONFIG;
+  var TZ = CFG.site.timeZone;
+  var B = (window.BSAS = window.BSAS || {});
+
+  /* ---------- "Now", with a test override (?date=2026-12-11) ---------- */
+  var params = new URLSearchParams(location.search);
+  B.params = params;
+  B.now = function () {
+    var d = params.get("date");
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
+      // Pretend it's 3 pm Nashville time on that day.
+      var p = d.split("-").map(Number);
+      return B.zonedToDate(p[0], p[1], p[2], 15, 0);
+    }
+    return new Date();
+  };
+  B.isPreviewDate = function () { return !!params.get("date"); };
+
+  /* ---------- Time zone helpers ---------- */
+  function tzParts(date) {
+    var f = new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    });
+    var o = {};
+    f.formatToParts(date).forEach(function (p) { o[p.type] = p.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute, s: +o.second };
+  }
+  B.tzParts = tzParts;
+  // A wall-clock time in Nashville -> real Date
+  B.zonedToDate = function (y, m, d, h, mi) {
+    var guess = Date.UTC(y, m - 1, d, h, mi);
+    for (var i = 0; i < 2; i++) {
+      var p = tzParts(new Date(guess));
+      var asUTC = Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi);
+      guess += Date.UTC(y, m - 1, d, h, mi) - asUTC;
+    }
+    return new Date(guess);
+  };
+  B.dayKey = function (date) { var p = tzParts(date); return p.y * 10000 + p.m * 100 + p.d; };
+  B.startOfDay = function (date) { var p = tzParts(date); return B.zonedToDate(p.y, p.m, p.d, 0, 0); };
+  B.daysBetween = function (a, b) {
+    // whole calendar days from a to b, in Nashville
+    var pa = tzParts(a), pb = tzParts(b);
+    return Math.round((Date.UTC(pb.y, pb.m - 1, pb.d) - Date.UTC(pa.y, pa.m - 1, pa.d)) / 864e5);
+  };
+
+  function fmt(date, opts) { return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: TZ }, opts)).format(date); }
+  B.fmt = fmt;
+  B.time = function (date) {
+    if (!date) return "";
+    return fmt(date, { hour: "numeric", minute: "2-digit" }).replace(" AM", " am").replace(" PM", " pm").replace(":00 ", " ");
+  };
+  B.timeExact = function (date) {
+    return fmt(date, { hour: "numeric", minute: "2-digit" }).replace(" AM", " am").replace(" PM", " pm");
+  };
+  B.dayName = function (date) { return fmt(date, { weekday: "short" }); };
+  B.longDate = function (date) { return fmt(date, { weekday: "long", month: "long", day: "numeric" }); };
+  B.shortDate = function (date) { return fmt(date, { weekday: "short", month: "short", day: "numeric" }); };
+  B.monthShort = function (date) { return fmt(date, { month: "short" }).toUpperCase(); };
+  B.dayNum = function (date) { return fmt(date, { day: "numeric" }); };
+  B.monthYear = function (date) { return fmt(date, { month: "long", year: "numeric" }); };
+
+  B.esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  /* ---------- Turning raw calendar entries into club events ---------- */
+  var STATUS_RE = /^\s*(ON|WEATHER CHECK|CANCELL?ED)\s*[:\-–—|]\s*/i;
+  var STATUS_TAIL_RE = /\s*[\[(](ON|WEATHER CHECK|CANCELL?ED)[\])]\s*$/i;
+
+  function normStatus(w) {
+    w = (w || "").toUpperCase();
+    if (w.indexOf("CANCEL") === 0) return "CANCELLED";
+    if (w === "WEATHER CHECK") return "WEATHER CHECK";
+    if (w === "ON") return "ON";
+    return "";
+  }
+
+  function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60); }
+
+  B.normalizeEvent = function (raw) {
+    var title = raw.summary || "Untitled event";
+    var status = "";
+    var m = title.match(STATUS_RE);
+    if (m) { status = normStatus(m[1]); title = title.replace(STATUS_RE, ""); }
+    else if ((m = title.match(STATUS_TAIL_RE))) { status = normStatus(m[1]); title = title.replace(STATUS_TAIL_RE, ""); }
+    var desc = raw.description || "";
+    // Google Calendar descriptions can contain simple HTML
+    desc = desc.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
+    var fromNSN = /\bfrom nsn\b|\bnsn event\b|nightsky\.jpl\.nasa\.gov/i.test(desc);
+    var cleanDesc = desc.split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); }).join("\n").trim();
+
+    var allDay = !!(raw.start && raw.start.date && !raw.start.dateTime);
+    var start, end;
+    if (allDay) {
+      var a = raw.start.date.split("-").map(Number);
+      start = B.zonedToDate(a[0], a[1], a[2], 0, 0);
+      end = start;
+    } else {
+      start = new Date(raw.start.dateTime);
+      end = raw.end && raw.end.dateTime ? new Date(raw.end.dateTime) : start;
+    }
+
+    var low = (title + " " + cleanDesc).toLowerCase();
+    var kind = /meeting/.test(low) ? "meeting"
+      : /star party|sidewalk|observ|dark-sky|dark sky|telescope night/.test(low) ? "observing"
+      : /outreach|school|library|scout/.test(low) ? "outreach" : "other";
+    var membersOnly = /members only|members' |member night/i.test(title + " " + cleanDesc) && kind !== "meeting";
+
+    var p = tzParts(start);
+    var id = raw.id && /^[a-z0-9-]+$/i.test(raw.id) ? raw.id
+      : slugify(title) + "-" + p.y + "-" + String(p.m).padStart(2, "0") + "-" + String(p.d).padStart(2, "0");
+
+    return {
+      id: id, title: title, status: status, description: cleanDesc, location: raw.location || "",
+      start: start, end: end, allDay: allDay, source: fromNSN ? "NSN" : "CLUB",
+      kind: kind, weatherDependent: kind === "observing" || kind === "outreach", membersOnly: membersOnly,
+      online: /zoom/i.test(cleanDesc)
+    };
+  };
+
+  /* ---------- Reading the calendar ---------- */
+  function googleUrl(g, now, days) {
+    var timeMin = B.startOfDay(now).toISOString();
+    var timeMax = new Date(now.getTime() + days * 864e5).toISOString();
+    return "https://www.googleapis.com/calendar/v3/calendars/" + encodeURIComponent(g.calendarId) +
+      "/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=" + encodeURIComponent(timeMin) +
+      "&timeMax=" + encodeURIComponent(timeMax) + "&key=" + encodeURIComponent(g.apiKey);
+  }
+
+  // Minimal iCalendar (.ics) reader: enough for Google Calendar and NSN downloads.
+  B.parseICS = function (text) {
+    var lines = text.replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "").split(/\r?\n/);
+    var out = [], cur = null;
+    function icsDate(val, params) {
+      var m = val.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+      if (!m) return null;
+      if (!m[4]) return { date: m[1] + "-" + m[2] + "-" + m[3] };
+      if (m[7]) return { dateTime: new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0))).toISOString() };
+      // Floating or TZID time: treat as Nashville local time (NSN uses floating local times)
+      return { dateTime: B.zonedToDate(+m[1], +m[2], +m[3], +m[4], +m[5]).toISOString() };
+    }
+    function unesc(v) { return v.replace(/\\n/gi, "\n").replace(/\\([,;\\])/g, "$1"); }
+    lines.forEach(function (line) {
+      if (line === "BEGIN:VEVENT") { cur = {}; return; }
+      if (line === "END:VEVENT") { if (cur && cur.start) out.push(cur); cur = null; return; }
+      if (!cur) return;
+      var i = line.indexOf(":"); if (i < 0) return;
+      var left = line.slice(0, i), val = line.slice(i + 1);
+      var name = left.split(";")[0].toUpperCase();
+      if (name === "UID") cur.uid = val;
+      else if (name === "SUMMARY") cur.summary = unesc(val);
+      else if (name === "DESCRIPTION") cur.description = unesc(val);
+      else if (name === "LOCATION") cur.location = unesc(val);
+      else if (name === "DTSTART") cur.start = icsDate(val, left);
+      else if (name === "DTEND") cur.end = icsDate(val, left);
+      else if (name === "STATUS" && /CANCELLED/i.test(val)) cur.cancelled = true;
+    });
+    return out.map(function (e) {
+      if (e.cancelled && !STATUS_RE.test(e.summary || "")) e.summary = "CANCELLED: " + (e.summary || "");
+      return e;
+    });
+  };
+
+  function loadRaw(conf, now) {
+    var days = conf.daysAhead || 400;
+    if (conf.source === "google" && conf.google && conf.google.calendarId && conf.google.apiKey) {
+      return fetch(googleUrl(conf.google, now, days)).then(function (r) {
+        if (!r.ok) throw new Error("Google Calendar " + r.status);
+        return r.json();
+      }).then(function (j) { return { items: j.items || [], live: true }; });
+    }
+    if (conf.source === "ics" && conf.icsUrl) {
+      return fetch(conf.icsUrl).then(function (r) {
+        if (!r.ok) throw new Error("ICS " + r.status);
+        return r.text();
+      }).then(function (t) { return { items: B.parseICS(t), live: true }; });
+    }
+    return Promise.resolve({ items: window.BSAS_SAMPLE_EVENTS || [], live: false });
+  }
+
+  // Returns { events: [...upcoming, sorted], all: [...], live: bool, note: string }
+  B.loadEvents = function () {
+    var now = B.now();
+    var conf = CFG.events;
+    return loadRaw(conf, now).catch(function (err) {
+      // On the real site, never show made-up events: show none and say so.
+      console.warn("Calendar unavailable:", err);
+      return { items: [], live: false, failed: true };
+    }).then(function (res) {
+      var all = res.items.map(B.normalizeEvent).sort(function (a, b) { return a.start - b.start; });
+      var cutoff = B.startOfDay(now);
+      var upcoming = all.filter(function (e) { return e.end >= now || e.start >= cutoff; });
+      var note = res.live ? "Live from the club Google Calendar · NSN events synced nightly"
+        : res.failed ? "The club calendar could not be reached just now. Please try again in a few minutes."
+        : "Sample events · will read the club Google Calendar";
+      return { events: upcoming, all: all, live: res.live, note: note };
+    });
+  };
+
+  /* ---------- Small shared renderers ---------- */
+  B.statusBadge = function (ev, long) {
+    if (ev.status === "ON") return '<span class="status go">' + (long ? "ON · from the club calendar" : "ON") + "</span>";
+    if (ev.status === "WEATHER CHECK") return '<span class="status watch">WEATHER CHECK' + (long ? " · decision by 3 pm" : "") + "</span>";
+    if (ev.status === "CANCELLED") return '<span class="status off">CANCELLED</span>';
+    if (ev.weatherDependent) return '<span class="status pending">' + (long ? "Status posted by 3 pm on the day" : "Status by 3 pm") + "</span>";
+    return "";
+  };
+  B.sourceTag = function (ev) {
+    return ev.source === "NSN" ? '<span class="tag-nsn" title="Also listed on NASA Night Sky Network">NSN</span>'
+      : '<span class="tag-club" title="Club calendar event">CLUB</span>';
+  };
+  B.timeRange = function (ev) {
+    if (ev.allDay) return "All day";
+    var s = B.time(ev.start), e = B.time(ev.end);
+    if (+ev.end === +ev.start) return s;
+    var sameHalf = (s.slice(-2) === e.slice(-2));
+    return (sameHalf ? s.replace(/ (am|pm)$/, "") : s) + " to " + e;
+  };
+  B.eventUrl = function (ev) {
+    var u = "event.html?id=" + encodeURIComponent(ev.id);
+    if (B.params.get("date")) u += "&date=" + B.params.get("date");
+    return u;
+  };
+  B.placeName = function (ev) { return (ev.location || "").split(",")[0]; };
+  B.directionsUrl = function (ev) {
+    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(ev.location);
+  };
+  function gcalDate(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+  B.googleCalUrl = function (ev) {
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.title) +
+      "&dates=" + gcalDate(ev.start) + "/" + gcalDate(ev.end) + "&location=" + encodeURIComponent(ev.location) +
+      "&details=" + encodeURIComponent(ev.description + "\n\nBarnard-Seyfert Astronomical Society · bsasnashville.com");
+  };
+  B.icsDownload = function (ev) {
+    var esc = function (s) { return String(s).replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n"); };
+    var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BSAS//Website//EN", "BEGIN:VEVENT",
+      "UID:" + ev.id + "@bsasnashville.com", "DTSTAMP:" + gcalDate(new Date()),
+      "DTSTART:" + gcalDate(ev.start), "DTEND:" + gcalDate(ev.end),
+      "SUMMARY:" + esc(ev.title), "LOCATION:" + esc(ev.location), "DESCRIPTION:" + esc(ev.description),
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
+  };
+  // Small OpenStreetMap embed; geocoding is not free, so known places are listed here.
+  B.PLACES = {
+    "Shelby Bottoms Nature Center": [36.1661, -86.7249],
+    "Warner Park Nature Center": [36.0607, -86.9060],
+    "Centennial Park": [36.1498, -86.8141]
+  };
+  B.mapEmbed = function (ev) {
+    var ll = B.PLACES[B.placeName(ev)];
+    if (!ll) return "";
+    var d = 0.012;
+    var bbox = [ll[1] - d * 1.6, ll[0] - d, ll[1] + d * 1.6, ll[0] + d].join(",");
+    return '<iframe class="map-frame" title="Map of ' + B.esc(B.placeName(ev)) + '" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' +
+      bbox + "&layer=mapnik&marker=" + ll[0] + "," + ll[1] + '"></iframe>';
+  };
+
+  /* ---------- Mobile menu ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.querySelector(".menu-btn");
+    var nav = document.getElementById("site-nav");
+    if (btn && nav) btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    // Carry a test preview date (?date=YYYY-MM-DD) across internal links
+    var d = B.params.get("date");
+    if (d) document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
+      var h = a.getAttribute("href");
+      if (/^https?:/.test(h)) return;
+      var parts = h.split("#");
+      a.setAttribute("href", parts[0] + (parts[0].indexOf("?") > -1 ? "&" : "?") + "date=" + d + (parts[1] ? "#" + parts[1] : ""));
+    });
+    document.querySelectorAll("[data-paypal-donate]").forEach(function (a) { a.href = CFG.paypal.donateUrl; });
+    var y = document.getElementById("year"); if (y) y.textContent = B.tzParts(B.now()).y;
+  });
+})();
