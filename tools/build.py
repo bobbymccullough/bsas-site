@@ -102,7 +102,7 @@ home = '''<div id="hero-slot"><section class="hero-show" style="background-image
 
 <section class="band" id="photo" aria-labelledby="photo-h"><div class="wrap">
   <div class="potm">
-    <figure><img id="potm-img" src="assets/img/photo-of-the-month-small.jpg" alt="Photo of the month: a glowing pink and violet nebula among stars (placeholder artwork)" width="960" height="540" loading="lazy"></figure>
+    <figure><img id="potm-img" src="assets/img/photo-of-the-month-small.jpg" alt="Photo of the month" width="960" height="568" loading="lazy"></figure>
     <div><div class="eyebrow" id="potm-month">Photo of the month</div><h2 id="photo-h">Photo of the month</h2><p class="muted" id="potm-text"></p><p><a href="contact.html">Share your astrophoto for a future month &rarr;</a></p></div>
   </div>
 </div></section>
@@ -113,7 +113,7 @@ home = '''<div id="hero-slot"><section class="hero-show" style="background-image
   <p class="small muted" style="margin-top:12px">Milestones marked sample are for the club historian to fill in.</p>
 </div></section>
 <script>
-document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoOfTheMonth;document.getElementById("potm-img").src=P.imageSmall;document.getElementById("photo-h").textContent=P.title;document.getElementById("potm-month").textContent="Photo of the month · "+P.month;document.getElementById("potm-text").textContent="By "+P.member+". "+P.details;});
+document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoOfTheMonth;var I=document.getElementById("potm-img");I.src=P.imageSmall;I.alt="Photo of the month: "+P.title;document.getElementById("photo-h").textContent=P.title;document.getElementById("potm-month").textContent="Photo of the month · "+P.month;document.getElementById("potm-text").textContent="By "+P.member+". "+P.details;});
 </script>
 '''
 page("index.html","Barnard-Seyfert Astronomical Society · Nashville amateur astronomy since 1928","index.html",home, SKY_SCRIPTS+["assets/js/home.js"])
