@@ -35,7 +35,7 @@ def head(title, active, desc="Barnard-Seyfert Astronomical Society: Nashville's 
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-  <a class="logo" href="index.html">{LOGO}<b>BSAS</b><em>Barnard-Seyfert Astronomical Society · since 1928</em></a>
+  <a class="logo" href="index.html">{LOGO}<span class="logo-text"><b>Barnard-Seyfert Astronomical Society</b><em>Nashville · since 1928</em></span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
   <nav id="site-nav" aria-label="Main">{links}<a class="join-link" href="join.html"{" aria-current=\"page\"" if active=="join.html" else ""}>Join</a></nav>
 </div></header>
