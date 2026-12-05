@@ -96,7 +96,7 @@ window.BSAS_CONFIG = {
      (apps-script/members-signin.gs, set up as in SETUP.md "Members sign-in").
      Paste its web app URL here (it ends in /exec). Leave "" to show "coming soon".   */
   members: {
-    scriptUrl: ""
+    scriptUrl: "https://script.google.com/macros/s/AKfycbyROXPlTJfAMyCdffRmhwBtQZhXsQ0VP8IDQTqB9MqX43BnYqtJsc3YbmQ5oY9olPtR/exec"
   },
 
   /* ---------------- For officers page (admin.html) ----------------
