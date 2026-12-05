@@ -219,9 +219,21 @@ clearsky = pagehead("Will it be clear?","Clear Sky Chart","The astronomer's fore
 <p>Click the chart for the full key and the forecast details. Charts are made by Attilla Danko at <a href="https://www.cleardarksky.com/" target="_blank" rel="noopener">ClearDarkSky.com</a> from Canadian Meteorological Centre forecasts.</p>
 <p><a href="events.html">See upcoming star parties &rarr;</a></p>
 </div>
+<section class="band-in" aria-labelledby="now-h">
+  <div class="sec-head"><h2 id="now-h">Right now: <span id="now-where">Nashville</span></h2>
+    <span class="btns"><button class="btn btn-ghost" id="use-loc" type="button">Use my location</button><button class="btn btn-ghost" id="use-home" type="button" hidden>Back to Nashville</button></span></div>
+  <p class="small muted" id="loc-note" role="status" aria-live="polite"></p>
+  <div class="card" id="now-body"><p class="loading">Checking the sky…</p></div>
+</section>
+<section class="band-in" aria-labelledby="lp-h">
+  <h2 id="lp-h">How dark is the sky there?</h2>
+  <p class="muted">Light pollution from the 2025 atlas: black and blue are dark skies (about Bortle 1-3), green and yellow are rural to suburban, orange to white are city skies. Zoom out to find darker places to observe.</p>
+  <div id="lp-map" class="lp-map" role="region" aria-label="Light pollution map"></div>
+  <p class="small"><a href="https://djlorenz.github.io/astronomy/lp/colors.html" target="_blank" rel="noopener">What the colors mean</a> · <a id="lp-full" href="https://www.lightpollutionmap.info/" target="_blank" rel="noopener">Open a bigger light pollution map</a></p>
+</section>
 </div></div>
 '''
-page("clearsky.html","Clear Sky Chart · BSAS","clearsky.html",clearsky)
+page("clearsky.html","Clear Sky Chart · BSAS","clearsky.html",'<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">\n'+clearsky,scripts=["assets/vendor/leaflet/leaflet.js","assets/js/skynow.js"])
 
 # ---------------- Join ----------------
 join = pagehead("Join and support","Join BSAS","Members keep star parties free for everyone, and get a lot back.") + '''<div class="content"><div class="wrap"><div class="prose">
