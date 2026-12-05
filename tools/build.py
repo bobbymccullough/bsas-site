@@ -206,19 +206,37 @@ page("live.html","Watch the meeting live · BSAS","live.html",live,["assets/js/l
      desc="Watch the Barnard-Seyfert Astronomical Society's monthly meeting live, streamed on YouTube.")
 
 # ---------------- FAQ ----------------
-faq_items = [
- ("Is it free?","Yes. Public star parties and monthly meetings are always free, with no tickets or registration."),
- ("Can I bring my kids?","Please do. Star parties are family events. Keep little ones close to the telescopes and away from tripod legs in the dark."),
- ("What if it's cloudy?","Check the event's status on our <a href=\"events.html\">events page</a> after 3 pm on the day. ON means we're set up; WEATHER CHECK means we're watching the sky; CANCELLED means please stay home."),
- ("Do I need a telescope?","No. Members bring theirs and are happy to share the view. If you have binoculars, bring them."),
- ("I just got a telescope. Can you help?","Yes. Bring it to a public star party about 30 minutes early and a member will help you set it up and find your first targets."),
- ("What should I bring?","Warm layers (it feels about 20 degrees colder than the forecast once you stand still), a chair, and a red flashlight if you have one. Please don't use white lights near the telescopes."),
- ("Where are star parties held?","Usually at Shelby Bottoms Nature Center in East Nashville, Warner Park, or Bells Bend Outdoor Center. At Shelby Bottoms, park in the Nature Center lot; the telescopes are in the field behind the building. Each event's page has the address and directions."),
- ("When and where are the meetings?","Unless the calendar says otherwise, BSAS meets on the third Wednesday of each month at Warner Park Nature Center, 7311 Highway 100. Meetings are also streamed on Zoom for members and on YouTube. You don't have to be a member to come."),
- ("How do I join?","Membership is $25 a year for an individual, $35 for a family, $20 for seniors and $15 for students. See the <a href=\"join.html\">Join page</a> for how to pay."),
+# Each item: (question, one-line summary shown straight away, fuller answer shown on click).
+faq_groups = [
+ ("Coming to a star party", [
+  ("Is it free?", "Yes, always: no tickets, no registration.",
+   "Public star parties and monthly meetings are free and open to everyone. Donations help keep it that way, but nobody is ever asked to pay at the field."),
+  ("Can I bring my kids?", "Please do. Star parties are family events.",
+   "Children love the moon and Saturn's rings. In the dark, keep little ones close to you and away from tripod legs and cables, and let them look first."),
+  ("What if it's cloudy?", "Check the event's status after 3 pm on the day.",
+   "Each star party gets a word by 3 pm: <span class=\"status go\">ON</span> means we're set up, <span class=\"status watch\">WEATHER CHECK</span> means we're watching the sky, <span class=\"status off\">CANCELLED</span> means please stay home. See the <a href=\"events.html\">events page</a> or the <a href=\"clearsky.html\">Clear Sky Chart</a>."),
+  ("What should I bring?", "Warm layers, a chair, and a red light if you have one.",
+   "It feels about 20 degrees colder than the forecast once you stand still. A red flashlight (or red cellophane over a white one) keeps everyone's night vision; please don't use white lights or phone screens on full brightness near the telescopes."),
+  ("Where are star parties held?", "Usually Shelby Bottoms, Warner Park or Bells Bend.",
+   "At Shelby Bottoms Nature Center in East Nashville, park in the Nature Center lot; the telescopes are in the field behind the building. Each event's page has the address, a map and directions."),
+ ]),
+ ("Telescopes", [
+  ("Do I need a telescope?", "No. Members share the view through theirs.",
+   "Just come and look. If you have binoculars, bring them: they show the moon, star clusters and the Milky Way beautifully."),
+  ("I just got a telescope. Can you help?", "Yes. Bring it to a star party 30 minutes early.",
+   "A member will help you set it up, line up the finder, and find your first targets. Bring the manual and all the small parts if you can."),
+  ("Can I borrow a telescope?", "Members can, from the club's loaner collection.",
+   "It's a good way to try one before you buy. See <a href=\"loaners.html\">Loaner equipment</a>."),
+ ]),
+ ("Meetings and membership", [
+  ("When and where are the meetings?", "Third Wednesday of the month, Warner Park Nature Center.",
+   "Unless the calendar says otherwise, at Warner Park Nature Center, 7311 Highway 100. Meetings are also streamed on Zoom for members and on YouTube, and you don't have to be a member to come."),
+  ("How do I join?", "From $15 a year; see the Join page.",
+   "Membership is $25 a year for an individual, $35 for a family, $20 for seniors and $15 for students. The <a href=\"join.html\">Join page</a> explains how to pay."),
+ ]),
 ]
-faq = pagehead("FAQ","Questions newcomers ask","Short answers to what people ask most before their first night out.") + '<div class="content"><div class="wrap"><div class="prose faq">' + \
-  "".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(faq_items)) + \
+faq = pagehead("FAQ","Questions newcomers ask","Short answers to what people ask most before their first night out. Click a question for more.") + '<div class="content"><div class="wrap"><div class="prose faq">' + \
+  "".join(f'<h2 class="faq-h">{g}</h2>' + "".join(f'<details><summary><span class="q">{q}</span><span class="a1">{short}</span></summary><p>{more}</p></details>' for q,short,more in items) for g,items in faq_groups) + \
   '<div class="stub"><b>Draft:</b> answers are drafts for the board to confirm.</div></div></div></div>\n'
 page("faq.html","FAQ · BSAS","faq.html",faq)
 
@@ -258,13 +276,18 @@ page("members.html","Members · BSAS","members.html",members,scripts=["assets/js
 # ---------------- Clear Sky Chart (public) ----------------
 clearsky = pagehead("Will it be clear?","Clear Sky Chart","The astronomer's forecast for Nashville: cloud cover, transparency and seeing, hour by hour for the next two days.") + '''<div class="content"><div class="wrap">
 <div class="csc"><a href="https://www.cleardarksky.com/c/NashTEkey.html" target="_blank" rel="noopener"><img src="https://www.cleardarksky.com/c/NashTEcsk.gif?c=468038" alt="Clear Sky Chart for Nashville, Tennessee: hour-by-hour forecast of cloud cover, transparency, seeing, darkness, wind, humidity and temperature" width="1284" height="408" loading="lazy"></a></div>
-<div class="prose">
-<h2>How to read it</h2>
-<p>Each column is one hour, starting now. In the top rows, <b>darker blue is better</b>:</p>
-<ul><li><b>Cloud cover:</b> dark blue is clear, white is overcast.</li><li><b>Transparency:</b> how clear the air is. It matters most for faint galaxies and nebulae.</li><li><b>Seeing:</b> how steady the air is. It matters most for the moon, planets and double stars.</li><li><b>Darkness:</b> black is a dark sky. Moonlight and twilight show as blue to white.</li></ul>
-<p>Click the chart for the full key and the forecast details. Charts are made by Attilla Danko at <a href="https://www.cleardarksky.com/" target="_blank" rel="noopener">ClearDarkSky.com</a> from Canadian Meteorological Centre forecasts.</p>
-<p><a href="events.html">See upcoming star parties &rarr;</a></p>
-</div>
+<p class="csc-help"><button class="btn btn-ghost" type="button" data-open="csc-key">How to read the chart</button> <a class="btn btn-ghost" href="events.html">Upcoming star parties</a></p>
+<dialog id="csc-key" class="popup" aria-labelledby="csc-key-h">
+  <form method="dialog"><button class="popup-x" aria-label="Close">&times;</button></form>
+  <h2 id="csc-key-h">How to read the Clear Sky Chart</h2>
+  <p>Each column is one hour, starting now. In the top rows, <b>darker blue is better</b>:</p>
+  <ul><li><b>Cloud cover:</b> dark blue is clear, white is overcast.</li><li><b>Transparency:</b> how clear the air is. It matters most for faint galaxies and nebulae.</li><li><b>Seeing:</b> how steady the air is. It matters most for the moon, planets and double stars.</li><li><b>Darkness:</b> black is a dark sky. Moonlight and twilight show as blue to white.</li></ul>
+  <p>Click the chart for the full key and the forecast details. Charts are made by Attilla Danko at <a href="https://www.cleardarksky.com/" target="_blank" rel="noopener">ClearDarkSky.com</a> from Canadian Meteorological Centre forecasts.</p>
+</dialog>
+<script>
+document.addEventListener("click",function(e){var b=e.target.closest("[data-open]");if(!b)return;var d=document.getElementById(b.getAttribute("data-open"));if(d&&d.showModal){d.showModal();}});
+document.addEventListener("click",function(e){if(e.target.tagName==="DIALOG")e.target.close();});
+</script>
 <section class="band-in" aria-labelledby="now-h">
   <div class="sec-head"><h2 id="now-h">Right now: <span id="now-where">Nashville</span></h2>
     <span class="btns"><button class="btn btn-ghost" id="use-loc" type="button">Use my location</button><button class="btn btn-ghost" id="use-home" type="button" hidden>Back to Nashville</button></span></div>

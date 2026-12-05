@@ -206,7 +206,12 @@ dl.meta dd{margin:0;color:#fff}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
 .card h3{margin-bottom:6px}
 .faq details{border-bottom:1px solid #1d2133;padding:14px 0}
-.faq summary{cursor:pointer;font-weight:600;color:#fff;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;column-gap:12px}
+.faq summary .q{font-weight:600;color:#fff;font-size:19px}
+.faq summary .a1{grid-column:1;color:var(--muted);font-size:16px}
+.faq summary::after{grid-column:2;grid-row:1}
+.faq-h{margin:28px 0 4px;font-size:15px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.faq-h:first-child{margin-top:0}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
 .faq details[open] summary::after{content:"–"}
@@ -351,3 +356,12 @@ a.m-card:hover,a.m-card:focus{border-color:var(--gold)}
 .inview b{color:#fff}
 .inview .tag-sky{margin-left:6px}
 .inview .small{display:block;color:var(--muted);margin-top:4px}
+
+/* Pop-up boxes (e.g. how to read the Clear Sky Chart) */
+.csc-help{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.popup{max-width:640px;width:calc(100vw - 32px);background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:16px;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.popup::backdrop{background:rgba(3,4,10,.7)}
+.popup h2{font-size:22px;padding-right:30px}
+.popup ul{padding-left:20px}
+.popup-x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.popup-x:hover{color:#fff}
