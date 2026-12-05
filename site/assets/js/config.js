@@ -96,7 +96,7 @@ window.BSAS_CONFIG = {
      (apps-script/members-signin.gs, set up as in SETUP.md "Members sign-in").
      Paste its web app URL here (it ends in /exec). Leave "" to show "coming soon".   */
   members: {
-    scriptUrl: ""
+    scriptUrl: "https://script.google.com/macros/s/AKfycbyROXPlTJfAMyCdffRmhwBtQZhXsQ0VP8IDQTqB9MqX43BnYqtJsc3YbmQ5oY9olPtR/exec"
   },
 
   /* ---------------- For officers page (admin.html) ----------------
@@ -105,7 +105,7 @@ window.BSAS_CONFIG = {
   admin: {
     driveFolder: "https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5",      // the shared "BSAS Website" folder in Google Drive
     calendar: "https://calendar.google.com/calendar/r",   // opens Google Calendar; the club calendar shows there once it's shared with you
-    membersSheet: "",     // the "Website: Members" Google Sheet (member list, loaner equipment, permit)
+    membersSheet: "https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit",     // the "Website: Members" Google Sheet (member list, loaner equipment, permit)
     leadershipSheet: "https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
     photoFolder: ""       // the Photo of the month folder (coming later)
   },
