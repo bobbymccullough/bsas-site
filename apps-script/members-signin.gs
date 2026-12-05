@@ -10,11 +10,11 @@
  *      the "Loaner equipment" tab and the Natchez Trace permit file from Drive.
  *
  * Nothing members-only is stored in the website itself. Take someone off the Members tab and
- * their pass stops working straight away. Their role (member or admin) is read fresh each time.
+ * their pass stops working straight away. Their officer jobs are read fresh each time.
  *
  * The Members Sheet's tabs:
  *   Members   Email | Name | Role
- *             Role is blank (or "member") for members. Officers get one or more jobs, separated
+ *             Role is left blank for members. Officers get one or more jobs, separated
  *             by commas: calendar, membership, loaners, permit, leadership, photos.
  *             "admin" means every job. Jobs decide which cards the For officers page shows.
  *   Settings  Setting | Value    (see SETTING_NAMES below)
