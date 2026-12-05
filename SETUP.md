@@ -111,3 +111,8 @@ About 20 minutes, signed in to the club's Google account:
 6. Put the new Calendar ID (and key, if new) in `site/assets/js/config.js`.
 7. **Bobby:** in his script.google.com project, open **Triggers** (the clock) and delete the nightly
    trigger, so two jobs aren't running. His test calendar can then be deleted.
+8. **Bobby:** the "BSAS Website" Drive folder (Leadership Sheet and other files the site reads) is in
+   his Drive for now. Open the folder's **Share** menu, add the club account as **Editor**, then next to
+   it choose **Transfer ownership** and accept from the club account. Check the links on the
+   "For officers" page (admin.html) and the Sheet's "Publish to web" link still work; if any changed,
+   put the new ones in `site/assets/js/config.js` (`admin` and `leadership`).

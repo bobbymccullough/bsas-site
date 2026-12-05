@@ -82,6 +82,25 @@ window.BSAS_CONFIG = {
     offerEmail: "info@bsasnashville.com"   // where the built-in form's email goes
   },
 
+  /* ---------------- Officers and directors (About page) ----------------
+     The list comes from the club's "Website: Leadership" Google Sheet, so officers can
+     update it after each election without touching the website.
+     In the Sheet: File > Share > Publish to web > pick the sheet > "Comma-separated values (.csv)"
+     > Publish, then paste the link here. Leave it "" to show the built-in list.            */
+  leadership: {
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQE9YVj1Ne5KqyH6nTLmmAl-O3fh-DMppDafdeGlZrMrn5MLfLqPsdmDj1fuLgOLeiqgmjqPsHWyZrz/pub?gid=1965430682&single=true&output=csv"
+  },
+
+  /* ---------------- For officers page (admin.html) ----------------
+     Links to the club's Google files. Google decides who can open them: to make someone
+     an admin, share the files with their email as "Editor". Leave a link "" until it exists. */
+  admin: {
+    driveFolder: "https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5",      // the shared "BSAS Website" folder in Google Drive
+    calendar: "https://calendar.google.com/calendar/r",   // opens Google Calendar; the club calendar shows there once it's shared with you
+    leadershipSheet: "https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
+    photoFolder: ""       // the Photo of the month folder (coming later)
+  },
+
   social: {
     facebook: "https://www.facebook.com/bsasnashville",
     x: "https://x.com/BSASNashville",
