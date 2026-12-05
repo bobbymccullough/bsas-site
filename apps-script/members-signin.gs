@@ -12,11 +12,19 @@
  * Nothing members-only is stored in the website itself. Take someone off the Members tab and
  * their pass stops working straight away. Their role (member or admin) is read fresh each time.
  *
- * The Sheet's tabs:
- *   Members           Email | Name | Role        (Role: member or admin; blank = member)
- *   Loaner equipment  first column = item name; any other columns are shown as they are
- *                     (e.g. Type, Description, Status, Notes). A "Status" column gets a badge.
- *   Settings          Setting | Value           (see SETTING_NAMES below)
+ * The Members Sheet's tabs:
+ *   Members   Email | Name | Role
+ *             Role is blank (or "member") for members. Officers get one or more jobs, separated
+ *             by commas: calendar, membership, loaners, permit, leadership, photos.
+ *             "admin" means every job. Jobs decide which cards the For officers page shows.
+ *   Settings  Setting | Value    (see SETTING_NAMES below)
+ *
+ * The loaner list can live in its own Sheet (Settings "Loaner sheet"), so the loan coordinator
+ * can't see the member list. Its first tab is the list: first column = item name, other columns
+ * shown as they are, a "Status" column gets a badge. If "Loaner sheet" is blank, the
+ * "Loaner equipment" tab of this Sheet is used instead.
+ * The permit can be one file ("Permit file") or a Drive folder ("Permit folder"): with a folder,
+ * the newest file in it is the permit, so whoever looks after it just drops in each year's copy.
  *
  * To set up, see "Members sign-in" in SETUP.md. Nothing in this file needs changing.
  */
@@ -29,8 +37,12 @@ var SIGNIN = {
   CLUB_NAME: "BSAS (Barnard-Seyfert Astronomical Society)"
 };
 
+var JOBS = ["calendar", "membership", "loaners", "permit", "leadership", "photos"];
+
 var SETTING_NAMES = {
   permit: "permit file",           // Drive link (or ID) of the Natchez Trace permit
+  permitFolder: "permit folder",   // or: a Drive folder; the newest file in it is the permit
+  loanerSheet: "loaner sheet",     // link to the separate Loaner equipment Sheet (blank = tab in this Sheet)
   permitNote: "permit note",       // optional words shown above the permit button
   loanContact: "loan contact",     // email for loan requests
   loanNote: "loan note"            // optional words shown above the loaner list
@@ -105,28 +117,26 @@ function verifyCode_(email, code) {
   var member = findMember_(email);
   if (!member) return { ok: false, error: "not-member", message: "That email is no longer on the member list." };
   var exp = Date.now() + SIGNIN.PASS_DAYS * 864e5;
-  return { ok: true, token: makePass_(email, exp), expires: exp, name: member.name, role: member.role };
+  return { ok: true, token: makePass_(email, exp), expires: exp, name: member.name, role: member.role, jobs: member.jobs };
 }
 
 function content_(token) {
   var who = checkPass_(token);
   if (!who) return signedOut_();
-  var s = settings_();
-  var loaners = readTab_("Loaner equipment");
+  var s = settings_(), L = loaners_(s);
   return {
-    ok: true, email: who.email, name: who.name, role: who.role,
-    loaners: { note: s[SETTING_NAMES.loanNote] || "", contact: s[SETTING_NAMES.loanContact] || "",
-               columns: loaners.columns, rows: loaners.rows },
-    permit: { available: !!fileId_(s[SETTING_NAMES.permit]), note: s[SETTING_NAMES.permitNote] || "" }
+    ok: true, email: who.email, name: who.name, role: who.role, jobs: who.jobs,
+    loaners: { note: L.note, contact: L.contact, columns: L.columns, rows: L.rows },
+    permit: { available: !!permitFile_(s), note: s[SETTING_NAMES.permitNote] || "" }
   };
 }
 
 function permit_(token) {
   var who = checkPass_(token);
   if (!who) return signedOut_();
-  var id = fileId_(settings_()[SETTING_NAMES.permit]);
-  if (!id) return { ok: false, error: "no-permit", message: "The permit hasn't been added yet. Ask an officer." };
-  var file = DriveApp.getFileById(id), blob = file.getBlob();
+  var file = permitFile_(settings_());
+  if (!file) return { ok: false, error: "no-permit", message: "The permit hasn't been added yet. Ask an officer." };
+  var blob = file.getBlob();
   return { ok: true, name: file.getName(), mimeType: blob.getContentType(), data: Utilities.base64Encode(blob.getBytes()) };
 }
 
@@ -167,11 +177,14 @@ function signEveryoneOut() {
 function checkSetup() {
   var m = readTab_("Members");
   Logger.log("Members tab: " + m.rows.length + " people. Columns: " + m.columns.join(", "));
-  Logger.log("Admins: " + m.rows.filter(function (r) { return /admin/i.test(r[m.columns.indexOf("Role")] || ""); }).length);
-  var l = readTab_("Loaner equipment");
-  Logger.log("Loaner equipment tab: " + l.rows.length + " items.");
-  var id = fileId_(settings_()[SETTING_NAMES.permit]);
-  Logger.log(id ? "Permit file: " + DriveApp.getFileById(id).getName() : "Permit file: not set (Settings tab, 'Permit file').");
+  var ri = m.columns.map(function (c) { return c.toLowerCase(); }).indexOf("role");
+  var counts = {};
+  m.rows.forEach(function (r) { jobsFrom_(ri >= 0 ? r[ri] : "").forEach(function (j) { counts[j] = (counts[j] || 0) + 1; }); });
+  Logger.log("Officer jobs: " + (JOBS.map(function (j) { return j + " " + (counts[j] || 0); }).join(", ")));
+  var s = settings_(), L = loaners_(s);
+  Logger.log("Loaner list (" + L.from + "): " + L.rows.length + " items.");
+  var f = permitFile_(s);
+  Logger.log(f ? "Permit: " + f.getName() : "Permit: not set (Settings tab, 'Permit folder' or 'Permit file').");
   Logger.log("Emails left today: " + MailApp.getRemainingDailyQuota());
   secret_();
 }
@@ -186,15 +199,57 @@ function findMember_(email) {
   if (ei < 0) throw new Error('The Members tab needs an "Email" column.');
   for (var i = 0; i < t.rows.length; i++) {
     if (clean_(t.rows[i][ei]) === email) {
+      var jobs = jobsFrom_(ri >= 0 ? t.rows[i][ri] : "");
       return { email: email, name: ni >= 0 ? String(t.rows[i][ni]).trim() : "",
-               role: ri >= 0 && /admin/i.test(t.rows[i][ri]) ? "admin" : "member" };
+               role: jobs.length ? "admin" : "member", jobs: jobs };
     }
   }
   return null;
 }
 
+// "Calendar, loaners" -> ["calendar", "loaners"]. "admin" -> every job. Unknown words are ignored.
+function jobsFrom_(cell) {
+  var words = String(cell || "").toLowerCase().split(/[\s,;\/+&]+/).filter(String);
+  if (words.indexOf("admin") >= 0) return ["admin"].concat(JOBS);
+  var aliases = { loaner: "loaners", loan: "loaners", loans: "loaners", members: "membership", member_list: "membership",
+                  events: "calendar", photo: "photos", officers: "leadership", board: "leadership", permits: "permit" };
+  var out = [];
+  words.forEach(function (w) { w = aliases[w] || w; if (JOBS.indexOf(w) >= 0 && out.indexOf(w) < 0) out.push(w); });
+  return out;
+}
+
+function loaners_(s) {
+  var link = s[SETTING_NAMES.loanerSheet], id = fileId_(link);
+  var note = s[SETTING_NAMES.loanNote] || "", contact = s[SETTING_NAMES.loanContact] || "";
+  if (!id) { var t = readTab_("Loaner equipment"); t.note = note; t.contact = contact; t.from = "tab in this Sheet"; return t; }
+  var book = SpreadsheetApp.openById(id), list = book.getSheetByName("Loaner equipment") || book.getSheets()[0];
+  var t2 = tableOf_(list);
+  var own = book.getSheetByName("Settings");     // the loaner Sheet can carry its own contact and note
+  if (own) {
+    var os = {};
+    tableOf_(own).rows.forEach(function (r) { if (r[0]) os[String(r[0]).trim().toLowerCase()] = String(r[1] || "").trim(); });
+    note = os[SETTING_NAMES.loanNote] || note; contact = os[SETTING_NAMES.loanContact] || contact;
+  }
+  t2.note = note; t2.contact = contact; t2.from = "Sheet " + book.getName();
+  return t2;
+}
+
+function permitFile_(s) {
+  var folderId = folderId_(s[SETTING_NAMES.permitFolder]) || folderId_(s[SETTING_NAMES.permit]);
+  if (folderId) {
+    var it = DriveApp.getFolderById(folderId).getFiles(), newest = null;
+    while (it.hasNext()) { var f = it.next(); if (!newest || f.getLastUpdated() > newest.getLastUpdated()) newest = f; }
+    if (newest) return newest;
+  }
+  var id = fileId_(s[SETTING_NAMES.permit]);
+  return id ? DriveApp.getFileById(id) : null;
+}
+
 function readTab_(name) {
-  var sh = SpreadsheetApp.getActive().getSheetByName(name);
+  return tableOf_(SpreadsheetApp.getActive().getSheetByName(name));
+}
+
+function tableOf_(sh) {
   if (!sh) return { columns: [], rows: [] };
   var v = sh.getDataRange().getDisplayValues();
   if (!v.length) return { columns: [], rows: [] };
@@ -211,6 +266,10 @@ function settings_() {
 
 /* ---------------- Small helpers ---------------- */
 
+function folderId_(v) {
+  var m = String(v || "").trim().match(/\/folders\/([\w-]{20,})/);
+  return m ? m[1] : "";
+}
 function fileId_(v) {
   v = String(v || "").trim();
   var m = v.match(/\/d\/([\w-]{20,})/) || v.match(/[?&]id=([\w-]{20,})/) || v.match(/^([\w-]{20,})$/);

@@ -118,8 +118,8 @@ Loaner equipment, Settings), and a copy of the Natchez Trace permit (a PDF is be
 
 ### B. Fill in the tabs
 
-1. **Members** tab: one row per person. Email, Name, and Role (`admin` for officers, `member` or blank
-   for everyone else). Replace the two example rows with your test emails.
+1. **Members** tab: one row per person. Email, Name, and Role (blank for members; officers get their jobs,
+   see "Officer jobs" below, or `admin` for everything). Replace the two example rows with your test emails.
 2. **Loaner equipment** tab: one row per item. The first column is the item's name; any other columns
    are shown as they are. A **Status** column gets a coloured badge ("Available" green, "On loan" amber).
 3. **Settings** tab:
@@ -165,10 +165,83 @@ Loaner equipment, Settings), and a copy of the Natchez Trace permit (a PDF is be
 ### Day to day
 
 - **Add or remove a member:** add or delete their row on the Members tab. Removed people are signed out at once.
-- **Make someone an officer:** set their Role to `admin`.
+- **Make someone an officer:** put their jobs in the Role column (see "Officer jobs" below).
 - **Sign everyone out** (for example if a phone is lost): in Apps Script pick **signEveryoneOut** and click **Run**.
 - **If Claude changes the script later:** paste the new code as in C3-C4, then **Deploy → Manage deployments →**
   the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
+
+## Officer jobs: who can update what (about 20 minutes)
+
+Each officer job gets its own Google file, so each person can only open the files for their job.
+The website shows each officer only the cards for their jobs on the For officers page.
+
+| Job (word for the Role column) | What it covers | Google file to share |
+|---|---|---|
+| `calendar` | Events and cancellations | The events calendar |
+| `membership` | Who can sign in, and everyone's jobs | Website: Members (Sheet) |
+| `loaners` | The loaner equipment list | Website: Loaner equipment (Sheet) |
+| `permit` | The Natchez Trace permit | Natchez Trace permit (folder) |
+| `leadership` | Officers and directors on the About page | Website: Leadership (Sheet) |
+| `photos` | Photo of the month (coming later) | Photo folder |
+| `admin` | Everything above | The whole BSAS Website folder |
+
+### A. Give people their jobs
+
+1. Open the Members Sheet:
+   [https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)
+2. In the **Role** column, type each officer's jobs separated by commas, for example `calendar, loaners`.
+   Leave it blank for ordinary members. `admin` still means every job, so your current test rows keep working.
+
+### B. Give the loaner list its own Sheet
+
+1. In the Members Sheet, right-click the **Loaner equipment** tab at the bottom → **Copy to → New spreadsheet**,
+   then click **Open spreadsheet**.
+2. In the new Sheet, click its name at the top left and rename it **Website: Loaner equipment**.
+   Rename its tab from "Copy of Loaner equipment" to **Loaner equipment** (double-click the tab).
+3. Click the folder icon next to its name → choose the **BSAS Website** folder → **Move**.
+4. Copy its link from the browser's address bar.
+5. Back in the Members Sheet, **Settings** tab: add a row with **Loaner sheet** in column A and the link in column B.
+   (Loan contact and Loan note can stay where they are.)
+
+### C. Give the permit its own folder
+
+1. Open the BSAS Website folder:
+   [https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5](https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5)
+2. Click **+ New → New folder**, name it **Natchez Trace permit**, and drag the permit file into it.
+3. Right-click the new folder → **Share → Copy link**.
+4. In the Members Sheet, **Settings** tab: add a row with **Permit folder** in column A and the link in column B.
+   You can delete the old **Permit file** row. From now on, members always get the newest file in that folder.
+
+### D. Update the script
+
+1. In the Members Sheet, click **Extensions → Apps Script**.
+2. Open the new code: [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs)
+   and click **Copy raw file** (two overlapping squares, top right of the code).
+3. In Apps Script, select everything (Ctrl+A), delete it, paste (Ctrl+V), and click **Save**.
+4. Pick **checkSetup** in the function menu and click **Run**. Google asks for permission again, because the script now
+   reads the separate loaner Sheet and permit folder: allow it as before. The log should show the officer jobs,
+   "Loaner list (Sheet Website: Loaner equipment)" and the permit's name.
+5. Click **Deploy → Manage deployments**, click the pencil icon, set **Version** to **New version**, and click **Deploy**.
+   The web address stays the same, so the website doesn't change.
+
+### E. Share each file with the right people
+
+For each file, open it and click **Share** (top right), add the person's email, choose **Editor**, and click **Send**.
+
+- **Members Sheet** → the membership officer. Anyone who can edit this Sheet can also open its script, so only share it
+  with people you trust with the member list.
+- **Website: Loaner equipment** → the loan coordinator.
+- **Natchez Trace permit** folder → whoever renews the permit.
+- **Website: Leadership** → whoever updates the officers list.
+- **Events calendar** → in Google Calendar, open the calendar's **Settings and sharing → Share with specific people →
+  Add people**, and choose **Make changes to events**.
+- **BSAS Website** folder → only people with the `admin` job, since sharing the folder opens every file in it.
+  If you shared it with test emails earlier, open the folder's **Share** menu and remove anyone who shouldn't see everything.
+
+### F. Send Claude two links
+
+The **Website: Loaner equipment** Sheet's link and the **Natchez Trace permit** folder's link. They become the buttons
+on the For officers page.
 
 ## Moving to the club account (before launch)
 

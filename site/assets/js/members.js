@@ -93,7 +93,7 @@
       call({ action: "verifyCode", email: email, code: code }).then(function (r) {
         busy(f, false);
         if (!r.ok) { msg(r.message || "That code didn't work.", "bad"); return; }
-        savePass({ token: r.token, expires: r.expires, name: r.name, role: r.role, email: email.toLowerCase() });
+        savePass({ token: r.token, expires: r.expires, name: r.name, role: r.role, jobs: r.jobs || [], email: email.toLowerCase() });
         loadHub();
       }).catch(function () { busy(f, false); msg("Couldn't reach the sign-in service. Please try again in a minute.", "bad"); });
     });
@@ -114,13 +114,13 @@
   }
 
   function hub(r, pass) {
-    var admin = r.role === "admin";
+    var admin = (r.jobs && r.jobs.length > 0) || r.role === "admin";
     var html = '<div class="m-who"><span>Signed in as <b>' + esc(r.name || r.email) + '</b>' + (admin ? ' <span class="status go">Officer</span>' : "") + '</span>' +
       '<button class="btn btn-ghost" id="m-out" type="button">Sign out</button></div>' +
       '<div class="cards">' +
       ' <a class="card m-card" href="#loaners"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Telescopes, binoculars and more you can borrow from the club.</p></a>' +
       ' <a class="card m-card" href="#permit"><span class="k">Observe</span><h3>Natchez Trace permit</h3><p class="muted">The club permit for darker spots along the Trace after hours.</p></a>' +
-      (admin ? ' <a class="card m-card" href="admin.html"><span class="k">Officers</span><h3>For officers</h3><p class="muted">Update the website: events, the board list, and the files behind this page.</p></a>' : "") +
+      (admin ? ' <a class="card m-card" href="admin.html"><span class="k">Officers</span><h3>For officers</h3><p class="muted">The club files for your officer jobs: calendar, members, loaners, permit and more.</p></a>' : "") +
       '</div>' + loanersHtml(r.loaners) + permitHtml(r.permit);
     show(html);
     document.getElementById("m-out").addEventListener("click", function () { signOut(); emailStep(); });
