@@ -88,7 +88,7 @@ window.BSAS_CONFIG = {
      In the Sheet: File > Share > Publish to web > pick the sheet > "Comma-separated values (.csv)"
      > Publish, then paste the link here. Leave it "" to show the built-in list.            */
   leadership: {
-    sheetCsvUrl: ""
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQE9YVj1Ne5KqyH6nTLmmAl-O3fh-DMppDafdeGlZrMrn5MLfLqPsdmDj1fuLgOLeiqgmjqPsHWyZrz/pub?gid=1965430682&single=true&output=csv"
   },
 
   /* ---------------- For officers page (admin.html) ----------------

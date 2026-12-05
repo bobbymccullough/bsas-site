@@ -407,7 +407,7 @@ for page_file in OUT.glob("*.html"):
 # Nothing private is on this page. It only links to the club's Google files, and Google lets in
 # only the people each file is shared with. To make someone an admin, share the files with them.
 # The links themselves are set in config.js (admin: {...}).
-admin = pagehead("For officers","Update the website","Everything on the site comes from the club's Google files. Edit them there and the site follows, usually right away.") + '''<div class="content"><div class="wrap">
+admin = pagehead("For officers","Update the website","Everything on the site comes from the club's Google files. Edit them there and the site follows within a few minutes.") + '''<div class="content"><div class="wrap">
 <div class="join-banner" style="margin-bottom:22px"><p><b>Start here:</b> the shared "BSAS Website" folder in Google Drive holds every Sheet the site reads.</p><div class="btns"><a class="btn btn-gold" data-admin="driveFolder" href="#">Open the website folder</a><a class="btn btn-ghost" data-admin="calendar" href="#">Open the events calendar</a></div></div>
 <div class="cards">
  <div class="card"><h3>Events and cancellations</h3><p>NASA Night Sky Network events copy into the club calendar every night. Add club-only events there, and start an event's title with <b>CANCELLED:</b> or <b>WEATHER CHECK:</b> to show its status.</p><p><a data-admin="calendar" href="#">Events calendar</a></p></div>
