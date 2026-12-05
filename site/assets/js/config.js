@@ -77,7 +77,7 @@ window.BSAS_CONFIG = {
 
   // The Donate page.
   donate: {
-    paypalUrl: "stop-scope-creep.html",   // placeholder: replace with the treasurer's PayPal donate link, e.g. "https://www.paypal.com/donate/?hosted_button_id=XXXX"
+    paypalUrl: "stop-scope-creep.html?for=paypal",   // placeholder: replace with the treasurer's PayPal donate link, e.g. "https://www.paypal.com/donate/?hosted_button_id=XXXX"
     offerFormUrl: "",     // optional: a Google Form link. If set, it replaces the built-in "offer" form.
     offerEmail: "info@bsasnashville.com"   // where the built-in form's email goes
   },

@@ -334,15 +334,27 @@ document.addEventListener("DOMContentLoaded",function(){
 '''
 page("donate.html","Donate · BSAS","donate.html",donate)
 
-# ---------------- Placeholder for the PayPal donate button (test site only) ----------------
-creep = '''<div class="content"><div class="wrap" style="text-align:center;padding:12vh 0">
-<div class="eyebrow">Placeholder</div>
-<h1 style="font-size:clamp(44px,8vw,96px);margin:14px 0 18px">Stop Scope Creep!</h1>
-<p class="lead" style="margin:0 auto 26px;max-width:46ch;color:#c9cfe2">The real PayPal donate button goes here once the treasurer sets it up. Until then, put down the credit card and step away from the 16-inch Dobsonian.</p>
-<p><a class="btn btn-ghost" href="donate.html">&larr; Back to Donate</a></p>
+# ---------------- "Stop Scope Creep!" placeholder (test site) ----------------
+# Point any not-yet-built link here. Add ?for=... to say what's coming, e.g.
+# stop-scope-creep.html?for=paypal  or  stop-scope-creep.html?for=the%20photo%20gallery
+creep = '''<div class="content"><div class="wrap creep">
+<img src="assets/img/stop-scope-creep.jpg" width="320" height="320" alt="Cartoon of a laughing, bearded astronomer in a straw hat and sunglasses, beer in hand, typing on a laptop beside a smart telescope at a night-time concert.">
+<div>
+<div class="eyebrow">Coming soon</div>
+<h1>Stop Scope Creep!</h1>
+<p class="lead" id="creep-what">This part of the site isn't built yet. It's on the list, right after we finish the parts we promised.</p>
+<p><a class="btn btn-ghost" href="javascript:history.back()">&larr; Go back</a> <a class="btn btn-ghost" href="index.html">Home</a></p>
+</div>
 </div></div>
+<script>
+(function(){var w=new URLSearchParams(location.search).get("for");if(!w)return;
+var el=document.getElementById("creep-what");
+el.textContent=(w.toLowerCase()==="paypal"
+  ? "The real PayPal donate button goes here once the treasurer sets it up. Until then, put down the credit card and step away from the 16-inch Dobsonian."
+  : "\u201c"+w+"\u201d isn't built yet. It's on the list, right after we finish the parts we promised.");})();
+</script>
 '''
-page("stop-scope-creep.html","Stop Scope Creep! · BSAS","donate.html",creep)
+page("stop-scope-creep.html","Stop Scope Creep! · BSAS","",creep)
 
 # ---------------- Charter ----------------
 CHARTER = [

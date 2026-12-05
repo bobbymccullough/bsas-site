@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=1097e1cf">
+<link rel="stylesheet" href="assets/css/site.css?v=ff26c85a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,12 +22,22 @@
   <nav id="site-nav" aria-label="Main"><a href="events.html">Events</a><a href="index.html#tonight">Tonight's sky</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="volunteer.html">Volunteer</a><a href="loaners.html">Loaner scopes</a><a href="contact.html">Contact</a><a class="join-link" href="join.html">Join</a></nav>
 </div></header>
 <main id="main">
-<div class="content"><div class="wrap" style="text-align:center;padding:12vh 0">
-<div class="eyebrow">Placeholder</div>
-<h1 style="font-size:clamp(44px,8vw,96px);margin:14px 0 18px">Stop Scope Creep!</h1>
-<p class="lead" style="margin:0 auto 26px;max-width:46ch;color:#c9cfe2">The real PayPal donate button goes here once the treasurer sets it up. Until then, put down the credit card and step away from the 16-inch Dobsonian.</p>
-<p><a class="btn btn-ghost" href="donate.html">&larr; Back to Donate</a></p>
+<div class="content"><div class="wrap creep">
+<img src="assets/img/stop-scope-creep.jpg?v=b4ff0350" width="320" height="320" alt="Cartoon of a laughing, bearded astronomer in a straw hat and sunglasses, beer in hand, typing on a laptop beside a smart telescope at a night-time concert.">
+<div>
+<div class="eyebrow">Coming soon</div>
+<h1>Stop Scope Creep!</h1>
+<p class="lead" id="creep-what">This part of the site isn't built yet. It's on the list, right after we finish the parts we promised.</p>
+<p><a class="btn btn-ghost" href="javascript:history.back()">&larr; Go back</a> <a class="btn btn-ghost" href="index.html">Home</a></p>
+</div>
 </div></div>
+<script>
+(function(){var w=new URLSearchParams(location.search).get("for");if(!w)return;
+var el=document.getElementById("creep-what");
+el.textContent=(w.toLowerCase()==="paypal"
+  ? "The real PayPal donate button goes here once the treasurer sets it up. Until then, put down the credit card and step away from the 16-inch Dobsonian."
+  : "“"+w+"” isn't built yet. It's on the list, right after we finish the parts we promised.");})();
+</script>
 </main>
 <footer class="site-foot"><div class="wrap">
   <div class="cols">
@@ -51,7 +61,7 @@
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society · Test site</span></div>
 </div></footer>
-<script src="assets/js/config.js?v=f8d4cadc"></script>
+<script src="assets/js/config.js?v=591dc75b"></script>
 <script src="assets/js/sample-events.js?v=159a94a6"></script>
 <script src="assets/js/core.js?v=94046713"></script>
 </body>
