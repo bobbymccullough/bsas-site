@@ -3,6 +3,12 @@
 const fs = require("fs"), vm = require("vm"), path = require("path"), assert = require("assert"), crypto = require("crypto");
 const code = fs.readFileSync(path.join(__dirname, "../apps-script/members-signin.gs"), "utf8");
 
+const sheetOf = (rows) => rows ? { getDataRange: () => ({ getDisplayValues: () => rows }) } : null;
+const book = (t, name) => ({ getName: () => name, getSheetByName: n => sheetOf(t[n]), getSheets: () => Object.keys(t).map(k => sheetOf(t[k])) });
+const pdf = (name, text, updated) => ({ getName: () => name, getLastUpdated: () => new Date(updated),
+  getBlob: () => ({ getContentType: () => "application/pdf", getBytes: () => Array.from(Buffer.from(text)).map(x => (x > 127 ? x - 256 : x)) }) });
+const files = { "1AbCdEfGhIjKlMnOpQrStUvWxYz012345": pdf("Natchez Trace permit 2027.pdf", "%PDF-1.4 test", "2026-11-01") };
+const books = {}, folders = {};
 function setup(tabs) {
   const mail = [], props = {}, cache = {};
   let now = Date.UTC(2026, 11, 5, 18);
@@ -23,8 +29,12 @@ function setup(tabs) {
       get: k => (cache[k] && cache[k].until > now ? cache[k].v : null),
       put: (k, v, s) => cache[k] = { v, until: now + s * 1000 }, remove: k => delete cache[k] }) },
     MailApp: { getRemainingDailyQuota: () => 100, sendEmail: m => mail.push(m) },
-    SpreadsheetApp: { getActive: () => ({ getSheetByName: n => tabs[n] ? { getDataRange: () => ({ getDisplayValues: () => tabs[n] }) } : null }) },
-    DriveApp: { getFileById: id => { assert.strictEqual(id, "1AbCdEfGhIjKlMnOpQrStUvWxYz012345"); return { getName: () => "Natchez Trace permit 2027.pdf", getBlob: () => ({ getContentType: () => "application/pdf", getBytes: () => toBytes(Buffer.from("%PDF-1.4 test")) }) }; } },
+    SpreadsheetApp: {
+      getActive: () => book(tabs, "Website: Members"),
+      openById: id => { assert.ok(books[id], "unknown sheet " + id); return book(books[id], "Loaners"); } },
+    DriveApp: {
+      getFileById: id => { assert.ok(files[id], "unknown file " + id); return files[id]; },
+      getFolderById: id => { const list = (folders[id] || []).slice(); return { getFiles: () => ({ hasNext: () => list.length > 0, next: () => list.shift() }) }; } },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: s => ({ setMimeType: () => JSON.parse(s) }) }
   };
   vm.createContext(ctx); vm.runInContext(code, ctx);
@@ -119,5 +129,42 @@ const p2 = t2.call({ action: "verifyCode", email: "ann@example.com", code: codeF
 assert.strictEqual(t2.call({ action: "content", token: p2 }).permit.available, false);
 assert.strictEqual(t2.call({ action: "permit", token: p2 }).error, "no-permit");
 assert.strictEqual(t2.call({ action: "dance" }).error, "bad-request");
+
+
+// Officer jobs: several per person, "admin" means all, aliases and odd spacing are fine.
+{
+  const jf = setup(tabs()).ctx.jobsFrom_, j = x => JSON.parse(JSON.stringify(jf(x)));
+  assert.deepStrictEqual(j("Calendar, loaners"), ["calendar", "loaners"]);
+  assert.deepStrictEqual(j("loan; Members  +permit"), ["loaners", "membership", "permit"]);
+  assert.deepStrictEqual(j("member"), []); assert.deepStrictEqual(j(""), []);
+  assert.deepStrictEqual(j("Admin"), ["admin", "calendar", "membership", "loaners", "permit", "leadership", "photos"]);
+}
+
+// Separate loaner Sheet, permit folder (newest file wins), jobs come back after sign-in.
+{
+  books["1LoanerSheetIdAbCdEfGhIjKlMnOpQr"] = {
+    "Loaner equipment": [["Item", "Status"], ["ETX-90", "Available"]],
+    "Settings": [["Setting", "Value"], ["Loan contact", "loancoord@example.com"]] };
+  folders["1PermitFolderIdAbCdEfGhIjKlMnOp"] = [pdf("Permit 2026.pdf", "%PDF old", "2026-01-02"), pdf("Permit 2027.pdf", "%PDF new", "2026-12-01")];
+  const t3 = setup({
+    "Members": [["Email", "Name", "Role"], ["cal@example.com", "Cal", "calendar, loaners"], ["mem@example.com", "Mem", ""]],
+    "Loaner equipment": [["Item"], ["Old tab item"]],
+    "Settings": [["Setting", "Value"], ["Loaner sheet", "https://docs.google.com/spreadsheets/d/1LoanerSheetIdAbCdEfGhIjKlMnOpQr/edit"],
+                 ["Permit folder", "https://drive.google.com/drive/folders/1PermitFolderIdAbCdEfGhIjKlMnOp?usp=sharing"], ["Loan contact", "fallback@example.com"]] });
+  t3.call({ action: "requestCode", email: "cal@example.com" });
+  const v = t3.call({ action: "verifyCode", email: "cal@example.com", code: codeFrom(t3.mail[0]) });
+  assert.deepStrictEqual(v.jobs, ["calendar", "loaners"]); assert.strictEqual(v.role, "admin");
+  const c = t3.call({ action: "content", token: v.token });
+  assert.deepStrictEqual(c.jobs, ["calendar", "loaners"]);
+  assert.deepStrictEqual(c.loaners.rows, [["ETX-90", "Available"]]);
+  assert.strictEqual(c.loaners.contact, "loancoord@example.com");
+  assert.strictEqual(c.permit.available, true);
+  const pr = t3.call({ action: "permit", token: v.token });
+  assert.strictEqual(pr.name, "Permit 2027.pdf"); assert.strictEqual(Buffer.from(pr.data, "base64").toString(), "%PDF new");
+  t3.advance(61e3);
+  t3.call({ action: "requestCode", email: "mem@example.com" });
+  const m = t3.call({ action: "verifyCode", email: "mem@example.com", code: codeFrom(t3.mail[1]) });
+  assert.deepStrictEqual(m.jobs, []); assert.strictEqual(m.role, "member");
+}
 
 console.log("members sign-in: all checks passed");

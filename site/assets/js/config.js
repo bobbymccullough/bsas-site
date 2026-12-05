@@ -100,12 +100,15 @@ window.BSAS_CONFIG = {
   },
 
   /* ---------------- For officers page (admin.html) ----------------
-     Links to the club's Google files. Google decides who can open them: to make someone
-     an admin, share the files with their email as "Editor". Leave a link "" until it exists. */
+     Links to the club's Google files. Each officer only sees the cards for their jobs
+     (Role column of the Members Sheet), and Google decides who can open each file: share
+     each file with the people who do that job, as "Editor". Leave a link "" until it exists. */
   admin: {
     driveFolder: "https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5",      // the shared "BSAS Website" folder in Google Drive
     calendar: "https://calendar.google.com/calendar/r",   // opens Google Calendar; the club calendar shows there once it's shared with you
     membersSheet: "https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit",     // the "Website: Members" Google Sheet (member list, loaner equipment, permit)
+    loanerSheet: "",      // the Loaner equipment Google Sheet (for the loan coordinator)
+    permitFolder: "",     // the Drive folder holding the Natchez Trace permit
     leadershipSheet: "https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
     photoFolder: ""       // the Photo of the month folder (coming later)
   },

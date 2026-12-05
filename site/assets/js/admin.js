@@ -1,5 +1,7 @@
 /* For officers page.
-   1. Shows the page to officers signed in through the Members area (role "admin" in the Members Sheet).
+   1. Shows the page to officers signed in through the Members area, with only the cards for their
+      jobs (Role column of the Members Sheet: calendar, membership, loaners, permit, leadership,
+      photos, or admin for all).
       This is a convenience: the Google files themselves stay locked by Google sharing.
    2. Fills in the links to the club's Google files from config.js (admin: {...}).
       A link that isn't set up yet is greyed out and says so. */
@@ -18,6 +20,18 @@
 
   var M = window.BSAS_MEMBERS, gate = document.getElementById("admin-gate"), body = document.getElementById("admin-body");
   if (!M || !gate || !body || !(C.members || {}).scriptUrl) return;   // sign-in not set up yet: page shows as before
+  var NAMES = { calendar: "calendar", membership: "membership", loaners: "loaner equipment", permit: "permit",
+                leadership: "officers list", photos: "photo of the month" };
+  // Show only the cards for this person's jobs. "admin" sees everything.
+  function showJobs(jobs, name) {
+    var all = jobs.indexOf("admin") >= 0;
+    document.querySelectorAll("[data-job]").forEach(function (el) {
+      el.hidden = !(all || jobs.indexOf(el.getAttribute("data-job")) >= 0);
+    });
+    var note = document.getElementById("admin-jobs");
+    if (note) note.textContent = (name ? name + ", you" : "You") + (all ? " can see every job below." :
+      " look after: " + jobs.map(function (j) { return NAMES[j] || j; }).join(", ") + ".");
+  }
   function block(text) {
     body.hidden = true;
     gate.innerHTML = '<div class="stub" style="margin-bottom:22px">' + text + ' <a class="btn btn-gold" href="members.html" style="margin-left:8px">Go to members sign-in</a></div>';
@@ -27,9 +41,10 @@
   body.hidden = true;
   gate.innerHTML = '<p class="loading">Checking your sign-in…</p>';
   M.call({ action: "content", token: pass.token }).then(function (r) {
-    if (r.ok && r.role === "admin") { gate.innerHTML = ""; body.hidden = false; return; }
+    var jobs = (r.ok && r.jobs) || (r.ok && r.role === "admin" ? ["admin"] : []);
+    if (jobs.length) { showJobs(jobs, r.name); gate.innerHTML = ""; body.hidden = false; return; }
     if (!r.ok) M.signOut();
-    block(r.ok ? "<b>Officers only.</b> You're signed in as a member. If you're an officer, ask to have your role set to admin."
+    block(r.ok ? "<b>Officers only.</b> You're signed in as a member. If you're an officer, ask the membership officer to add your jobs in the Role column."
                : "<b>Officers only.</b> Please sign in again.");
   }).catch(function () { block("Couldn't check your sign-in just now. Please try again in a minute."); });
 })();
