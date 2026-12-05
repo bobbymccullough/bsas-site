@@ -60,7 +60,7 @@ FOOT = f'''</main>
       <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society{STAMP}</span></div>
@@ -184,6 +184,20 @@ page("events.html","Events · BSAS","events.html",events,["assets/js/events-page
 event = '''<div class="content"><div class="wrap" id="event-root"><p class="loading">Loading event…</p></div></div>
 '''
 page("event.html","Event · BSAS","events.html",event,SKY_SCRIPTS+["assets/js/event-page.js"])
+
+# ---------------- Watch live (monthly meeting stream) ----------------
+# The player and the "on now / next meeting" text are filled in by assets/js/live.js.
+live = pagehead("Monthly meetings", "Watch the meeting live",
+  "We stream our monthly member meetings on YouTube. Watch here while a meeting is on: no account needed, visitors welcome.") + \
+'''<div class="content"><div class="wrap" style="max-width:980px">
+  <div id="live-status" class="live-status"><p class="loading">Checking the club calendar…</p></div>
+  <div id="live-player" class="live-player" hidden></div>
+  <div class="btns" style="margin-top:18px"><a class="btn btn-ghost" id="live-yt" href="https://www.youtube.com/@bsasnashville_astro/live" target="_blank" rel="noopener">Open on YouTube</a><a class="btn btn-ghost" id="live-past" href="https://www.youtube.com/@bsasnashville_astro/streams" target="_blank" rel="noopener">Past meetings</a><a class="btn btn-ghost" href="events.html">Meeting dates</a></div>
+  <p class="small muted" style="margin-top:14px">Watching on a phone or TV? Open on YouTube for the best picture, chat, and casting.</p>
+</div></div>
+'''
+page("live.html","Watch the meeting live · BSAS","live.html",live,["assets/js/live.js"],
+     desc="Watch the Barnard-Seyfert Astronomical Society's monthly meeting live, streamed on YouTube.")
 
 # ---------------- FAQ ----------------
 faq_items = [

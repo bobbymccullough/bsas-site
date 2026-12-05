@@ -117,6 +117,18 @@ window.BSAS_CONFIG = {
     photoFolder: ""       // the Photo of the month folder (coming later)
   },
 
+  /* ---------------- Live meeting stream (live.html) ----------------
+     The Watch live page shows whatever the club's YouTube channel is streaming right now,
+     so nobody has to paste a new link each month: just go live on YouTube as usual.
+     Around each meeting on the calendar, a "Live now" bar appears at the top of every page. */
+  liveStream: {
+    youtubeChannelId: "UCQ3Qb91ySdQwk7A9kshm9fQ",   // the club channel (youtube.com/@bsasnashville_astro)
+    channelUrl: "https://www.youtube.com/@bsasnashville_astro",
+    meetingsAreStreamed: true,   // false = don't promise a stream on meeting pages or show the "Live now" bar
+    minutesBefore: 15,           // the "Live now" bar shows from this many minutes before a meeting starts...
+    minutesAfter: 30             // ...until this many minutes after it is due to end
+  },
+
   social: {
     facebook: "https://www.facebook.com/bsasnashville",
     x: "https://x.com/BSASNashville",
