@@ -149,7 +149,9 @@ Loaner equipment, Settings), and a copy of the Natchez Trace permit (a PDF is be
 3. Fill in: Description **Members sign-in**; Execute as **Me**; Who has access **Anyone**.
    ("Anyone" only lets the website talk to the script. The script itself checks every email against your list.)
 4. Click **Deploy**, then copy the **Web app URL** (it ends in `/exec`).
-5. Send that URL to Claude, who puts it in `site/assets/js/config.js` (`members.scriptUrl`).
+5. Send Claude two links: that Web app URL, and the Members Sheet's own link (copy it from the browser's
+   address bar while the Sheet is open). Claude puts them in `site/assets/js/config.js`: the URL turns on
+   sign-in, and the Sheet link becomes the **Members Sheet** button on the For officers page.
 
 ### E. Try it
 

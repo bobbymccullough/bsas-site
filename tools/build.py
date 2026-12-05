@@ -431,6 +431,7 @@ admin = pagehead("For officers","Update the website","Everything on the site com
 <div class="cards">
  <div class="card"><h3>Events and cancellations</h3><p>NASA Night Sky Network events copy into the club calendar every night. Add club-only events there, and start an event's title with <b>CANCELLED:</b> or <b>WEATHER CHECK:</b> to show its status.</p><p><a data-admin="calendar" href="#">Events calendar</a></p></div>
  <div class="card"><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
+ <div class="card"><h3>Members, loaners and permit</h3><p>Who can sign in to the Members area (Role <b>admin</b> = officer), the loaner equipment list, and the Natchez Trace permit file. Remove someone's row and they're signed out at once.</p><p><a data-admin="membersSheet" href="#">Members Sheet</a></p></div>
  <div class="card"><h3>Photo of the month</h3><p>Coming soon: drop the new photo in its Drive folder and the site picks it up overnight.</p><p><a data-admin="photoFolder" href="#">Photo folder</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>
