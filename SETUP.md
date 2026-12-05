@@ -243,6 +243,52 @@ For each file, open it and click **Share** (top right), add the person's email, 
 The **Website: Loaner equipment** Sheet's link and the **Natchez Trace permit** folder's link. They become the buttons
 on the For officers page.
 
+## Sky events calendar: comets and asteroids (about 10 minutes)
+
+The Sky this month page works out moon phases, planets, meteor showers, eclipses, transits,
+occultations and Jupiter's moons by itself. Which comets and asteroids are in view comes from two
+free services, asked every night by a script that sits next to the NSN copy:
+[COBS](https://cobs.si/) (the Comet Observation Database) for comets and
+[NASA JPL](https://ssd-api.jpl.nasa.gov/doc/sbwobs.html) for asteroids. The script writes what they
+say into a second Google Calendar, which the website reads.
+
+### A. Make the Sky Events calendar (done Dec 5)
+
+1. Open [Google Calendar](https://calendar.google.com/). On the left, next to **Other calendars**, click **+**
+   then **Create new calendar**. Name it **BSAS Sky Events** and click **Create calendar**.
+2. Click the calendar's name under **Settings for my calendars** on the left. Under
+   **Access permissions for events**, tick **Make available to public** and choose **See all event details**.
+3. Its Calendar ID (under **Integrate calendar**) is already in the script and the website.
+
+### B. Add the script
+
+1. Open [script.google.com](https://script.google.com/) and click your **BSAS NSN sync** project.
+2. If there is already a `sky-sync` file on the left, click it. If not: next to **Files**, click **+**,
+   choose **Script**, and name it `sky-sync`.
+3. Delete everything in that file and paste in all of
+   [apps-script/sky-sync.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sky-sync.gs)
+   (on that page, click the **Copy raw file** button at the top right of the code). Click **Save** (the disk icon).
+
+### C. Try it, then switch it on
+
+1. In the function menu at the top, pick **testSkyDownload** and click **Run**. If Google asks for
+   permission, allow it. The log lists tonight's comets and asteroids. If it says "Could not reach",
+   send the log to Claude.
+2. Pick **syncSkyEvents** and click **Run**. Five all-day events called "Comets and asteroids in view"
+   appear in the BSAS Sky Events calendar (tonight and the same night for the next four weeks).
+3. Pick **installSkyNightlyTrigger** and click **Run**. From now on it runs every night around 3 am.
+
+That's all: the website already knows the calendar. Safety: if one service is down, the script keeps the
+old list rather than half a list; if both are down it changes nothing. It never touches events you add to
+the Sky Events calendar by hand, and those show on the Sky this month page as club notes.
+
+### Great Red Spot
+
+Jupiter's Great Red Spot slowly drifts, so the page needs its position now and then. A couple of times a year, open
+Sky &amp; Telescope's [Transit Times of Jupiter's Great Red Spot](https://skyandtelescope.org/observing/interactive-sky-watching-tools/transit-times-of-jupiters-great-red-spot/)
+page, and put the longitude and date it gives into `skyEvents.greatRedSpot` in `site/assets/js/config.js`
+(or send them to Claude).
+
 ## Moving to the club account (before launch)
 
 Google doesn't let a personal calendar change owner, so the club account makes its own copy.
@@ -253,7 +299,8 @@ About 20 minutes, signed in to the club's Google account:
 2. **Club account:** create a calendar named "BSAS Events" and set it up as in Part 2a.
 3. **Club account:** **Settings → Import & export → Import** the .ics file into "BSAS Events".
    NSN events are recognised by their "NSN event #" line, so the nightly job won't duplicate them.
-4. **Club account:** set up the nightly job as in Part 2b, with the new Calendar ID.
+4. **Club account:** set up the nightly job as in Part 2b, with the new Calendar ID. Add the sky events copy too ("Sky events calendar" above): export and import the
+   BSAS Sky Events calendar, or simply make a new one and let the first run fill it.
 5. **Club account:** make an API key as in Part 3 (or keep Bobby's; it only reads public calendars).
 6. Put the new Calendar ID (and key, if new) in `site/assets/js/config.js`.
 7. **Bobby:** in his script.google.com project, open **Triggers** (the clock) and delete the nightly

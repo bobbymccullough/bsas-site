@@ -31,13 +31,17 @@ window.BSAS_CONFIG = {
     daysAhead: 400
   },
 
-  /* ---------------- Sky events this month ----------------
-     "computed" works them out in the visitor's browser (moon phases, solstices, eclipses,
-     planet highlights, plus the major meteor showers).
-     "google" reads the separate "BSAS Sky Events" Google Calendar instead.             */
+  /* ---------------- Sky events (homepage and the Sky this month page) ----------------
+     Moon phases, eclipses, planets, meteor showers, transits and Jupiter's moons are worked
+     out in the visitor's browser, and so are occultations. Comets and asteroids in view come from
+     the separate "BSAS Sky Events" Google Calendar, which a nightly Google script fills from COBS
+     and NASA JPL (apps-script/sky-sync.gs, set up as in SETUP.md "Sky events calendar").
+     apiKey "" means use the events key above.                                                  */
   skyEvents: {
-    source: "computed",
-    google: { calendarId: "", apiKey: "" }
+    google: { calendarId: "c07d3ab410a221b39a09424faf01f34741e7c3900aac261392f95273f1a69bfd@group.calendar.google.com", apiKey: "" },
+    // Where Jupiter's Great Red Spot is. It drifts slowly; update these a couple of times a
+    // year from Sky & Telescope's "Transit Times of Jupiter's Great Red Spot" page.
+    greatRedSpot: { longitude: 91, measured: "2026-06-01", driftPerMonth: 1.75 }
   },
 
   // Smart switching: the homepage leads with the next-event card when a star party
