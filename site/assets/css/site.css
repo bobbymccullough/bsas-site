@@ -281,5 +281,6 @@ a.m-card{color:inherit;text-decoration:none;transition:border-color .15s}
 a.m-card:hover,a.m-card:focus{border-color:var(--gold)}
 .m-sec{margin-top:36px}
 .loan-banner{margin-top:14px}
-.csc{overflow-x:auto;margin:0 0 24px;padding:14px;background:#fff;border-radius:var(--r);max-width:max-content}
-.csc img{display:block;max-width:none}
+.csc{overflow-x:auto;margin:0 0 24px;padding:14px;background:#fff;border-radius:var(--r)}
+.csc img{display:block;width:900px;max-width:none;height:auto}  /* phones: scroll sideways at a readable size */
+@media (min-width:960px){.csc img{width:100%;max-width:1284px}}  /* wider screens: fill the page, up to full size */
