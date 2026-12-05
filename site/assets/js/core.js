@@ -280,5 +280,33 @@
     });
     document.querySelectorAll("[data-paypal-donate]").forEach(function (a) { a.href = CFG.paypal.donateUrl; });
     var y = document.getElementById("year"); if (y) y.textContent = B.tzParts(B.now()).y;
+
+    /* ---------- "On this page" list for long pages (4 or more headings) ---------- */
+    var prose = document.querySelector(".content .prose");
+    var heads = prose ? prose.querySelectorAll(":scope > h2") : [];
+    if (heads.length >= 4) {
+      var items = Array.prototype.map.call(heads, function (h, i) {
+        if (!h.id) h.id = "s-" + (h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || i);
+        return '<li><a href="#' + h.id + '">' + B.esc(h.textContent) + "</a></li>";
+      }).join("");
+      var toc = document.createElement("nav");
+      toc.className = "toc"; toc.setAttribute("aria-label", "On this page");
+      toc.innerHTML = '<span class="k">On this page</span><ul>' + items + "</ul>";
+      prose.insertBefore(toc, prose.firstChild);
+    }
+
+    /* ---------- Back-to-top button (shows after scrolling down a screen) ---------- */
+    var top = document.createElement("a");
+    top.href = "#main"; top.className = "to-top"; top.setAttribute("aria-label", "Back to top");
+    top.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg>';
+    top.addEventListener("click", function (e) {
+      e.preventDefault();
+      var smooth = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+      window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+      var m = document.getElementById("main"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+    });
+    document.body.appendChild(top);
+    var onScroll = function () { top.classList.toggle("show", window.scrollY > window.innerHeight * 0.8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   });
 })();
