@@ -251,6 +251,8 @@ contact = pagehead("Contact","Get in touch","Questions about star parties, joini
 page("contact.html","Contact · BSAS","contact.html",contact)
 
 # ---------------- About ----------------
+# Built-in copy of the board list. The live list comes from the "Website: Leadership" Google Sheet
+# (config.js leadership.sheetCsvUrl); this copy only shows if the Sheet can't be read.
 OFFICERS = [("President","Steve Hughes"),("Vice President","Gene Mathews"),("Secretary","Bud Hamblen"),("Treasurer","Natalie Preston"),("Ex-officio","Tom Beckermann")]
 DIRECTORS = ["Stephanie Brake","Donna Burgess","Tony Drinkwine","Keith Rainey","Andy Reeves","Theo Wellington"]
 about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-volunteer, nonprofit club for anyone who loves the night sky, from first-time stargazers to seasoned observers.") + '''<div class="content"><div class="wrap"><div class="prose">
@@ -260,7 +262,7 @@ about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-vo
 <h2>Star parties and outreach</h2>
 <p>BSAS runs free public star parties at parks around Nashville, often timed to a special sky event such as a lunar eclipse or a meteor shower. We celebrate Astronomy Day, and members visit schools to set up telescopes for children and their parents. Members also meet up for their own observing nights when the weather allows.</p>
 <h2>Leadership</h2>
-<div class="cards">
+<div class="cards" id="leadership">
  <div class="card"><span class="k">Officers</span><ul class="plain">''' + "".join(f"<li><b>{n}</b> · {r}</li>" for r,n in OFFICERS) + '''</ul></div>
  <div class="card"><span class="k">Directors at large</span><ul class="plain">''' + "".join(f"<li>{n}</li>" for n in DIRECTORS) + '''</ul></div>
 </div>
@@ -272,7 +274,7 @@ about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-vo
 <p>We're proud members of the <a href="https://www.astroleague.org/" target="_blank" rel="noopener">Astronomical League</a>, <a href="https://darksky.org/" target="_blank" rel="noopener">DarkSky International</a> and <a href="https://nightsky.jpl.nasa.gov/" target="_blank" rel="noopener">NASA's Night Sky Network</a>.</p>
 </div></div></div>
 '''
-page("about.html","About · BSAS","about.html",about)
+page("about.html","About · BSAS","about.html",about,scripts=["assets/js/leadership.js"])
 
 # ---------------- Donate ----------------
 donate = pagehead("Support BSAS","Donate to BSAS","BSAS is an all-volunteer 501(c)(3) nonprofit. Gifts of money, gear, or a dark place to observe all go straight to free public astronomy.") + '''<div class="content"><div class="wrap"><div class="prose">

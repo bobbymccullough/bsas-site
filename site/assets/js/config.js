@@ -82,6 +82,15 @@ window.BSAS_CONFIG = {
     offerEmail: "info@bsasnashville.com"   // where the built-in form's email goes
   },
 
+  /* ---------------- Officers and directors (About page) ----------------
+     The list comes from the club's "Website: Leadership" Google Sheet, so officers can
+     update it after each election without touching the website.
+     In the Sheet: File > Share > Publish to web > pick the sheet > "Comma-separated values (.csv)"
+     > Publish, then paste the link here. Leave it "" to show the built-in list.            */
+  leadership: {
+    sheetCsvUrl: ""
+  },
+
   social: {
     facebook: "https://www.facebook.com/bsasnashville",
     x: "https://x.com/BSASNashville",
