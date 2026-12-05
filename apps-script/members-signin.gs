@@ -15,7 +15,7 @@
  * The Members Sheet's tabs:
  *   Members   Email | Name | Role
  *             Role is left blank for members. Officers get one or more jobs, separated
- *             by commas: calendar, membership, loaners, permit, leadership, photos.
+ *             by commas: calendar, membership, loaners, permit, leadership, links, photos.
  *             "admin" means every job. Jobs decide which cards the For officers page shows.
  *   Settings  Setting | Value    (see SETTING_NAMES below)
  *
@@ -37,7 +37,7 @@ var SIGNIN = {
   CLUB_NAME: "BSAS (Barnard-Seyfert Astronomical Society)"
 };
 
-var JOBS = ["calendar", "membership", "loaners", "permit", "leadership", "photos"];
+var JOBS = ["calendar", "membership", "loaners", "permit", "leadership", "links", "photos"];
 
 var SETTING_NAMES = {
   permit: "permit file",           // Drive link (or ID) of the Natchez Trace permit
@@ -212,7 +212,7 @@ function jobsFrom_(cell) {
   var words = String(cell || "").toLowerCase().split(/[\s,;\/+&]+/).filter(String);
   if (words.indexOf("admin") >= 0) return ["admin"].concat(JOBS);
   var aliases = { loaner: "loaners", loan: "loaners", loans: "loaners", members: "membership", member_list: "membership",
-                  events: "calendar", photo: "photos", officers: "leadership", board: "leadership", permits: "permit" };
+                  events: "calendar", photo: "photos", officers: "leadership", board: "leadership", permits: "permit", link: "links", resources: "links" };
   var out = [];
   words.forEach(function (w) { w = aliases[w] || w; if (JOBS.indexOf(w) >= 0 && out.indexOf(w) < 0) out.push(w); });
   return out;

@@ -95,6 +95,15 @@ window.BSAS_CONFIG = {
     sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQE9YVj1Ne5KqyH6nTLmmAl-O3fh-DMppDafdeGlZrMrn5MLfLqPsdmDj1fuLgOLeiqgmjqPsHWyZrz/pub?gid=1965430682&single=true&output=csv"
   },
 
+  /* ---------------- Astronomy links page (links.html) ----------------
+     The list comes from the club's "Website: Links" Google Sheet (columns Category, Name, Link,
+     Description), so anyone with the "links" job can add or fix links without touching the website.
+     In the Sheet: File > Share > Publish to web > pick the sheet > "Comma-separated values (.csv)"
+     > Publish, then paste the link here. Leave it "" to show the built-in list.            */
+  links: {
+    sheetCsvUrl: ""
+  },
+
   /* ---------------- Members area (members.html) ----------------
      The sign-in and the members-only content come from the club's Google script
      (apps-script/members-signin.gs, set up as in SETUP.md "Members sign-in").
@@ -114,6 +123,7 @@ window.BSAS_CONFIG = {
     loanerSheet: "https://docs.google.com/spreadsheets/d/1wFRQ6gj2uBLM2mc_wq7oJDdd_g90o0iLrzYKcU1_n68/edit",      // the Loaner equipment Google Sheet (for the loan coordinator)
     permitFolder: "https://drive.google.com/drive/folders/1TuWAI4PGv6CIke3NvUUxykyqG9iyR5aY",     // the Drive folder holding the Natchez Trace permit
     leadershipSheet: "https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
+    linksSheet: "",       // the "Website: Links" Google Sheet (the normal edit link, not the published one)
     photoFolder: ""       // the Photo of the month folder (coming later)
   },
 

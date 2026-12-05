@@ -1,7 +1,7 @@
 /* For officers page.
    1. Shows the page to officers signed in through the Members area, with only the cards for their
       jobs (Role column of the Members Sheet: calendar, membership, loaners, permit, leadership,
-      photos, or admin for all).
+      links, photos, or admin for all).
       This is a convenience: the Google files themselves stay locked by Google sharing.
    2. Fills in the links to the club's Google files from config.js (admin: {...}).
       A link that isn't set up yet is greyed out and says so. */
@@ -21,7 +21,7 @@
   var M = window.BSAS_MEMBERS, gate = document.getElementById("admin-gate"), body = document.getElementById("admin-body");
   if (!M || !gate || !body || !(C.members || {}).scriptUrl) return;   // sign-in not set up yet: page shows as before
   var NAMES = { calendar: "calendar", membership: "membership", loaners: "loaner equipment", permit: "permit",
-                leadership: "officers list", photos: "photo of the month" };
+                leadership: "officers list", links: "links page", photos: "photo of the month" };
   // Show only the cards for this person's jobs. "admin" sees everything.
   function showJobs(jobs, name) {
     var all = jobs.indexOf("admin") >= 0;

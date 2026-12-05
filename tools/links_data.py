@@ -1,0 +1,87 @@
+# Starter list for the Links page (links.html).
+# The live list comes from the club's "Website: Links" Google Sheet (config.js links.sheetCsvUrl).
+# This copy is built into the page and only shows if the Sheet can't be read. It is also what
+# tools/make_links_sheet.py turns into the starter file for that Sheet.
+# Each row: (Category, Name, Link, Description). Rows with no Link are skipped on the site,
+# so the example member rows only show in the Sheet. All links checked 2026-12-05.
+
+LINKS = [
+ # ---- Clubs ----
+ ("Astronomy clubs in the region", "Cumberland Astronomical Society", "http://www.cumberlandastronomicalsociety.org/", "Gallatin and Hendersonville, just northeast of Nashville."),
+ ("Astronomy clubs in the region", "Clarksville Astronomy Club", "https://www.apsu.edu/physics/astronomy/clarksville-astronomy-club.php", "Meets at Austin Peay's Sears Planetarium in Clarksville."),
+ ("Astronomy clubs in the region", "Barnard Astronomical Society", "https://www.barnardastronomy.org/", "Chattanooga's club, named for the same E. E. Barnard as ours."),
+ ("Astronomy clubs in the region", "Knoxville Observers", "https://www.knoxobservers.org/", "Knoxville astronomy group."),
+ ("Astronomy clubs in the region", "ORION Astronomical Society", "https://orionastronomy.wordpress.com/", "Oak Ridge, with star parties at Tamke-Allan Observatory."),
+ ("Astronomy clubs in the region", "Bays Mountain Astronomy Club", "https://www.baysmountain.com/astronomy/astronomy-club/", "Kingsport, at Bays Mountain Park's planetarium and observatory."),
+ ("Astronomy clubs in the region", "Memphis Astronomical Society", "https://memphisastro.org/", "West Tennessee's club."),
+ ("Astronomy clubs in the region", "West Kentucky Amateur Astronomers", "https://wkaa.net/", "Observes at Golden Pond in Land Between the Lakes."),
+ ("Astronomy clubs in the region", "Louisville Astronomical Society", "https://louisville-astro.org/", "Louisville, Kentucky."),
+ ("Astronomy clubs in the region", "Bluegrass Amateur Astronomy Club", "https://www.bgaac.org/", "Lexington, Kentucky."),
+ ("Astronomy clubs in the region", "Evansville Astronomical Society", "https://www.evansvilleastro.org/", "Evansville, Indiana."),
+ ("Astronomy clubs in the region", "Von Braun Astronomical Society", "https://vbas.org/", "Huntsville, Alabama, with observatories on Monte Sano."),
+ ("Astronomy clubs in the region", "Shoals Astronomy Club", "http://shoalsastro.com/", "Florence, Alabama, at the UNA planetarium."),
+ ("Astronomy clubs in the region", "Birmingham Astronomical Society", "https://www.bas-astro.com/", "Birmingham, Alabama."),
+ ("Astronomy clubs in the region", "Atlanta Astronomy Club", "https://atlantaastronomy.org/", "Atlanta, Georgia."),
+ # ---- BSAS online ----
+ ("BSAS members online", "BSAS on Facebook", "https://www.facebook.com/bsasnashville", "Club news, photos and star party updates."),
+ ("BSAS members online", "BSAS on Instagram", "https://www.instagram.com/bsasnashville/", "Photos from members and events."),
+ ("BSAS members online", "BSAS on YouTube", "https://www.youtube.com/@bsasnashville_astro", "Meeting talks and live streams."),
+ ("BSAS members online", "BSAS on X", "https://x.com/BSASNashville", "Quick updates."),
+ ("BSAS members online", "Member name (AstroBin)", "", "Example row: type a member's name, paste their AstroBin page in the Link column, then delete this note."),
+ ("BSAS members online", "Member name (Instagram)", "", "Example row: works the same for Instagram, Facebook, YouTube or a personal website."),
+ # ---- Places ----
+ ("Observatories, planetariums and dark skies", "Vanderbilt Dyer Observatory", "https://dyer.vanderbilt.edu/", "Brentwood. Telescope nights, talks, and BSAS star parties."),
+ ("Observatories, planetariums and dark skies", "Sudekum Planetarium, Adventure Science Center", "https://www.adventuresci.org/", "Nashville's planetarium."),
+ ("Observatories, planetariums and dark skies", "MTSU Observatory", "https://www.mtsu.edu/physics/observatory.php", "Murfreesboro. Free public star parties each semester."),
+ ("Observatories, planetariums and dark skies", "Golden Pond Planetarium and Observatory", "https://www.landbetweenthelakes.us/visit/golden-pond-planetarium/", "Land Between the Lakes, Kentucky."),
+ ("Observatories, planetariums and dark skies", "Pickett CCC Memorial State Park", "https://tnstateparks.com/parks/pickett", "Tennessee's International Dark Sky Park, near Jamestown."),
+ ("Observatories, planetariums and dark skies", "Obed Wild and Scenic River", "https://www.nps.gov/obed/planyourvisit/stargazing.htm", "A National Park Service dark sky park near Wartburg."),
+ # ---- Community ----
+ ("Forums and community", "Cloudy Nights", "https://www.cloudynights.com/", "The biggest astronomy forum: gear, observing, imaging, classifieds."),
+ ("Forums and community", "AstroBin", "https://www.astrobin.com/", "Astrophotography sharing site, with the gear and settings behind each image."),
+ ("Forums and community", "Stargazers Lounge", "https://stargazerslounge.com/", "Friendly forum, good for beginners' questions."),
+ ("Forums and community", "r/telescopes", "https://www.reddit.com/r/telescopes/", "Reddit community for choosing and using telescopes."),
+ ("Forums and community", "r/astrophotography", "https://www.reddit.com/r/astrophotography/", "Reddit community for astro images and processing help."),
+ ("Forums and community", "Astronomical League", "https://www.astroleague.org/", "The national federation of clubs. BSAS members belong."),
+ ("Forums and community", "NASA Night Sky Network", "https://nightsky.jpl.nasa.gov/", "Find clubs and astronomy events anywhere in the US."),
+ # ---- Images and news ----
+ ("Space images and news", "Astronomy Picture of the Day", "https://apod.nasa.gov/apod/", "A new space image every day, explained by an astronomer."),
+ ("Space images and news", "NASA Image and Video Library", "https://images.nasa.gov/", "Search NASA's photos and videos, free to use."),
+ ("Space images and news", "James Webb Space Telescope", "https://science.nasa.gov/mission/webb/", "NASA's Webb news and images."),
+ ("Space images and news", "ESA/Webb images", "https://esawebb.org/images/", "Webb images from the European Space Agency, in full resolution."),
+ ("Space images and news", "ESA/Hubble images", "https://esahubble.org/images/", "Hubble's image archive."),
+ ("Space images and news", "NOIRLab images", "https://noirlab.edu/public/images/", "Images from Kitt Peak, Gemini and the Rubin Observatory."),
+ ("Space images and news", "NASA Science", "https://science.nasa.gov/", "NASA's news on planets, the Sun and the universe."),
+ ("Space images and news", "Sky & Telescope", "https://skyandtelescope.org/", "Observing guides and astronomy news."),
+ ("Space images and news", "Astronomy magazine", "https://www.astronomy.com/", "Sky events, gear reviews and news."),
+ ("Space images and news", "Universe Today", "https://www.universetoday.com/", "Daily space and astronomy news."),
+ ("Space images and news", "SpaceWeather.com", "https://spaceweather.com/", "Solar activity, aurora alerts, meteors and comets."),
+ # ---- Planning ----
+ ("Plan your night", "Heavens-Above", "https://www.heavens-above.com/", "Satellite and ISS passes for your location."),
+ ("Plan your night", "Spot the Station", "https://spotthestation.nasa.gov/", "NASA's ISS sighting alerts by text or email."),
+ ("Plan your night", "In-The-Sky.org", "https://in-the-sky.org/", "Sky calendar, planet positions and finder charts."),
+ ("Plan your night", "Night sky tonight in Nashville", "https://www.timeanddate.com/astronomy/night/usa/nashville", "Which planets are up tonight, and when."),
+ ("Plan your night", "Stellarium Web", "https://stellarium-web.org/", "Free planetarium in your browser."),
+ ("Plan your night", "Sky & Telescope sky chart", "https://skyandtelescope.org/stargazing-and-observing/interactive-sky-chart/", "Printable star chart for any date and time."),
+ ("Plan your night", "Telescopius", "https://telescopius.com/", "Target planner for astrophotographers."),
+ ("Plan your night", "Field of view calculator", "https://astronomy.tools/calculators/field_of_view/", "See how a target fits your telescope and eyepiece or camera."),
+ ("Plan your night", "Meteor shower calendar", "https://www.amsmeteors.org/meteor-showers/meteor-shower-calendar/", "American Meteor Society's dates and rates."),
+ ("Plan your night", "NASA eclipses", "https://science.nasa.gov/eclipses/", "Upcoming solar and lunar eclipses, and how to watch safely."),
+ ("Plan your night", "Aurora dashboard", "https://www.swpc.noaa.gov/communities/aurora-dashboard-experimental", "NOAA's aurora forecast, for those rare Tennessee auroras."),
+ # ---- Weather ----
+ ("Weather and dark skies", "Nashville Clear Sky Chart", "https://www.cleardarksky.com/c/NashTEkey.html", "Cloud, transparency and seeing forecast. Also on our own Clear Sky page."),
+ ("Weather and dark skies", "Astrospheric", "https://www.astrospheric.com/", "Astronomy weather forecast and maps."),
+ ("Weather and dark skies", "Meteoblue seeing forecast", "https://www.meteoblue.com/en/weather/outdoorsports/seeing/nashville_united-states_4644585", "Seeing and cloud layers for Nashville, hour by hour."),
+ ("Weather and dark skies", "National Weather Service Nashville", "https://www.weather.gov/ohx/", "Official local forecast and radar."),
+ ("Weather and dark skies", "GOES satellite, Southeast", "https://www.star.nesdis.noaa.gov/GOES/sector.php?sat=G19&sector=se", "Live satellite loops: watch the clouds clear (or not)."),
+ ("Weather and dark skies", "Light Pollution Map", "https://www.lightpollutionmap.info/", "Find darker skies near you."),
+ ("Weather and dark skies", "DarkSky International", "https://darksky.org/", "Protecting the night sky, and certified dark sky places."),
+ # ---- Learning ----
+ ("Learn astronomy", "Sky & Telescope: astronomy for beginners", "https://skyandtelescope.org/astronomy-information/", "Where to start, what to look at, and how."),
+ ("Learn astronomy", "Astronomical League observing programs", "https://www.astroleague.org/observing-programs/", "Lists to work through, from the Moon to the Messier objects, with certificates."),
+ ("Learn astronomy", "OpenStax Astronomy", "https://openstax.org/details/books/astronomy-2e", "A complete college textbook, free online."),
+ ("Learn astronomy", "Crash Course Astronomy", "https://www.youtube.com/playlist?list=PL8dPuuaLjXtPAJr1ysd5yGIyiSFuh0mIL", "46 short, lively videos by astronomer Phil Plait."),
+ ("Learn astronomy", "Khan Academy: cosmology and astronomy", "https://www.khanacademy.org/science/cosmology-and-astronomy", "Free video lessons."),
+ ("Learn astronomy", "NASA Space Place", "https://spaceplace.nasa.gov/", "Space science for kids."),
+ ("Learn astronomy", "Zooniverse space projects", "https://www.zooniverse.org/projects?discipline=space", "Help real research: classify galaxies, find planets."),
+]
