@@ -40,8 +40,10 @@
       "<dt>Where</dt><dd>" + esc(ev.location || "To be announced") + "</dd>" +
       (ev.kind === "observing" && !ev.membersOnly ? "<dt>Cost</dt><dd>Free, all ages, no registration</dd>" : "") +
       (ev.online ? "<dt>Online</dt><dd>Also on Zoom; link in the event details</dd>" : "") +
+      (ev.kind === "meeting" && B.streamOn && !cancelled ? '<dt>Watch</dt><dd>Streamed live on YouTube, <a href="live.html">right here on our website</a></dd>' : "") +
       "</dl>" +
       '<div class="btns">' +
+      (B.liveMeeting([ev], now) ? '<a class="btn btn-gold" href="live.html"><span class="live-dot" aria-hidden="true"></span>Watch live now</a>' : "") +
       (!cancelled && !ev.membersOnly ? '<a class="btn btn-primary" href="' + esc(B.directionsUrl(ev)) + '" target="_blank" rel="noopener">Get directions</a>' : "") +
       (!cancelled ? '<a class="btn btn-ghost" href="' + esc(B.googleCalUrl(ev)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' : "") +
       '<a class="btn btn-ghost" href="' + esc(B.eventUrl(ev)) + '">Event details</a>' +
