@@ -9,7 +9,7 @@ TEST_SITE = True
 ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
-NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("faq.html","FAQ"),
+NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("about.html","About"),("faq.html","FAQ"),
        ("volunteer.html","Volunteer"),("loaners.html","Loaner scopes"),("contact.html","Contact")]
 
 LOGO = '<img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt="">'
@@ -57,10 +57,10 @@ FOOT = f'''</main>
         <a href="https://www.instagram.com/bsasnashville/" aria-label="BSAS on Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4c2.6 0 2.9 0 3.9.1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.9-1.4-4-4C4 14.9 4 14.6 4 12s0-2.9.1-3.9c.1-2.6 1.4-3.9 4-4C9.1 4 9.4 4 12 4zm0-2C9.3 2 9 2 7.9 2.1 4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
         <a href="https://www.youtube.com/@bsasnashville_astro" aria-label="BSAS on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.7 3-5.7 3z"/></svg></a>
       </div>
-      <a class="btn btn-gold" data-paypal-donate href="https://www.paypal.com/donate" target="_blank" rel="noopener">Donate to BSAS</a>
+      <a class="btn btn-gold" data-paypal-donate href="about.html#donate">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="loaners.html">Loaner telescopes (members)</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="loaners.html">Loaner telescopes (members)</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society{STAMP}</span></div>
@@ -90,7 +90,7 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 </div></section>
 
 <section class="band" aria-label="Join and donate"><div class="wrap">
-  <div class="join-banner"><p><b>Like what you see?</b> Join BSAS, from $15 a year.</p><div class="btns"><a class="btn btn-gold" href="join.html">Join BSAS</a><a class="btn btn-ghost" data-paypal-donate href="https://www.paypal.com/donate" target="_blank" rel="noopener">Donate</a></div></div>
+  <div class="join-banner"><p><b>Like what you see?</b> Join BSAS, from $15 a year.</p><div class="btns"><a class="btn btn-gold" href="join.html">Join BSAS</a><a class="btn btn-ghost" data-paypal-donate href="about.html#donate">Donate</a></div></div>
 </div></section>
 
 <section class="band" id="tonight" aria-labelledby="tonight-h"><div class="wrap">
@@ -109,7 +109,7 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 
 <section class="band" id="history" aria-labelledby="hist-h"><div class="wrap">
   <div class="sec-head"><h2 id="hist-h">90 years under Nashville skies</h2><span class="src">Club history</span></div>
-  <div class="timeline"><div><b>1928</b>Club founded in Nashville</div><div><b>1950s</b>Milestone <span class="sample">(sample)</span></div><div><b>1980s</b>Milestone <span class="sample">(sample)</span></div><div><b>2000s</b>The Eclipse newsletter goes online</div><div><b>2026</b>90 years, and a Hatch Show poster to mark it</div></div>
+  <div class="timeline"><div><b>1928</b>Club founded in Nashville</div><div><b>1950s</b>Milestone <span class="sample">(sample)</span></div><div><b>1983</b>Incorporated as a Tennessee nonprofit</div><div><b>2000s</b>The Eclipse newsletter goes online</div><div><b>2026</b>90 years, and a Hatch Show poster to mark it</div></div>
   <p class="small muted" style="margin-top:12px">Milestones marked sample are for the club historian to fill in.</p>
 </div></section>
 <script>
@@ -131,10 +131,25 @@ events = pagehead("Events","Star parties, meetings and more","Public star partie
   <p class="src" id="events-src" style="margin-top:16px"></p>
   <div class="cards" style="margin-top:30px">
     <div class="card"><h3>Cancellation policy</h3><p class="muted" style="margin:0">Clouds happen. For star parties we set the status in the club calendar by 3 pm on the day: <span class="status go">ON</span> <span class="status watch">WEATHER CHECK</span> <span class="status off">CANCELLED</span>. Meetings go ahead whatever the weather.</p></div>
-    <div class="card"><h3>Put it on your phone</h3><p class="muted">Subscribe to the club calendar and changes, including cancellations, show up on your phone by themselves.</p><a class="btn btn-ghost" href="#" onclick="return false" title="Link added when the club calendar is public">Subscribe to the calendar</a></div>
+    <div class="card"><h3>Put it on your phone</h3><p class="muted">Subscribe to the club calendar and changes, including cancellations, show up on your phone by themselves.</p><p class="btns" style="margin:0"><a class="btn btn-ghost" id="sub-google" href="#" target="_blank" rel="noopener">Google Calendar</a><a class="btn btn-ghost" id="sub-ics" href="#">iPhone / Outlook</a></p></div>
+    <div class="card"><h3>Will it be clear?</h3><p class="muted">The Clear Sky Chart forecasts cloud cover, transparency and seeing for Nashville, hour by hour.</p><a class="btn btn-ghost" href="https://www.cleardarksky.com/c/NashTEkey.html" target="_blank" rel="noopener">Nashville Clear Sky Chart</a></div>
     <div class="card"><h3>Where the events come from</h3><p class="muted" style="margin:0">Events tagged <span class="tag-nsn" style="margin:0">NSN</span> are also listed on NASA's Night Sky Network and copied in every night. <span class="tag-club" style="margin:0">CLUB</span> events are added by club officers.</p></div>
   </div>
+  <h2 style="margin-top:34px">More astronomy around Middle Tennessee</h2>
+  <ul class="link-list">
+    <li><a href="https://dyer.vanderbilt.edu/" target="_blank" rel="noopener">Vanderbilt Dyer Observatory</a></li>
+    <li><a href="https://www.adventuresci.org/events-programs/sudekum-planetarium" target="_blank" rel="noopener">Sudekum Planetarium</a></li>
+    <li><a href="https://w1.mtsu.edu/observatory/star_parties.php" target="_blank" rel="noopener">MTSU star parties</a></li>
+    <li><a href="http://www.cumberlandastronomicalsociety.org/events.html" target="_blank" rel="noopener">Cumberland Astronomical Society</a></li>
+    <li><a href="https://skyandtelescope.org/observing/" target="_blank" rel="noopener">Sky &amp; Telescope: this week's sky</a></li>
+    <li><a href="https://www.imo.net/resources/calendar/" target="_blank" rel="noopener">Meteor shower calendar (IMO)</a></li>
+  </ul>
 </div></div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){var id=BSAS_CONFIG.events.google.calendarId;if(!id)return;
+document.getElementById("sub-google").href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent(id);
+document.getElementById("sub-ics").href="webcal://calendar.google.com/calendar/ical/"+encodeURIComponent(id)+"/public/basic.ics";});
+</script>
 '''
 page("events.html","Events · BSAS","events.html",events,["assets/js/events-page.js"])
 
@@ -151,8 +166,9 @@ faq_items = [
  ("Do I need a telescope?","No. Members bring theirs and are happy to share the view. If you have binoculars, bring them."),
  ("I just got a telescope. Can you help?","Yes. Bring it to a public star party about 30 minutes early and a member will help you set it up and find your first targets."),
  ("What should I bring?","Warm layers (it feels about 20 degrees colder than the forecast once you stand still), a chair, and a red flashlight if you have one. Please don't use white lights near the telescopes."),
- ("Where are star parties held?","Most public star parties are at Shelby Bottoms Nature Center in East Nashville. Each event's page has the address and directions."),
- ("How do I join?","Membership starts at $15 a year. See the <a href=\"join.html\">Join page</a> for prices and how to pay."),
+ ("Where are star parties held?","Usually at Shelby Bottoms Nature Center in East Nashville, Warner Park, or Bells Bend Outdoor Center. At Shelby Bottoms, park in the Nature Center lot; the telescopes are in the field behind the building. Each event's page has the address and directions."),
+ ("When and where are the meetings?","Unless the calendar says otherwise, BSAS meets on the third Wednesday of each month at Warner Park Nature Center, 7311 Highway 100. Meetings are also streamed on Zoom for members and on YouTube. You don't have to be a member to come."),
+ ("How do I join?","Membership is $25 a year for an individual, $35 for a family, $20 for seniors and $15 for students. See the <a href=\"join.html\">Join page</a> for how to pay."),
 ]
 faq = pagehead("FAQ","Questions newcomers ask","Short answers to what people ask most before their first night out.") + '<div class="content"><div class="wrap"><div class="prose faq">' + \
   "".join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(faq_items)) + \
@@ -190,25 +206,105 @@ loan = pagehead("Members only","Loaner telescopes","BSAS members can borrow a cl
 page("loaners.html","Loaner telescopes · BSAS","loaners.html",loan)
 
 # ---------------- Join ----------------
-join = pagehead("Join and support","Join BSAS","Membership starts at $15 a year and helps keep star parties free for everyone.") + '''<div class="content"><div class="wrap"><div class="prose">
-<h2>Membership</h2>
-<div class="price-grid"><div class="price"><span class="k">From</span><b>$15</b>a year</div><div class="price"><span class="k">Placeholder</span><b>$--</b>Family</div><div class="price"><span class="k">Placeholder</span><b>$--</b>Student</div><div class="price"><span class="k">Placeholder</span><b>$--</b>Other</div></div>
-<h2>Three steps</h2>
-<ol><li>Pick a membership above.</li><li>Pay with the PayPal button, or bring cash or a check to a meeting.</li><li>Watch for a welcome email with the Google Group invite.</li></ol>
-<p class="btns"><a class="btn btn-gold" href="#" onclick="return false" title="Treasurer's PayPal button goes here">Pay with PayPal</a><a class="btn btn-ghost" data-paypal-donate href="https://www.paypal.com/donate" target="_blank" rel="noopener">Donate instead</a></p>
-<div class="stub"><b>Draft:</b> the four prices and PayPal buttons come from the treasurer. Only the $15 starting price is confirmed here.</div>
+join = pagehead("Join and support","Join BSAS","Members keep star parties free for everyone, and get a lot back.") + '''<div class="content"><div class="wrap"><div class="prose">
+<h2>Membership, per year</h2>
+<div class="price-grid"><div class="price"><span class="k">Individual</span><b>$25</b>a year</div><div class="price"><span class="k">Family</span><b>$35</b>a year</div><div class="price"><span class="k">Senior</span><b>$20</b>a year, single or family</div><div class="price"><span class="k">Student</span><b>$15</b>a year</div></div>
+<h2>How to join or renew</h2>
+<ol>
+<li><a href="https://nightsky.jpl.nasa.gov/club-apply.cfm?Club_ID=372&amp;ApplicantType=Public" target="_blank" rel="noopener">Create an account on NASA's Night Sky Network</a> and ask to join BSAS. That's where the club keeps its member list.</li>
+<li>Pay with PayPal below (renewals too), or with cash or a check at any BSAS event.</li>
+<li>Watch for a welcome email with your invitation to the members' Google Group.</li>
+</ol>
+<form class="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+<input type="hidden" name="cmd" value="_s-xclick"><input type="hidden" name="hosted_button_id" value="36XW4RJQQDUFQ"><input type="hidden" name="on0" value="BSAS Membership"><input type="hidden" name="currency_code" value="USD">
+<label for="os0">Membership</label>
+<select id="os0" name="os0"><option value="Individual">Individual $25.00 USD</option><option value="Family">Family $35.00 USD</option><option value="Student">Student $15.00 USD</option><option value="Senior/Senior family">Senior/Senior family $20.00 USD</option></select>
+<button class="btn btn-gold" type="submit">Pay with PayPal</button>
+</form>
+<h2>What members get</h2>
+<ul>
+<li>The members' Google discussion group</li>
+<li>Free telescope help, from first light to advanced</li>
+<li>Borrowing scopes and gear from the <a href="loaners.html">loaner program</a></li>
+<li><i>The Eclipse</i>, the monthly club newsletter</li>
+<li>Discounted <i>Astronomy</i> and <i>Sky &amp; Telescope</i> subscriptions</li>
+<li>Membership in the Astronomical League, including its quarterly journal <i>The Reflector</i></li>
+<li>A vote in BSAS elections</li>
+<li>Private star parties, and reserved access to Dyer Observatory events</li>
+</ul>
+<h2>Magazine discounts</h2>
+<p>To start or renew <i>Astronomy</i> or <i>Sky &amp; Telescope</i> at the club rate, sign in to your <a href="https://nightsky.jpl.nasa.gov/" target="_blank" rel="noopener">Night Sky Network</a> account and use the subscription links there.</p>
+<p>Questions about membership? Email <a href="mailto:membership@bsasnashville.com">membership@bsasnashville.com</a>.</p>
 </div></div></div>
 '''
 page("join.html","Join BSAS","join.html",join)
 
 # ---------------- Contact ----------------
 contact = pagehead("Contact","Get in touch","Questions about star parties, joining, or bringing BSAS to your school or library.") + '''<div class="content"><div class="wrap"><div class="cards">
- <div class="card"><h3>Email</h3><p><a href="mailto:info@bsasnashville.com">info@bsasnashville.com</a></p><p class="muted" style="margin:0">We usually reply within a few days.</p></div>
+ <div class="card"><h3>Email</h3><p><a href="mailto:info@bsasnashville.com">info@bsasnashville.com</a></p><p class="muted" style="margin:0">General questions. We usually reply within a few days.</p></div>
+ <div class="card"><h3>Membership</h3><p><a href="mailto:membership@bsasnashville.com">membership@bsasnashville.com</a></p><p class="muted" style="margin:0">Joining, renewing, and member benefits.</p></div>
+ <div class="card"><h3>Website</h3><p><a href="mailto:webmaster@bsasnashville.com">webmaster@bsasnashville.com</a></p><p class="muted" style="margin:0">Spotted a problem on this site? Let us know.</p></div>
  <div class="card"><h3>Mail</h3><p style="margin:0">Barnard-Seyfert Astronomical Society<br>P.O. Box 150713<br>Nashville, TN 37215-0713</p></div>
  <div class="card"><h3>Meet us</h3><p class="muted" style="margin:0">The easiest way to meet the club is a monthly meeting or public star party. See the <a href="events.html">events page</a>.</p></div>
 </div></div></div>
 '''
 page("contact.html","Contact · BSAS","contact.html",contact)
+
+# ---------------- About ----------------
+OFFICERS = [("President","Steve Hughes"),("Vice President","Gene Mathews"),("Secretary","Bud Hamblen"),("Treasurer","Natalie Preston"),("Ex-officio","Tom Beckermann")]
+DIRECTORS = ["Stephanie Brake","Donna Burgess","Tony Drinkwine","Keith Rainey","Andy Reeves","Theo Wellington"]
+about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-volunteer, nonprofit club for anyone who loves the night sky, from first-time stargazers to seasoned observers.") + '''<div class="content"><div class="wrap"><div class="prose">
+<h2>Monthly meetings</h2>
+<p>Unless the <a href="events.html">calendar</a> says otherwise, BSAS meets on the <b>third Wednesday of each month</b> at <a href="https://warnerparks.org/" target="_blank" rel="noopener">Warner Park Nature Center</a>, 7311 Highway 100. Meetings are also streamed on Zoom for members and on YouTube.</p>
+<p>Members or guest speakers talk about some part of astronomy or observing, from how the universe formed to how to build your own telescope. Meetings are informal, with time to chat. <b>You don't have to be a member to come.</b></p>
+<h2>Star parties and outreach</h2>
+<p>BSAS runs free public star parties at parks around Nashville, often timed to a special sky event such as a lunar eclipse or a meteor shower. We celebrate Astronomy Day, and members visit schools to set up telescopes for children and their parents. Members also meet up for their own observing nights when the weather allows.</p>
+<h2>Leadership</h2>
+<div class="cards">
+ <div class="card"><span class="k">Officers</span><ul class="plain">''' + "".join(f"<li><b>{n}</b> · {r}</li>" for r,n in OFFICERS) + '''</ul></div>
+ <div class="card"><span class="k">Directors at large</span><ul class="plain">''' + "".join(f"<li>{n}</li>" for n in DIRECTORS) + '''</ul></div>
+</div>
+<p class="small muted">Board elections are held each December at the member meeting.</p>
+<h2 id="donate">Support BSAS</h2>
+<p>BSAS is a 501(c)(3) charitable organization and entirely volunteer-run, so donations go straight to education and outreach: the telescope loan program, teaching materials, and this website. To make a donation, or to ask how your organization can support BSAS, email <a href="mailto:info@bsasnashville.com">info@bsasnashville.com</a>.</p>
+<h2>How the club is run</h2>
+<p>BSAS was incorporated in Tennessee in 1983. Read the <a href="charter.html">charter</a> and the <a href="https://bsasnashville.com/about/bylaws.php" target="_blank" rel="noopener">bylaws</a>.</p>
+<p>We're proud members of the <a href="https://www.astroleague.org/" target="_blank" rel="noopener">Astronomical League</a>, <a href="https://darksky.org/" target="_blank" rel="noopener">DarkSky International</a> and <a href="https://nightsky.jpl.nasa.gov/" target="_blank" rel="noopener">NASA's Night Sky Network</a>.</p>
+</div></div></div>
+'''
+page("about.html","About · BSAS","about.html",about)
+
+# ---------------- Charter ----------------
+CHARTER = [
+ "Be it known that A. M. Heiser, Alexander Komives, Troy Bentley, Terry Saltsman, Hubert H. Crowder, and Edmund W. Benz, M.D., hereby constitute a body politic and corporate, pursuant to the provisions of the Tennessee General Corporation Act, by the name and style of the Barnard-Seyfert Astronomical Society.",
+ "The duration of the corporation is perpetual.",
+ "The address of the principal office for the Barnard-Seyfert Astronomical Society shall be c/o Dyer Observatory, 1000 Oman Drive, Brentwood, Tennessee, 37027, Davidson County.",
+ "The purposes for which the Barnard-Astronomical Society is incorporated are: the advancement of the science of astronomy; the support and encouragement of the exploration and utilization of space for the advancement of civilization.",
+ "To promote the purposes for which it is hereby incorporated the Barnard-Seyfert Astronomical Society may engage in, acquire or operate the following : publishing of books, pamphlets, magazines, journals, calendars, other periodicals, including electronic data communications; sponsor educational or informal seminars, lectures, fellowships, conventions and meetings; facilities such as observatories, planetariums, exhibit halls, lecture halls and libraries; and other activities such as demonstrations, field trips, star-parties, expeditions, studies, prizes, awards and competitions.",
+ "Said Barnard-Seyfert Astronomical Society is organized exclusively for educational and scientific purposes, including, for such purposes, the making of distributions to organizations that qualify as exempt organizations under sections 501(c)(3) of the Internal Revenue Code of 1954 (or the corresponding provision of any future United States Internal Revenue Law).",
+ "No part of the net earnings of the Barnard-Seyfert Astronomical Society shall inure to the benefit of, or be distributable to its members, directors, officers, or other private persons, except that the Barnard-Seyfert Astronomical Society shall be authorized and empowered to pay reasonable compensation for services rendered and to make payments and distributions in furtherance of the purposes set forth in this Charter hereof. No substantial part of the activities of the Barnard-Seyfert Astronomical Society shall be in the carrying on of propaganda, or otherwise attempting to influence legislation, and the Barnard-Seyfert Astronomical Society shall not participate in, or intervene in (including the publishing or distribution of statements) any political campaign on behalf of any candidate for public office. Notwithstanding any other provision of these articles, the Barnard-Seyfert Astronomical Society shall not carry on any other activities not permitted to be carried on (a) by a corporation exempt from federal income tax under section 501(c)(3) of the Internal Revenue Code of 1954 (or the corresponding provision of any future United States Internal Law).",
+ "Upon dissolution of the Barnard-Seyfert Astronomical Society, the Board of Directors shall, after paying and making provision for the payment of all liabilities of the Barnard-Seyfert Astronomical Society, dispose of all the assets of the Barnard-Seyfert Astronomical Society exclusively for the purpose of the Barnard-Seyfert Astronomical Society in such manner, or to such organization or organizations organized and operated exclusively for educational, or scientific purposes as shall at the time qualify as an exempt organization or organizations under the section 501(c)(3) of the Internal Revenue Code of 1954 (or the corresponding provision of any future United States Internal Law), as the Board of Directors may determine. Any such assets not so disposed of shall be disposed of by the Court of Common Pleas of the county in which the principal office of the Barnard-Seyfert Astronomical Society is located, exclusively for such purposes or to such organization or organizations as said Court shall determine, which are organized and operated exclusively for such purposes.",
+]
+charter = pagehead("About BSAS","Charter of incorporation","Filed with the Tennessee Secretary of State, July 23, 1983.") + '<div class="content"><div class="wrap"><div class="prose">' + "".join(f"<p>{html.escape(p)}</p>" for p in CHARTER) + '<p><a href="about.html">&larr; Back to About BSAS</a></p></div></div></div>\n'
+page("charter.html","Charter · BSAS","about.html",charter)
+
+# ---------------- Hatch Show Print poster ----------------
+hatch = pagehead("90th anniversary","Our Hatch Show Print poster","A one-time run of 100 prints, made with Nashville's legendary letterpress shop to mark 90 years of BSAS.") + '''<div class="content"><div class="wrap"><div class="prose">
+<p>Hatch Show Print has been making posters for concerts and events for 140 years, and BSAS is the first astronomy club they've printed for.</p>
+<p>The moon at the center comes from a wood-grain block the shop has used for more than 50 years. The telescope beside it is a brand-new block cut just for this poster. It's printed in three colors: pale yellow for the moon, metallic gold for the small stars, circles and figures, then night-sky blue. Where the blue crosses the gold it deepens, leaving the stargazers along the bottom as silhouettes.</p>
+<p>Each print is about 13&frac34; by 22&frac14; inches, frame not included. This was a single printing, so these 100 are all there will ever be.</p>
+<h2>Get one</h2>
+<p><b>$20</b> at any member meeting, or <b>$25</b> with shipping. When ordering for shipping, please include your mailing address in PayPal.</p>
+<form class="paypal-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+<input type="hidden" name="cmd" value="_s-xclick"><input type="hidden" name="hosted_button_id" value="4ESP23GYT22BL"><input type="hidden" name="on0" value="Hatch Show Print"><input type="hidden" name="currency_code" value="USD">
+<label for="hatch-opt">Option</label>
+<select id="hatch-opt" name="os0"><option value="Pickup only">Pickup only $20.00 USD</option><option value="With Shipping">With Shipping $25.00 USD</option></select>
+<button class="btn btn-gold" type="submit">Order with PayPal</button>
+</form>
+</div></div></div>
+'''
+page("hatch.html","Hatch Show Print poster · BSAS","hatch.html",hatch)
+
 # Cache-busting: add ?v=<fingerprint> to every CSS/JS/image link, so visitors get the new
 # file as soon as it changes instead of a copy their browser saved up to 10 minutes earlier.
 import hashlib, re

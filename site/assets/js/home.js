@@ -70,7 +70,7 @@
         esc(B.shortDate(next.start)) + "</b>" + esc(B.placeName(next)) + " · " + esc(B.time(next.start)) + " " + B.sourceTag(next) +
         (next.status ? '<div style="margin-top:8px">' + B.statusBadge(next) + "</div>" : "") + "</a>";
     }
-    html += '<a class="tile" href="#history"><span class="k">90th anniversary</span><b>Hatch Show poster</b>Limited run of 100 prints, $20 at meetings</a></div></div>';
+    html += '<a class="tile" href="hatch.html"><span class="k">90th anniversary</span><b>Hatch Show poster</b>Limited run of 100 prints, $20 at meetings</a></div></div>';
     return html;
   }
 

@@ -239,3 +239,14 @@ dl.meta dd{margin:0;color:#fff}
 @media print{.proto,.site-head,.menu-btn{display:none}}
 
 .tsky .gear{color:#e2c37a}
+
+/* ---------- Content pages ---------- */
+.paypal-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 8px;padding:16px 18px;background:#0e1222;border:1px solid var(--line2);border-radius:12px}
+.paypal-form label{font-weight:600;color:#fff}
+.paypal-form select{font:inherit;font-size:16px;color:#fff;background:#151a2c;border:1px solid var(--line2);border-radius:8px;padding:9px 12px}
+.paypal-form button{border:0;cursor:pointer;font:inherit;font-weight:600}
+.link-list{columns:2 260px;padding-left:18px;margin:10px 0 0}
+.link-list li{margin:0 0 8px;break-inside:avoid}
+ul.plain{list-style:none;padding:0;margin:8px 0 0}
+ul.plain li{margin:0 0 6px}
+.prose .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

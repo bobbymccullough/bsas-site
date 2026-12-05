@@ -57,7 +57,7 @@ window.BSAS_CONFIG = {
 
   // Payment links. Replace with the treasurer's real PayPal links.
   paypal: {
-    donateUrl: "https://www.paypal.com/donate",   // placeholder
+    donateUrl: "about.html#donate",   // until the treasurer sets up a PayPal donate button
     joinUrl: "join.html"
   },
 
