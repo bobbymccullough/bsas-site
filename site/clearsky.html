@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=55bbee60">
+<link rel="stylesheet" href="assets/css/site.css?v=4aba64e7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,13 +26,18 @@
 <div class="page-head"><div class="wrap"><div class="eyebrow">Will it be clear?</div><h1>Clear Sky Chart</h1><p>The astronomer's forecast for Nashville: cloud cover, transparency and seeing, hour by hour for the next two days.</p></div></div>
 <div class="content"><div class="wrap">
 <div class="csc"><a href="https://www.cleardarksky.com/c/NashTEkey.html" target="_blank" rel="noopener"><img src="https://www.cleardarksky.com/c/NashTEcsk.gif?c=468038" alt="Clear Sky Chart for Nashville, Tennessee: hour-by-hour forecast of cloud cover, transparency, seeing, darkness, wind, humidity and temperature" width="1284" height="408" loading="lazy"></a></div>
-<div class="prose">
-<h2>How to read it</h2>
-<p>Each column is one hour, starting now. In the top rows, <b>darker blue is better</b>:</p>
-<ul><li><b>Cloud cover:</b> dark blue is clear, white is overcast.</li><li><b>Transparency:</b> how clear the air is. It matters most for faint galaxies and nebulae.</li><li><b>Seeing:</b> how steady the air is. It matters most for the moon, planets and double stars.</li><li><b>Darkness:</b> black is a dark sky. Moonlight and twilight show as blue to white.</li></ul>
-<p>Click the chart for the full key and the forecast details. Charts are made by Attilla Danko at <a href="https://www.cleardarksky.com/" target="_blank" rel="noopener">ClearDarkSky.com</a> from Canadian Meteorological Centre forecasts.</p>
-<p><a href="events.html">See upcoming star parties &rarr;</a></p>
-</div>
+<p class="csc-help"><button class="btn btn-ghost" type="button" data-open="csc-key">How to read the chart</button> <a class="btn btn-ghost" href="events.html">Upcoming star parties</a></p>
+<dialog id="csc-key" class="popup" aria-labelledby="csc-key-h">
+  <form method="dialog"><button class="popup-x" aria-label="Close">&times;</button></form>
+  <h2 id="csc-key-h">How to read the Clear Sky Chart</h2>
+  <p>Each column is one hour, starting now. In the top rows, <b>darker blue is better</b>:</p>
+  <ul><li><b>Cloud cover:</b> dark blue is clear, white is overcast.</li><li><b>Transparency:</b> how clear the air is. It matters most for faint galaxies and nebulae.</li><li><b>Seeing:</b> how steady the air is. It matters most for the moon, planets and double stars.</li><li><b>Darkness:</b> black is a dark sky. Moonlight and twilight show as blue to white.</li></ul>
+  <p>Click the chart for the full key and the forecast details. Charts are made by Attilla Danko at <a href="https://www.cleardarksky.com/" target="_blank" rel="noopener">ClearDarkSky.com</a> from Canadian Meteorological Centre forecasts.</p>
+</dialog>
+<script>
+document.addEventListener("click",function(e){var b=e.target.closest("[data-open]");if(!b)return;var d=document.getElementById(b.getAttribute("data-open"));if(d&&d.showModal){d.showModal();}});
+document.addEventListener("click",function(e){if(e.target.tagName==="DIALOG")e.target.close();});
+</script>
 <section class="band-in" aria-labelledby="now-h">
   <div class="sec-head"><h2 id="now-h">Right now: <span id="now-where">Nashville</span></h2>
     <span class="btns"><button class="btn btn-ghost" id="use-loc" type="button">Use my location</button><button class="btn btn-ghost" id="use-home" type="button" hidden>Back to Nashville</button></span></div>
