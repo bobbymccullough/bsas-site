@@ -290,6 +290,7 @@ page("charter.html","Charter · BSAS","about.html",charter)
 
 # ---------------- Hatch Show Print poster ----------------
 hatch = pagehead("90th anniversary","Our Hatch Show Print poster","A one-time run of 100 prints, made with Nashville's legendary letterpress shop to mark 90 years of BSAS.") + '''<div class="content"><div class="wrap"><div class="prose">
+<figure class="poster"><img src="assets/img/hatch-poster.jpg" width="664" height="979" alt="The BSAS 90th anniversary poster: a pale yellow moon with gold craters and the words 90th Anniversary on a night-blue sky, silhouettes of stargazers at a telescope along the bottom, and Nashville TN across the foot." loading="lazy"></figure>
 <p>Hatch Show Print has been making posters for concerts and events for 140 years, and BSAS is the first astronomy club they've printed for.</p>
 <p>The moon at the center comes from a wood-grain block the shop has used for more than 50 years. The telescope beside it is a brand-new block cut just for this poster. It's printed in three colors: pale yellow for the moon, metallic gold for the small stars, circles and figures, then night-sky blue. Where the blue crosses the gold it deepens, leaving the stargazers along the bottom as silhouettes.</p>
 <p>Each print is about 13&frac34; by 22&frac14; inches, frame not included. This was a single printing, so these 100 are all there will ever be.</p>
