@@ -57,7 +57,7 @@ FOOT = f'''</main>
         <a href="https://www.instagram.com/bsasnashville/" aria-label="BSAS on Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4c2.6 0 2.9 0 3.9.1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.9-1.4-4-4C4 14.9 4 14.6 4 12s0-2.9.1-3.9c.1-2.6 1.4-3.9 4-4C9.1 4 9.4 4 12 4zm0-2C9.3 2 9 2 7.9 2.1 4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
         <a href="https://www.youtube.com/@bsasnashville_astro" aria-label="BSAS on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.7 3-5.7 3z"/></svg></a>
       </div>
-      <a class="btn btn-gold" data-paypal-donate href="about.html#donate">Donate to BSAS</a>
+      <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
       <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="loaners.html">Loaner telescopes (members)</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
@@ -90,7 +90,7 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 </div></section>
 
 <section class="band" aria-label="Join and donate"><div class="wrap">
-  <div class="join-banner"><p><b>Like what you see?</b> Join BSAS, from $15 a year.</p><div class="btns"><a class="btn btn-gold" href="join.html">Join BSAS</a><a class="btn btn-ghost" data-paypal-donate href="about.html#donate">Donate</a></div></div>
+  <div class="join-banner"><p><b>Like what you see?</b> Join BSAS, from $15 a year.</p><div class="btns"><a class="btn btn-gold" href="join.html">Join BSAS</a><a class="btn btn-ghost" data-paypal-donate href="donate.html">Donate</a></div></div>
 </div></section>
 
 <section class="band" id="tonight" aria-labelledby="tonight-h"><div class="wrap">
@@ -266,13 +266,83 @@ about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-vo
 </div>
 <p class="small muted">Board elections are held each December at the member meeting.</p>
 <h2 id="donate">Support BSAS</h2>
-<p>BSAS is a 501(c)(3) charitable organization and entirely volunteer-run, so donations go straight to education and outreach: the telescope loan program, teaching materials, and this website. To make a donation, or to ask how your organization can support BSAS, email <a href="mailto:info@bsasnashville.com">info@bsasnashville.com</a>.</p>
+<p>BSAS is a 501(c)(3) charitable organization and entirely volunteer-run, so donations go straight to education and outreach: the telescope loan program, teaching materials, and this website. You can give money, equipment, or even a dark place to observe. <a href="donate.html">See ways to donate</a>.</p>
 <h2>How the club is run</h2>
 <p>BSAS was incorporated in Tennessee in 1983. Read the <a href="charter.html">charter</a> and the <a href="https://bsasnashville.com/about/bylaws.php" target="_blank" rel="noopener">bylaws</a>.</p>
 <p>We're proud members of the <a href="https://www.astroleague.org/" target="_blank" rel="noopener">Astronomical League</a>, <a href="https://darksky.org/" target="_blank" rel="noopener">DarkSky International</a> and <a href="https://nightsky.jpl.nasa.gov/" target="_blank" rel="noopener">NASA's Night Sky Network</a>.</p>
 </div></div></div>
 '''
 page("about.html","About · BSAS","about.html",about)
+
+# ---------------- Donate ----------------
+donate = pagehead("Support BSAS","Donate to BSAS","BSAS is an all-volunteer 501(c)(3) nonprofit. Gifts of money, gear, or a dark place to observe all go straight to free public astronomy.") + '''<div class="content"><div class="wrap"><div class="prose">
+<h2>Give money</h2>
+<p>Donations pay for the telescope loan program, outreach materials, and this website.</p>
+<div id="donate-paypal"></div>
+<p>To give by check, make it payable to <b>Barnard-Seyfert Astronomical Society</b> and mail it to P.O. Box 150713, Nashville, TN 37215-0713, or hand it to the treasurer at any meeting.</p>
+
+<h2>Offer something else</h2>
+<p>Gear, a dark field, or your time can help as much as money. Tell us what you have in mind and a board member will get back to you.</p>
+<ul>
+<li><b>Telescopes, eyepieces, mounts, books</b> or other gear, for the loaner program or outreach</li>
+<li><b>Dark sky:</b> a field or property away from city lights where members could observe now and then</li>
+<li><b>Skills or time:</b> help with events, photography, the website, or a talk at a meeting</li>
+</ul>
+<div id="donate-form-slot"></div>
+<form id="offer-form" class="offer-form">
+  <div class="row2">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+  </div>
+  <div class="row2">
+    <label><span>Phone <span class="muted">(optional)</span></span><input name="phone" type="tel" autocomplete="tel"></label>
+    <label><span>City or county <span class="muted">(optional)</span></span><input name="where" placeholder="Helps for dark-sky sites"></label>
+  </div>
+  <fieldset><legend>What would you like to offer?</legend>
+    <label class="check"><input type="checkbox" name="kind" value="Equipment"> Telescope or other equipment</label>
+    <label class="check"><input type="checkbox" name="kind" value="Dark-sky site"> Dark-sky access on my property</label>
+    <label class="check"><input type="checkbox" name="kind" value="Skills or time"> Skills or time</label>
+    <label class="check"><input type="checkbox" name="kind" value="Other"> Something else</label>
+  </fieldset>
+  <label>Tell us about it<textarea name="details" rows="5" required placeholder="For gear: what it is and its condition. For a site: roughly where, how dark, parking and access."></textarea></label>
+  <button class="btn btn-gold" type="submit">Send to BSAS</button>
+  <p class="small muted" id="offer-note">This opens your email app with your answers filled in, addressed to info@bsasnashville.com. Nothing is sent until you press Send there.</p>
+</form>
+<p class="small muted">BSAS is a 501(c)(3) charitable organization. Ask the treasurer if you need a receipt for your records.</p>
+</div></div></div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var D=BSAS_CONFIG.donate||{}, pp=document.getElementById("donate-paypal");
+  pp.innerHTML = D.paypalUrl
+    ? '<p><a class="btn btn-gold" href="'+D.paypalUrl+'" target="_blank" rel="noopener">Donate with PayPal</a></p>'
+    : '<p class="stub"><b>Coming soon:</b> giving online with PayPal. For now, please send a check (below) or <a href="mailto:'+BSAS_CONFIG.contactEmail+'?subject=Donation%20to%20BSAS">email us</a>.</p>';
+  var f=document.getElementById("offer-form");
+  if (D.offerFormUrl) {  // a Google Form, if the club sets one up: answers land in a Google Sheet
+    f.style.display="none";
+    document.getElementById("donate-form-slot").innerHTML='<p><a class="btn btn-gold" href="'+D.offerFormUrl+'" target="_blank" rel="noopener">Tell us what you&rsquo;d like to offer</a></p>';
+    return;
+  }
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new FormData(f), kinds=d.getAll("kind").join(", ")||"Not specified";
+    var body="Name: "+d.get("name")+"\\nEmail: "+d.get("email")+"\\nPhone: "+(d.get("phone")||"-")+"\\nCity or county: "+(d.get("where")||"-")+
+             "\\nOffering: "+kinds+"\\n\\n"+d.get("details")+"\\n\\n(Sent from the Donate page of the BSAS website)";
+    location.href="mailto:"+(D.offerEmail||BSAS_CONFIG.contactEmail)+"?subject="+encodeURIComponent("Donation offer: "+kinds)+"&body="+encodeURIComponent(body);
+  });
+});
+</script>
+'''
+page("donate.html","Donate · BSAS","donate.html",donate)
+
+# ---------------- Placeholder for the PayPal donate button (test site only) ----------------
+creep = '''<div class="content"><div class="wrap" style="text-align:center;padding:12vh 0">
+<div class="eyebrow">Placeholder</div>
+<h1 style="font-size:clamp(44px,8vw,96px);margin:14px 0 18px">Stop Scope Creep!</h1>
+<p class="lead" style="margin:0 auto 26px;max-width:46ch;color:#c9cfe2">The real PayPal donate button goes here once the treasurer sets it up. Until then, put down the credit card and step away from the 16-inch Dobsonian.</p>
+<p><a class="btn btn-ghost" href="donate.html">&larr; Back to Donate</a></p>
+</div></div>
+'''
+page("stop-scope-creep.html","Stop Scope Creep! · BSAS","donate.html",creep)
 
 # ---------------- Charter ----------------
 CHARTER = [

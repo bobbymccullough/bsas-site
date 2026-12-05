@@ -253,3 +253,14 @@ ul.plain li{margin:0 0 6px}
 .poster{margin:0 0 18px}
 .poster img{width:100%;max-width:340px;height:auto;display:block;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media (min-width:900px){.poster{float:right;width:300px;margin:4px -340px 18px 32px}}
+
+.offer-form{display:grid;gap:14px;margin:18px 0;padding:20px;background:#0e1222;border:1px solid var(--line2);border-radius:12px}
+.offer-form label{display:grid;gap:6px;font-weight:600;color:#fff}
+.offer-form input,.offer-form textarea{font:inherit;font-weight:400;font-size:16px;color:#fff;background:#151a2c;border:1px solid var(--line2);border-radius:8px;padding:10px 12px}
+.offer-form input:focus,.offer-form textarea:focus,.paypal-form select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.offer-form .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.offer-form fieldset{border:1px solid var(--line2);border-radius:8px;padding:10px 14px 12px;margin:0}
+.offer-form legend{padding:0 6px;font-weight:600;color:#fff}
+.offer-form label.check{display:flex;align-items:center;gap:10px;font-weight:400;color:#c9cfe2;margin:6px 0}
+.offer-form button{border:0;cursor:pointer;font:inherit;font-weight:600;justify-self:start}
+.offer-form .muted{font-weight:400}
