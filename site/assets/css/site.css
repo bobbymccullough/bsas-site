@@ -270,3 +270,16 @@ ul.plain li{margin:0 0 6px}
 .creep>div{max-width:520px}
 .creep h1{font-size:clamp(40px,6vw,72px);margin:10px 0 14px;line-height:1.02}
 .creep .lead{color:#c9cfe2;margin-bottom:22px}
+
+/* Members area */
+.m-form{max-width:520px}
+.m-code{font-family:var(--mono);font-size:24px!important;letter-spacing:.3em;max-width:220px}
+.m-msg{margin:0;min-height:1.2em;font-weight:600;color:#c9cfe2}
+.m-msg.bad{color:var(--off)}
+.m-who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+a.m-card{color:inherit;text-decoration:none;transition:border-color .15s}
+a.m-card:hover,a.m-card:focus{border-color:var(--gold)}
+.m-sec{margin-top:36px}
+.loan-banner{margin-top:14px}
+.csc{overflow-x:auto;margin:0 0 24px;padding:14px;background:#fff;border-radius:var(--r);max-width:max-content}
+.csc img{display:block;max-width:none}

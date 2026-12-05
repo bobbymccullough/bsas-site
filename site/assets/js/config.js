@@ -91,6 +91,14 @@ window.BSAS_CONFIG = {
     sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQE9YVj1Ne5KqyH6nTLmmAl-O3fh-DMppDafdeGlZrMrn5MLfLqPsdmDj1fuLgOLeiqgmjqPsHWyZrz/pub?gid=1965430682&single=true&output=csv"
   },
 
+  /* ---------------- Members area (members.html) ----------------
+     The sign-in and the members-only content come from the club's Google script
+     (apps-script/members-signin.gs, set up as in SETUP.md "Members sign-in").
+     Paste its web app URL here (it ends in /exec). Leave "" to show "coming soon".   */
+  members: {
+    scriptUrl: ""
+  },
+
   /* ---------------- For officers page (admin.html) ----------------
      Links to the club's Google files. Google decides who can open them: to make someone
      an admin, share the files with their email as "Editor". Leave a link "" until it exists. */

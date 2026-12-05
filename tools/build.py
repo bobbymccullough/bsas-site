@@ -9,8 +9,8 @@ TEST_SITE = True
 ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
-NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("about.html","About"),("faq.html","FAQ"),
-       ("volunteer.html","Volunteer"),("loaners.html","Loaner scopes"),("contact.html","Contact")]
+NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("clearsky.html","Clear Sky"),("about.html","About"),("faq.html","FAQ"),
+       ("volunteer.html","Volunteer"),("members.html","Members"),("contact.html","Contact")]
 
 LOGO = '<img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt="">'
 
@@ -60,7 +60,7 @@ FOOT = f'''</main>
       <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="loaners.html">Loaner telescopes (members)</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society{STAMP}</span></div>
@@ -91,6 +91,7 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 
 <section class="band" aria-label="Join and donate"><div class="wrap">
   <div class="join-banner"><p><b>Like what you see?</b> Join BSAS, from $15 a year.</p><div class="btns"><a class="btn btn-gold" href="join.html">Join BSAS</a><a class="btn btn-ghost" data-paypal-donate href="donate.html">Donate</a></div></div>
+  <div class="join-banner loan-banner"><p><b>Try before you buy.</b> Members can borrow telescopes, binoculars and more from the club.</p><div class="btns"><a class="btn btn-ghost" href="loaners.html">See loaner equipment</a></div></div>
 </div></section>
 
 <section class="band" id="tonight" aria-labelledby="tonight-h"><div class="wrap">
@@ -132,7 +133,7 @@ events = pagehead("Events","Star parties, meetings and more","Public star partie
   <div class="cards" style="margin-top:30px">
     <div class="card"><h3>Cancellation policy</h3><p class="muted" style="margin:0">Clouds happen. For star parties we set the status in the club calendar by 3 pm on the day: <span class="status go">ON</span> <span class="status watch">WEATHER CHECK</span> <span class="status off">CANCELLED</span>. Meetings go ahead whatever the weather.</p></div>
     <div class="card"><h3>Put it on your phone</h3><p class="muted">Subscribe to the club calendar and changes, including cancellations, show up on your phone by themselves.</p><p class="btns" style="margin:0"><a class="btn btn-ghost" id="sub-google" href="#" target="_blank" rel="noopener">Google Calendar</a><a class="btn btn-ghost" id="sub-ics" href="#">iPhone / Outlook</a></p></div>
-    <div class="card"><h3>Will it be clear?</h3><p class="muted">The Clear Sky Chart forecasts cloud cover, transparency and seeing for Nashville, hour by hour.</p><a class="btn btn-ghost" href="https://www.cleardarksky.com/c/NashTEkey.html" target="_blank" rel="noopener">Nashville Clear Sky Chart</a></div>
+    <div class="card"><h3>Will it be clear?</h3><p class="muted">The Clear Sky Chart forecasts cloud cover, transparency and seeing for Nashville, hour by hour.</p><a class="btn btn-ghost" href="clearsky.html">Nashville Clear Sky Chart</a></div>
     <div class="card"><h3>Where the events come from</h3><p class="muted" style="margin:0">Events tagged <span class="tag-nsn" style="margin:0">NSN</span> are also listed on NASA's Night Sky Network and copied in every night. <span class="tag-club" style="margin:0">CLUB</span> events are added by club officers.</p></div>
   </div>
   <h2 style="margin-top:34px">More astronomy around Middle Tennessee</h2>
@@ -189,21 +190,38 @@ vol = pagehead("Volunteer","Lend a hand","A few hours here and there keeps star 
 '''
 page("volunteer.html","Volunteer · BSAS","volunteer.html",vol)
 
-# ---------------- Loaners ----------------
-loan = pagehead("Members only","Loaner telescopes","BSAS members can borrow a club telescope to try at home before buying one of their own.") + '''<div class="content"><div class="wrap"><div class="prose">
+# ---------------- Loaners (public description; the list and requests are behind members sign-in) ----------------
+loan = pagehead("For members","Loaner equipment","Try a telescope at home before you buy one. BSAS members can borrow club telescopes, binoculars and other gear.") + '''<div class="content"><div class="wrap"><div class="prose">
+<h2>What you can borrow</h2>
+<p>The club keeps a small collection of equipment for members to use at home: telescopes for beginners and for more experienced observers, binoculars, and accessories. It's a good way to find out what suits you before spending money, or to try something new.</p>
 <h2>How it works</h2>
-<ol><li>Check the list below for a scope that suits you.</li><li>Email the loan coordinator with the scope you'd like and when you can pick it up.</li><li>Pick it up at a meeting, use it for the loan period, and bring it back with all its parts.</li></ol>
-<h2>Available scopes</h2>
-<div class="cards">
- <div class="card"><span class="k">Placeholder</span><h3>8-inch Dobsonian</h3><p class="muted" style="margin:0">Easy to use, great on the moon, planets and star clusters.</p></div>
- <div class="card"><span class="k">Placeholder</span><h3>Small refractor</h3><p class="muted" style="margin:0">Light and quick to set up. Good for a first look.</p></div>
-</div>
-<h2>Rules</h2>
-<p class="muted">Loan length, deposit and how long someone must be a member are still to be set by the loan coordinator.</p>
-<div class="stub"><b>Draft:</b> scopes and rules are placeholders until the loan coordinator fills them in. The live page won't need a login; members get the request address through the club's Google Group.</div>
+<ol><li>Sign in to the members area to see the current list and what's available.</li><li>Request the item you'd like from there.</li><li>Pick it up, enjoy it for the loan period, and bring it back with all its parts.</li></ol>
+<p><a class="btn btn-gold" href="members.html#loaners">Members: sign in to see the list</a></p>
+<p class="muted">Not a member yet? Membership starts at $15 a year. <a href="join.html">Join BSAS</a></p>
 </div></div></div>
 '''
-page("loaners.html","Loaner telescopes · BSAS","loaners.html",loan)
+page("loaners.html","Loaner equipment · BSAS","members.html",loan)
+
+# ---------------- Members (sign-in and members-only content come from the club's Google script) ----------------
+members = pagehead("Members","Members area","Borrow club equipment, get the Natchez Trace permit, and more. Sign in with the email the club has for you.") + '''<div class="content"><div class="wrap">
+<div id="members-app"><noscript><p>Turn on JavaScript to sign in.</p></noscript><p class="loading">Loading…</p></div>
+</div></div>
+'''
+page("members.html","Members · BSAS","members.html",members,scripts=["assets/js/members.js"])
+
+# ---------------- Clear Sky Chart (public) ----------------
+clearsky = pagehead("Will it be clear?","Clear Sky Chart","The astronomer's forecast for Nashville: cloud cover, transparency and seeing, hour by hour for the next two days.") + '''<div class="content"><div class="wrap">
+<div class="csc"><a href="https://www.cleardarksky.com/c/NashTEkey.html" target="_blank" rel="noopener"><img src="https://www.cleardarksky.com/c/NashTEcsk.gif?c=468038" alt="Clear Sky Chart for Nashville, Tennessee: hour-by-hour forecast of cloud cover, transparency, seeing, darkness, wind, humidity and temperature" width="681" height="291" loading="lazy"></a></div>
+<div class="prose">
+<h2>How to read it</h2>
+<p>Each column is one hour, starting now. In the top rows, <b>darker blue is better</b>:</p>
+<ul><li><b>Cloud cover:</b> dark blue is clear, white is overcast.</li><li><b>Transparency:</b> how clear the air is. It matters most for faint galaxies and nebulae.</li><li><b>Seeing:</b> how steady the air is. It matters most for the moon, planets and double stars.</li><li><b>Darkness:</b> black is a dark sky. Moonlight and twilight show as blue to white.</li></ul>
+<p>Click the chart for the full key and the forecast details. Charts are made by Attilla Danko at <a href="https://www.cleardarksky.com/" target="_blank" rel="noopener">ClearDarkSky.com</a> from Canadian Meteorological Centre forecasts.</p>
+<p><a href="events.html">See upcoming star parties &rarr;</a></p>
+</div>
+</div></div>
+'''
+page("clearsky.html","Clear Sky Chart · BSAS","clearsky.html",clearsky)
 
 # ---------------- Join ----------------
 join = pagehead("Join and support","Join BSAS","Members keep star parties free for everyone, and get a lot back.") + '''<div class="content"><div class="wrap"><div class="prose">
@@ -408,6 +426,7 @@ for page_file in OUT.glob("*.html"):
 # only the people each file is shared with. To make someone an admin, share the files with them.
 # The links themselves are set in config.js (admin: {...}).
 admin = pagehead("For officers","Update the website","Everything on the site comes from the club's Google files. Edit them there and the site follows within a few minutes.") + '''<div class="content"><div class="wrap">
+<div id="admin-gate"></div><div id="admin-body">
 <div class="join-banner" style="margin-bottom:22px"><p><b>Start here:</b> the shared "BSAS Website" folder in Google Drive holds every Sheet the site reads.</p><div class="btns"><a class="btn btn-gold" data-admin="driveFolder" href="#">Open the website folder</a><a class="btn btn-ghost" data-admin="calendar" href="#">Open the events calendar</a></div></div>
 <div class="cards">
  <div class="card"><h3>Events and cancellations</h3><p>NASA Night Sky Network events copy into the club calendar every night. Add club-only events there, and start an event's title with <b>CANCELLED:</b> or <b>WEATHER CHECK:</b> to show its status.</p><p><a data-admin="calendar" href="#">Events calendar</a></p></div>
@@ -416,10 +435,11 @@ admin = pagehead("For officers","Update the website","Everything on the site com
 </div>
 <h2>If a link says "You need access"</h2>
 <p>That file hasn't been shared with the Google account you're signed in to. Ask the president or secretary to share it with you, or switch Google accounts (your picture at the top right in Google).</p>
-<p class="small muted">This page isn't linked from the rest of the site and search engines are told to skip it, so bookmark it. It holds no private information: Google decides who can open each file.</p>
+<p class="small muted">Officers reach this page from the Members area after signing in. Search engines are told to skip it. The files themselves stay locked by Google: only people they're shared with can open them.</p>
+</div>
 </div></div>
 '''
-page("admin.html","For officers · BSAS","",admin,scripts=["assets/js/admin.js"])
+page("admin.html","For officers · BSAS","",admin,scripts=["assets/js/members.js","assets/js/admin.js"])
 (OUT/"admin.html").write_text((OUT/"admin.html").read_text(encoding="utf-8").replace(f'content="{ROBOTS}"','content="noindex, nofollow"',1), encoding="utf-8")
 
 (OUT/"robots.txt").write_text("User-agent: *\nDisallow: /\n" if TEST_SITE else "User-agent: *\nAllow: /\n", encoding="utf-8")

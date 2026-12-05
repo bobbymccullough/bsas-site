@@ -1,0 +1,230 @@
+/**
+ * BSAS: members-only sign-in for the website.
+ *
+ * How it works:
+ *   1. A member types their email on the website's Members page.
+ *   2. This script checks it against the "Members" tab of the Sheet it lives in.
+ *      If it's there, it emails a 6-digit code (good for 10 minutes).
+ *   3. The member types the code. The script hands back a sign-in pass that lasts 30 days.
+ *   4. With that pass, the Members page asks this script for the members-only content:
+ *      the "Loaner equipment" tab and the Natchez Trace permit file from Drive.
+ *
+ * Nothing members-only is stored in the website itself. Take someone off the Members tab and
+ * their pass stops working straight away. Their role (member or admin) is read fresh each time.
+ *
+ * The Sheet's tabs:
+ *   Members           Email | Name | Role        (Role: member or admin; blank = member)
+ *   Loaner equipment  first column = item name; any other columns are shown as they are
+ *                     (e.g. Type, Description, Status, Notes). A "Status" column gets a badge.
+ *   Settings          Setting | Value           (see SETTING_NAMES below)
+ *
+ * To set up, see "Members sign-in" in SETUP.md. Nothing in this file needs changing.
+ */
+
+var SIGNIN = {
+  CODE_MINUTES: 10,          // how long an emailed code works
+  CODE_TRIES: 5,             // wrong guesses allowed before the code is cancelled
+  RESEND_SECONDS: 60,        // wait before another code can be sent to the same email
+  PASS_DAYS: 30,             // how long a member stays signed in
+  CLUB_NAME: "BSAS (Barnard-Seyfert Astronomical Society)"
+};
+
+var SETTING_NAMES = {
+  permit: "permit file",           // Drive link (or ID) of the Natchez Trace permit
+  permitNote: "permit note",       // optional words shown above the permit button
+  loanContact: "loan contact",     // email for loan requests
+  loanNote: "loan note"            // optional words shown above the loaner list
+};
+
+/* ---------------- Web app entry points ---------------- */
+
+function doGet() {
+  return json_({ ok: true, service: "BSAS members sign-in" });
+}
+
+function doPost(e) {
+  var req;
+  try { req = JSON.parse((e && e.postData && e.postData.contents) || "{}"); }
+  catch (err) { return json_({ ok: false, error: "bad-request" }); }
+  try {
+    switch (req.action) {
+      case "requestCode": return json_(requestCode_(req.email));
+      case "verifyCode":  return json_(verifyCode_(req.email, req.code));
+      case "content":     return json_(content_(req.token));
+      case "permit":      return json_(permit_(req.token));
+      default:            return json_({ ok: false, error: "bad-request" });
+    }
+  } catch (err) {
+    console.error(err);
+    return json_({ ok: false, error: "server", message: "Something went wrong. Please try again later." });
+  }
+}
+
+/* ---------------- Steps ---------------- */
+
+function requestCode_(email) {
+  email = clean_(email);
+  var sent = { ok: true, message: "If that email is on the member list, a code is on its way. Check your inbox (and spam)." };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "bad-email", message: "That doesn't look like an email address." };
+  var member = findMember_(email);
+  if (!member) return sent;                       // same answer either way, so the list can't be guessed
+  var cache = CacheService.getScriptCache(), key = keyFor_(email);
+  if (cache.get("wait:" + key)) return { ok: false, error: "wait", message: "A code was just sent. Please wait a minute before asking again." };
+  if (MailApp.getRemainingDailyQuota() < 1) return { ok: false, error: "quota", message: "The sign-in email limit for today has been reached. Please try again tomorrow." };
+
+  var code = String(100000 + secureInt_(900000));
+  cache.put("code:" + key, JSON.stringify({ h: hash_(email + "|" + code), n: 0 }), SIGNIN.CODE_MINUTES * 60);
+  cache.put("wait:" + key, "1", SIGNIN.RESEND_SECONDS);
+  MailApp.sendEmail({
+    to: email,
+    subject: "Your BSAS sign-in code: " + code,
+    name: "BSAS website",
+    body: "Hi" + (member.name ? " " + member.name : "") + ",\n\n" +
+          "Your code for the BSAS members area is: " + code + "\n\n" +
+          "It works for " + SIGNIN.CODE_MINUTES + " minutes. If you didn't ask for it, you can ignore this email.\n\n" +
+          SIGNIN.CLUB_NAME
+  });
+  return sent;
+}
+
+function verifyCode_(email, code) {
+  email = clean_(email); code = String(code || "").replace(/\D/g, "");
+  var cache = CacheService.getScriptCache(), key = "code:" + keyFor_(email);
+  var saved = cache.get(key);
+  var expired = { ok: false, error: "expired", message: "That code has expired or was used up. Ask for a new one." };
+  if (!saved) return expired;
+  saved = JSON.parse(saved);
+  if (saved.n >= SIGNIN.CODE_TRIES) { cache.remove(key); return expired; }
+  if (code.length !== 6 || hash_(email + "|" + code) !== saved.h) {
+    saved.n++;
+    if (saved.n >= SIGNIN.CODE_TRIES) cache.remove(key);
+    else cache.put(key, JSON.stringify(saved), SIGNIN.CODE_MINUTES * 60);
+    return { ok: false, error: "wrong-code", message: "That code isn't right. Check the latest email and try again." };
+  }
+  cache.remove(key);
+  var member = findMember_(email);
+  if (!member) return { ok: false, error: "not-member", message: "That email is no longer on the member list." };
+  var exp = Date.now() + SIGNIN.PASS_DAYS * 864e5;
+  return { ok: true, token: makePass_(email, exp), expires: exp, name: member.name, role: member.role };
+}
+
+function content_(token) {
+  var who = checkPass_(token);
+  if (!who) return signedOut_();
+  var s = settings_();
+  var loaners = readTab_("Loaner equipment");
+  return {
+    ok: true, email: who.email, name: who.name, role: who.role,
+    loaners: { note: s[SETTING_NAMES.loanNote] || "", contact: s[SETTING_NAMES.loanContact] || "",
+               columns: loaners.columns, rows: loaners.rows },
+    permit: { available: !!fileId_(s[SETTING_NAMES.permit]), note: s[SETTING_NAMES.permitNote] || "" }
+  };
+}
+
+function permit_(token) {
+  var who = checkPass_(token);
+  if (!who) return signedOut_();
+  var id = fileId_(settings_()[SETTING_NAMES.permit]);
+  if (!id) return { ok: false, error: "no-permit", message: "The permit hasn't been added yet. Ask an officer." };
+  var file = DriveApp.getFileById(id), blob = file.getBlob();
+  return { ok: true, name: file.getName(), mimeType: blob.getContentType(), data: Utilities.base64Encode(blob.getBytes()) };
+}
+
+/* ---------------- Sign-in pass ---------------- */
+
+// A pass is "email|expiry" plus a signature only this script can make.
+function makePass_(email, exp) {
+  var body = b64_(email + "|" + exp);
+  return body + "." + sign_(body);
+}
+
+// Returns the member if the pass is genuine, not expired, and the email is still on the list.
+function checkPass_(token) {
+  var parts = String(token || "").split(".");
+  if (parts.length !== 2 || sign_(parts[0]) !== parts[1]) return null;
+  var raw = Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0])).getDataAsString().split("|");
+  if (raw.length !== 2 || !(+raw[1] > Date.now())) return null;
+  return findMember_(raw[0]);
+}
+
+function sign_(text) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(text, secret_())).replace(/=+$/, "");
+}
+
+function secret_() {
+  var p = PropertiesService.getScriptProperties(), s = p.getProperty("PASS_SECRET");
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty("PASS_SECRET", s); }
+  return s;
+}
+
+/** Run this by hand to sign everyone out (every pass stops working). */
+function signEveryoneOut() {
+  PropertiesService.getScriptProperties().deleteProperty("PASS_SECRET");
+  Logger.log("Done. Everyone will need a new code to sign in.");
+}
+
+/** Run this by hand once after setup: it checks the tabs and asks Google for the permissions. */
+function checkSetup() {
+  var m = readTab_("Members");
+  Logger.log("Members tab: " + m.rows.length + " people. Columns: " + m.columns.join(", "));
+  Logger.log("Admins: " + m.rows.filter(function (r) { return /admin/i.test(r[m.columns.indexOf("Role")] || ""); }).length);
+  var l = readTab_("Loaner equipment");
+  Logger.log("Loaner equipment tab: " + l.rows.length + " items.");
+  var id = fileId_(settings_()[SETTING_NAMES.permit]);
+  Logger.log(id ? "Permit file: " + DriveApp.getFileById(id).getName() : "Permit file: not set (Settings tab, 'Permit file').");
+  Logger.log("Emails left today: " + MailApp.getRemainingDailyQuota());
+  secret_();
+}
+
+/* ---------------- Sheet helpers ---------------- */
+
+function findMember_(email) {
+  email = clean_(email);
+  if (!email) return null;
+  var t = readTab_("Members"), cols = t.columns.map(function (c) { return c.toLowerCase(); });
+  var ei = cols.indexOf("email"), ni = cols.indexOf("name"), ri = cols.indexOf("role");
+  if (ei < 0) throw new Error('The Members tab needs an "Email" column.');
+  for (var i = 0; i < t.rows.length; i++) {
+    if (clean_(t.rows[i][ei]) === email) {
+      return { email: email, name: ni >= 0 ? String(t.rows[i][ni]).trim() : "",
+               role: ri >= 0 && /admin/i.test(t.rows[i][ri]) ? "admin" : "member" };
+    }
+  }
+  return null;
+}
+
+function readTab_(name) {
+  var sh = SpreadsheetApp.getActive().getSheetByName(name);
+  if (!sh) return { columns: [], rows: [] };
+  var v = sh.getDataRange().getDisplayValues();
+  if (!v.length) return { columns: [], rows: [] };
+  var columns = v[0].map(function (c) { return String(c).trim(); });
+  var rows = v.slice(1).filter(function (r) { return r.some(function (c) { return String(c).trim() !== ""; }); });
+  return { columns: columns, rows: rows };
+}
+
+function settings_() {
+  var t = readTab_("Settings"), out = {};
+  t.rows.forEach(function (r) { if (r[0]) out[String(r[0]).trim().toLowerCase()] = String(r[1] || "").trim(); });
+  return out;
+}
+
+/* ---------------- Small helpers ---------------- */
+
+function fileId_(v) {
+  v = String(v || "").trim();
+  var m = v.match(/\/d\/([\w-]{20,})/) || v.match(/[?&]id=([\w-]{20,})/) || v.match(/^([\w-]{20,})$/);
+  return m ? m[1] : "";
+}
+function clean_(email) { return String(email || "").trim().toLowerCase(); }
+function keyFor_(email) { return hash_("k|" + email).slice(0, 40); }
+function hash_(text) {
+  return Utilities.computeHmacSha256Signature(text, secret_()).map(function (b) { return ((b & 255) + 256).toString(16).slice(1); }).join("");
+}
+function b64_(text) { return Utilities.base64EncodeWebSafe(text).replace(/=+$/, ""); }
+function secureInt_(max) {
+  // Utilities.getUuid() is random enough for a 6-digit code that only works for 10 minutes.
+  return parseInt(Utilities.getUuid().replace(/-/g, "").slice(0, 12), 16) % max;
+}
+function signedOut_() { return { ok: false, error: "signed-out", message: "Please sign in again." }; }
+function json_(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
