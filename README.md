@@ -12,7 +12,7 @@ everything that changes lives somewhere officers already work:
 | Club events, and the ON / WEATHER CHECK / CANCELLED word | The club Google Calendar | Read live by every visitor's browser |
 | Events listed on NASA Night Sky Network (NSN) | NSN, as today | A nightly Google Apps Script copies them into the club calendar |
 | Tonight's sky, ISS passes, sky events | Nobody | Worked out in the visitor's browser |
-| Occultations, comets, asteroids (Sky this month page) | Nobody | A nightly Google Apps Script copies them from In-The-Sky.org into the "BSAS Sky Events" calendar |
+| Comets and asteroids in view (Sky this month page) | Nobody | A nightly Google Apps Script asks COBS and NASA JPL and writes the answer into the "BSAS Sky Events" calendar |
 | Settings (calendar, PayPal links, photo of the month) | `site/assets/js/config.js` | Published automatically when saved |
 
 ## What's in this folder
@@ -21,7 +21,7 @@ everything that changes lives somewhere officers already work:
 site/                 The website itself. This folder is what gets published.
   assets/js/config.js   All the settings, with plain-English notes. Start here.
 apps-script/          Google scripts: the nightly NSN to Google Calendar copy (nsn-sync.gs), the nightly
-                      In-The-Sky.org copy (sky-sync.gs), and the
+                      comets and asteroids copy (sky-sync.gs), and the
                       members sign-in (members-signin.gs). All run in the club's Google account
 tools/build.py        Re-makes the HTML pages from one shared header and footer
 tests/                Automatic checks for the NSN copy job, including a real NSN download
@@ -59,6 +59,6 @@ automatically before every publish, so a broken change to the copy job never goe
 ## Credits
 
 Astronomy Engine (MIT licence) and satellite.js (MIT licence) power the sky features.
-Occultations, comets and asteroids: In-The-Sky.org by Dominic Ford. Jupiter's central meridian: Meeus,
+Comets: COBS, the Comet Observation Database. Asteroids: NASA JPL Solar System Dynamics. Jupiter's central meridian: Meeus,
 *Astronomical Algorithms*, chapter 43.
 Messier data from d3-celestial by Olaf Frohn (BSD-3-Clause licence).

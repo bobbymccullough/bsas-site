@@ -243,43 +243,44 @@ For each file, open it and click **Share** (top right), add the person's email, 
 The **Website: Loaner equipment** Sheet's link and the **Natchez Trace permit** folder's link. They become the buttons
 on the For officers page.
 
-## Sky events calendar: occultations, comets and asteroids (about 10 minutes)
+## Sky events calendar: comets and asteroids (about 10 minutes)
 
-The Sky this month page works out moon phases, planets, meteor showers, eclipses, transits and
-Jupiter's moons by itself. Occultations, comets and asteroids come from
-[In-The-Sky.org](https://in-the-sky.org/), copied every night into a second Google Calendar by a
-script that sits next to the NSN copy. Until this is done the page simply leaves them out.
+The Sky this month page works out moon phases, planets, meteor showers, eclipses, transits,
+occultations and Jupiter's moons by itself. Which comets and asteroids are in view comes from two
+free services, asked every night by a script that sits next to the NSN copy:
+[COBS](https://cobs.si/) (the Comet Observation Database) for comets and
+[NASA JPL](https://ssd-api.jpl.nasa.gov/doc/sbwobs.html) for asteroids. The script writes what they
+say into a second Google Calendar, which the website reads.
 
-### A. Make the Sky Events calendar
+### A. Make the Sky Events calendar (done Dec 5)
 
 1. Open [Google Calendar](https://calendar.google.com/). On the left, next to **Other calendars**, click **+**
    then **Create new calendar**. Name it **BSAS Sky Events** and click **Create calendar**.
-2. Click the calendar's name under **Settings for my calendars** on the left:
-   - Under **Access permissions for events**, tick **Make available to public** and choose **See all event details**.
-   - Scroll to **Integrate calendar** and copy the **Calendar ID** (it ends in `@group.calendar.google.com`).
+2. Click the calendar's name under **Settings for my calendars** on the left. Under
+   **Access permissions for events**, tick **Make available to public** and choose **See all event details**.
+3. Its Calendar ID (under **Integrate calendar**) is already in the script and the website.
 
 ### B. Add the script
 
 1. Open [script.google.com](https://script.google.com/) and click your **BSAS NSN sync** project.
-2. Next to **Files** on the left, click **+** then **Script**. Name it `sky-sync`.
-3. Delete what's in the new file and paste in all of
+2. If there is already a `sky-sync` file on the left, click it. If not: next to **Files**, click **+**,
+   choose **Script**, and name it `sky-sync`.
+3. Delete everything in that file and paste in all of
    [apps-script/sky-sync.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sky-sync.gs)
-   (on that page, click the **Copy raw file** button at the top right of the code).
-4. On the line `CALENDAR_ID: "",` paste the Calendar ID from A2 between the quotes. Click **Save** (the disk icon).
+   (on that page, click the **Copy raw file** button at the top right of the code). Click **Save** (the disk icon).
 
 ### C. Try it, then switch it on
 
 1. In the function menu at the top, pick **testSkyDownload** and click **Run**. If Google asks for
-   permission, allow it. The log lists the occultations, comets and asteroids it would copy.
-   If it shows an error instead (for example "perhaps a robot check"), send the log to Claude.
-2. Pick **syncSkyEvents** and click **Run**. The events appear in the BSAS Sky Events calendar.
+   permission, allow it. The log lists tonight's comets and asteroids. If it says "Could not reach",
+   send the log to Claude.
+2. Pick **syncSkyEvents** and click **Run**. Five all-day events called "Comets and asteroids in view"
+   appear in the BSAS Sky Events calendar (tonight and the same night for the next four weeks).
 3. Pick **installSkyNightlyTrigger** and click **Run**. From now on it runs every night around 3 am.
-4. Send Claude the Calendar ID from A2 (or paste it yourself into `skyEvents.google.calendarId` in
-   `site/assets/js/config.js`). The site then shows these events with the others.
 
-Safety brakes, like the NSN copy: it changes nothing if In-The-Sky.org sends no events or a robot-check page,
-and it stops if more than 25 events would be removed at once. It never touches events you add to the
-Sky Events calendar by hand, so officers can add their own sky notes there too.
+That's all: the website already knows the calendar. Safety: if one service is down, the script keeps the
+old list rather than half a list; if both are down it changes nothing. It never touches events you add to
+the Sky Events calendar by hand, and those show on the Sky this month page as club notes.
 
 ### Great Red Spot
 

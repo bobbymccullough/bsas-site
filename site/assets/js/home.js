@@ -158,7 +158,22 @@
     }
     $("skyev-month").textContent = "Next few weeks";
     draw(computed);
-    if (B.sky.loadFeed) B.sky.loadFeed(from, to).then(function (feed) { if (feed.length) draw(computed.concat(feed)); });
+    // Occultations take a moment, so add them (and the comet list) after the page has drawn.
+    setTimeout(function () {
+      var extra = [];
+      try { if (B.sky.occultations) extra = B.sky.occultations(from, to).filter(function (e) { return !e.minor; }); } catch (e) { console.error(e); }
+      if (extra.length) draw(computed.concat(extra));
+      if (!B.sky.feedConfigured || !B.sky.feedConfigured()) return;
+      B.sky.loadFeed(from, to).then(function (feed) {
+        var v = B.sky.inViewFor(feed.inView, now), more = [];
+        if (v && B.dayKey(v.date) === todayKey) v.objects.filter(function (o) { return o.kind === "comet" ? o.mag <= 8 : o.mag <= 6.5; }).forEach(function (o) {
+          var d = B.sky.describeObject(o, v.date);
+          more.push({ date: v.date, title: (o.kind === "comet" ? "Comet " : "Asteroid ") + o.name + " in binocular range",
+            note: "Magnitude " + o.mag.toFixed(1) + ", in " + d.con + ", " + d.where });
+        });
+        if (more.length || feed.notes.length) draw(computed.concat(extra, more, feed.notes));
+      });
+    }, 60);
   }
 
   /* ---------- Test preview panel ----------

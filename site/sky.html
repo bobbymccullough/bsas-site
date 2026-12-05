@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="What&#x27;s in the night sky over Nashville this month: moon phases, planets, meteor showers, eclipses, occultations, comets and Jupiter&#x27;s moons.">
+<meta name="description" content="What&#x27;s in the night sky over Nashville this month: moon phases, planets, meteor showers, eclipses, occultations, comets, asteroids and Jupiter&#x27;s moons.">
 <meta name="theme-color" content="#07080f">
 <title>Sky this month · BSAS</title>
 <link rel="icon" type="image/png" href="assets/img/favicon.png?v=df403598">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=80b4c97b">
+<link rel="stylesheet" href="assets/css/site.css?v=55bbee60">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,11 +22,17 @@
   <nav id="site-nav" aria-label="Main"><a href="events.html">Events</a><a href="index.html#tonight">Tonight's sky</a><a href="sky.html" aria-current="page">Sky this month</a><a href="clearsky.html">Clear Sky</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="volunteer.html">Volunteer</a><a href="members.html">Members</a><a href="contact.html">Contact</a><a class="join-link" href="join.html">Join</a></nav>
 </div></header>
 <main id="main">
-<div class="page-head"><div class="wrap"><div class="eyebrow">Night sky</div><h1>Sky this month</h1><p>Moon phases, planets, meteor showers, eclipses, occultations, comets and Jupiter's moons, worked out for Nashville.</p></div></div>
+<div class="page-head"><div class="wrap"><div class="eyebrow">Night sky</div><h1>Sky this month</h1><p>Moon phases, planets, meteor showers, eclipses, occultations, comets, asteroids and Jupiter's moons, worked out for Nashville.</p></div></div>
 <div class="content"><div class="wrap">
   <div class="sky-monthnav"><a id="sky-prev" href="#">&larr;</a><h2 id="sky-month">This month</h2><a id="sky-next" href="#">&rarr;</a></div>
   <div class="filters" id="sky-filters" role="group" aria-label="Filter sky events"></div>
-  <div class="skyev sky-full"><ul id="sky-list"><li class="loading">Working it out…</li></ul><p class="src" id="sky-src" style="margin:12px 0 0"></p></div>
+  <div class="skyev sky-full"><ul id="sky-list"><li class="loading">Working it out…</li></ul><p class="src" style="margin:12px 0 0">Worked out for Nashville in your browser</p></div>
+
+  <section class="inview-sec" aria-labelledby="inview-h">
+    <h2 id="inview-h">Comets and asteroids in view <span class="src" id="inview-when"></span></h2>
+    <div id="inview-body"><p class="loading">Loading the list…</p></div>
+    <p class="small muted" style="margin-top:8px">Magnitude is brightness: smaller is brighter. Comets are fuzzy, so they need a darker sky than a star of the same number.</p>
+  </section>
 
   <section class="jup" aria-labelledby="jup-h">
     <h2 id="jup-h">Jupiter's moons and Great Red Spot</h2>
@@ -40,7 +46,7 @@
     <ul id="rare-list" class="rare-list"><li class="loading">Working it out…</li></ul>
   </section>
 
-  <p class="small muted" style="margin-top:26px">Worked out in your browser with <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Occultations, comets and asteroids come from <a href="https://in-the-sky.org/" target="_blank" rel="noopener">In-The-Sky.org</a> by Dominic Ford, copied nightly. Want the weather too? See the <a href="clearsky.html">Clear Sky Chart</a>.</p>
+  <p class="small muted" style="margin-top:26px">Worked out in your browser with <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Comet list from <a href="https://cobs.si/" target="_blank" rel="noopener">COBS, the Comet Observation Database</a>; asteroid list from <a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA JPL Solar System Dynamics</a>; both copied nightly. Want the weather too? See the <a href="clearsky.html">Clear Sky Chart</a>.</p>
 </div></div>
 </main>
 <footer class="site-foot"><div class="wrap">
@@ -65,13 +71,14 @@
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society · Test site</span></div>
 </div></footer>
-<script src="assets/js/config.js?v=9078b5bc"></script>
+<script src="assets/js/config.js?v=89287358"></script>
 <script src="assets/js/sample-events.js?v=159a94a6"></script>
 <script src="assets/js/core.js?v=2f6a5ecc"></script>
 <script src="assets/vendor/astronomy.browser.min.js?v=c5e4e5d5"></script>
 <script src="assets/js/sky.js?v=94e45351"></script>
+<script src="assets/js/occult.js?v=b2f57faa"></script>
 <script src="assets/js/jupiter.js?v=ad7e40e6"></script>
-<script src="assets/js/skyfeed.js?v=3417b082"></script>
-<script src="assets/js/sky-page.js?v=021f4f67"></script>
+<script src="assets/js/skyfeed.js?v=9b37a2ec"></script>
+<script src="assets/js/sky-page.js?v=eec3d4c3"></script>
 </body>
 </html>

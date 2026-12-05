@@ -97,7 +97,7 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 <section class="band" id="tonight" aria-labelledby="tonight-h"><div class="wrap">
   <div class="sky-grid">
     <div class="tsky"><h3 id="tonight-h">Tonight's sky <span class="src" id="tonight-when">Nashville</span></h3><div id="tsky-body"><p class="loading">Working out tonight's sky…</p></div></div>
-    <div class="skyev"><h3>Coming up in the sky <span class="src" id="skyev-month"></span></h3><ul id="skyev-list"><li class="loading">Working it out…</li></ul><p class="skyev-more"><a href="sky.html">Everything in the sky this month: occultations, comets, Jupiter's moons &rarr;</a></p></div>
+    <div class="skyev"><h3>Coming up in the sky <span class="src" id="skyev-month"></span></h3><ul id="skyev-list"><li class="loading">Working it out…</li></ul><p class="skyev-more"><a href="sky.html">Everything in the sky this month: occultations, comets, asteroids, Jupiter's moons &rarr;</a></p></div>
   </div>
 </div></section>
 
@@ -117,15 +117,21 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoOfTheMonth;var I=document.getElementById("potm-img");I.src=P.imageSmall;I.alt="Photo of the month: "+P.title;document.getElementById("photo-h").textContent=P.title;document.getElementById("potm-month").textContent="Photo of the month · "+P.month;document.getElementById("potm-text").textContent="By "+P.member+". "+P.details;});
 </script>
 '''
-page("index.html","Barnard-Seyfert Astronomical Society · Nashville amateur astronomy since 1928","index.html",home, SKY_SCRIPTS+["assets/js/skyfeed.js","assets/js/home.js"])
+page("index.html","Barnard-Seyfert Astronomical Society · Nashville amateur astronomy since 1928","index.html",home, SKY_SCRIPTS+["assets/js/occult.js","assets/js/skyfeed.js","assets/js/home.js"])
 
 # ---------------- Sky this month ----------------
-# Filled in by assets/js/sky-page.js (computed events, Jupiter) and skyfeed.js (In-The-Sky.org events).
-sky = pagehead("Night sky","Sky this month","Moon phases, planets, meteor showers, eclipses, occultations, comets and Jupiter's moons, worked out for Nashville.") + \
+# Filled in by assets/js/sky-page.js (computed events, Jupiter) occult.js (occultations) and skyfeed.js (comets and asteroids from the Sky Events calendar).
+sky = pagehead("Night sky","Sky this month","Moon phases, planets, meteor showers, eclipses, occultations, comets, asteroids and Jupiter's moons, worked out for Nashville.") + \
 '''<div class="content"><div class="wrap">
   <div class="sky-monthnav"><a id="sky-prev" href="#">&larr;</a><h2 id="sky-month">This month</h2><a id="sky-next" href="#">&rarr;</a></div>
   <div class="filters" id="sky-filters" role="group" aria-label="Filter sky events"></div>
-  <div class="skyev sky-full"><ul id="sky-list"><li class="loading">Working it out…</li></ul><p class="src" id="sky-src" style="margin:12px 0 0"></p></div>
+  <div class="skyev sky-full"><ul id="sky-list"><li class="loading">Working it out…</li></ul><p class="src" style="margin:12px 0 0">Worked out for Nashville in your browser</p></div>
+
+  <section class="inview-sec" aria-labelledby="inview-h">
+    <h2 id="inview-h">Comets and asteroids in view <span class="src" id="inview-when"></span></h2>
+    <div id="inview-body"><p class="loading">Loading the list…</p></div>
+    <p class="small muted" style="margin-top:8px">Magnitude is brightness: smaller is brighter. Comets are fuzzy, so they need a darker sky than a star of the same number.</p>
+  </section>
 
   <section class="jup" aria-labelledby="jup-h">
     <h2 id="jup-h">Jupiter's moons and Great Red Spot</h2>
@@ -139,11 +145,11 @@ sky = pagehead("Night sky","Sky this month","Moon phases, planets, meteor shower
     <ul id="rare-list" class="rare-list"><li class="loading">Working it out…</li></ul>
   </section>
 
-  <p class="small muted" style="margin-top:26px">Worked out in your browser with <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Occultations, comets and asteroids come from <a href="https://in-the-sky.org/" target="_blank" rel="noopener">In-The-Sky.org</a> by Dominic Ford, copied nightly. Want the weather too? See the <a href="clearsky.html">Clear Sky Chart</a>.</p>
+  <p class="small muted" style="margin-top:26px">Worked out in your browser with <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Comet list from <a href="https://cobs.si/" target="_blank" rel="noopener">COBS, the Comet Observation Database</a>; asteroid list from <a href="https://ssd.jpl.nasa.gov/" target="_blank" rel="noopener">NASA JPL Solar System Dynamics</a>; both copied nightly. Want the weather too? See the <a href="clearsky.html">Clear Sky Chart</a>.</p>
 </div></div>
 '''
-page("sky.html","Sky this month · BSAS","sky.html",sky,["assets/vendor/astronomy.browser.min.js","assets/js/sky.js","assets/js/jupiter.js","assets/js/skyfeed.js","assets/js/sky-page.js"],
-     desc="What's in the night sky over Nashville this month: moon phases, planets, meteor showers, eclipses, occultations, comets and Jupiter's moons.")
+page("sky.html","Sky this month · BSAS","sky.html",sky,["assets/vendor/astronomy.browser.min.js","assets/js/sky.js","assets/js/occult.js","assets/js/jupiter.js","assets/js/skyfeed.js","assets/js/sky-page.js"],
+     desc="What's in the night sky over Nashville this month: moon phases, planets, meteor showers, eclipses, occultations, comets, asteroids and Jupiter's moons.")
 
 # ---------------- Events list ----------------
 events = pagehead("Events","Star parties, meetings and more","Public star parties and monthly meetings are free and open to everyone. Weather-dependent events get an ON, WEATHER CHECK or CANCELLED word by 3 pm on the day.") + '''

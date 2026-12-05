@@ -1,5 +1,5 @@
-// Runs the In-The-Sky.org copy job (apps-script/sky-sync.gs) against a fake Google Calendar
-// and a pretend download. Usage: node tests/sky-sync.test.js
+// Runs the comets and asteroids copy job (apps-script/sky-sync.gs) against a fake Google Calendar
+// and pretend COBS / NASA JPL answers. Usage: node tests/sky-sync.test.js
 const fs = require("fs"), vm = require("vm"), path = require("path"), assert = require("assert");
 const code = fs.readFileSync(path.join(__dirname, "../apps-script/sky-sync.gs"), "utf8");
 const nsnCode = fs.readFileSync(path.join(__dirname, "../apps-script/nsn-sync.gs"), "utf8");
@@ -39,68 +39,75 @@ function fakeCalendar(events) {
   return cal;
 }
 
-// Pretend In-The-Sky.org: one calendar per year; `byYear` maps year -> ics text (or an HTTP code).
-function run(byYear, cal, settings = {}) {
+// Pretend COBS and NASA JPL. `cobs` / `jpl` are functions of the date giving the reply (object, or a number = HTTP error).
+function run(cobs, jpl, cal, settings = {}) {
   const logs = [], asked = [];
+  const reply = (v) => ({ getResponseCode: () => typeof v === "number" ? v : 200, getContentText: () => typeof v === "number" ? "error" : JSON.stringify(v) });
   const ctx = { Utilities, Logger: { log: s => logs.push(s) },
     CalendarApp: { getCalendarById: () => cal },
-    UrlFetchApp: { fetch: (url) => { asked.push(url); const y = url.match(/year=(\d+)/)[1]; const v = byYear[y];
-      return { getResponseCode: () => typeof v === "number" ? v : 200, getContentText: () => typeof v === "string" ? v : "" }; } } };
+    UrlFetchApp: { fetch: (url) => { asked.push(url);
+      if (/cobs\.si/.test(url)) return reply(cobs(url.match(/date=([\d-]+)/)[1]));
+      return reply(jpl(url.match(/obs-time=([\d-]+)/)[1])); } } };
   vm.createContext(ctx); vm.runInContext(code, ctx);
-  Object.assign(ctx.SKY_SETTINGS, { CALENDAR_ID: "test", DRY_RUN: false }, settings);
+  Object.assign(ctx.SKY_SETTINGS, { DRY_RUN: false }, settings);
   return { result: ctx.syncSkyEvents(), logs, asked, ctx };
 }
 
-const ymd = (n) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(Date.now() + n * 864e5)).replace(/-/g, "");
-const utc = (n, hhmm) => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10).replace(/-/g, "") + "T" + hhmm + "00Z"; };
-const vevent = (uid, sum, start, desc = "", allDay = false) =>
-  `BEGIN:VEVENT\r\nUID:${uid}\r\nDTSTART${allDay ? ";VALUE=DATE" : ""}:${start}\r\nSUMMARY:${sum}\r\n` +
-  (desc ? `DESCRIPTION:${desc}\r\n` : "") + `URL:https://in-the-sky.org/news.php?id=${uid}\r\nEND:VEVENT\r\n`;
-const ics = (...ev) => "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n" + ev.join("") + "END:VCALENDAR\r\n";
-const thisYear = new Date().getUTCFullYear();
+const cobsOk = () => ({ comet_list: [
+  { comet_fullname: "24P/Schaumasse", magnitude: 9.1, best_ra: "02:10:30.00", best_dec: "-05:12:30.4", trend: "fade" },
+  { comet_fullname: "C/2026 A1 (Test)", magnitude: 7.4, best_ra: "18:00:00", best_dec: "40:00:00", trend: "bright" }],
+  signature: { version: "1.3" } });
+const jplOk = () => ({ fields: ["Designation", "Full name", "Rise time", "Transit time", "Set time", "Max. time observ.", "R.A.", "Dec.", "Vmag"],
+  data: [["4", "     4 Vesta (A807 FA)", "18:00", "00:30", "07:00", "08:00", "05:40:12", "+21 30 00", "6.9"],
+         ["1", "     1 Ceres (A899 OF)", "20:00", "02:30", "09:00", "07:00", "08:00:00", "+18 00 00", "8.3"]] });
+const zero = () => ({ message: "No comets found" });
 
-// 1. Only occultations, comets and asteroids are copied; moon phases etc. are skipped.
-const feedA = ics(
-  vevent("occ1", "Lunar occultation of Regulus", utc(10, "0412"), "The Moon will pass in front of Regulus\\, as seen from Nashville. Long text\r\n  continues here."),
-  vevent("com1", "Comet C/2026 A1 reaches its brightest", ymd(40), "Comet at mag 9.", true),
-  vevent("ast1", "Asteroid 7 Iris at opposition", utc(60, "1200"), "Best time to see Iris."),
-  vevent("moon1", "Full Moon", utc(12, "0300"), "The Moon is full."),
-  vevent("mars1", "Close approach of the Moon and Mars", utc(14, "0100"), "Pair up."));
+// 1. First run: one all-day event per date (tonight + 4 weeks), with machine-readable lines.
 const cal = fakeCalendar([{ title: "Club note: bring binoculars", start: new Date(Date.now() + 5 * 864e5), end: new Date(Date.now() + 5 * 864e5 + 36e5) }]);
-let r = run({ [thisYear]: feedA, [thisYear + 1]: ics() }, cal);
-assert.equal(r.result.added.length, 3, r.logs.join("\n"));
-assert.equal(cal.items.length, 4);
-const occ = cal.items.find(e => e.tags.skyEventId === "occ1");
-assert.match(occ.description, /^From In-The-Sky\.org\nThe Moon will pass in front of Regulus, as seen from Nashville\. Long text continues here\.\nMore: https:\/\/in-the-sky\.org\/news\.php\?id=occ1/);
-assert.equal(occ.end - occ.start, 30 * 6e4);
-assert.ok(cal.items.find(e => e.tags.skyEventId === "com1").allDay);
-assert.ok(r.asked.every(u => /town=4644585/.test(u)));
+let r = run(cobsOk, jplOk, cal);
+assert.equal(r.result.added.length, 5, r.logs.join("\n"));
+assert.equal(cal.items.length, 6);
+const ev = cal.items.find(e => e.title === "Comets and asteroids in view");
+assert.ok(ev.allDay);
+const lines = ev.description.split("\n");
+assert.equal(lines[0], "From COBS (comets) and NASA JPL (asteroids)");
+assert.equal(lines[1], "COMET | C/2026 A1 (Test) | 7.4 | 18.0000 | 40.000 | bright");          // brightest first
+assert.equal(lines[2], "COMET | 24P/Schaumasse | 9.1 | 2.1750 | -5.208 | fade");
+assert.equal(lines[3], "ASTEROID | 4 Vesta (A807 FA) | 6.9 | 5.6700 | 21.500 | ");
+assert.ok(r.asked.some(u => /cobs\.si\/api\/planner\.api\?date=\d{4}-\d\d-\d\d&lat=36\.1627&long=-86\.7816/.test(u)));
+assert.ok(r.asked.some(u => /sbwobs\.api\?lat=36\.1627&lon=-86\.7816&alt=0\.15&obs-time=/.test(u)));
 
-// 2. Same feed again: nothing changes.
-r = run({ [thisYear]: feedA, [thisYear + 1]: ics() }, cal);
-assert.equal(r.result.unchanged, 3); assert.equal(r.result.added.length + r.result.updated.length + r.result.removed.length, 0);
+// 2. Same answers again: nothing changes.
+r = run(cobsOk, jplOk, cal);
+assert.equal(r.result.unchanged, 5); assert.equal(r.result.added.length + r.result.updated.length, 0);
 
-// 3. Time moves: updated in place. One disappears: removed. Hand-made event untouched.
-const feedB = feedA.replace(utc(10, "0412"), utc(10, "0430")).replace(/BEGIN:VEVENT\r\nUID:ast1[\s\S]*?END:VEVENT\r\n/, "");
-r = run({ [thisYear]: feedB, [thisYear + 1]: ics() }, cal);
-assert.equal(r.result.updated.length, 1); assert.equal(r.result.removed.length, 1);
-assert.equal(occ.start.toISOString().slice(11, 16), "04:30");
+// 3. A comet fades out of the list: descriptions updated in place, no new events.
+r = run(() => ({ comet_list: [cobsOk().comet_list[0]] }), jplOk, cal);
+assert.equal(r.result.updated.length, 5); assert.equal(cal.items.length, 6);
+assert.ok(!/Test/.test(ev.description));
+
+// 4. COBS down: lists are kept as they were (not replaced with asteroids only).
+const keep = ev.description;
+r = run(() => 500, jplOk, cal);
+assert.equal(ev.description, keep); assert.equal(r.result.failed.length, 5);
+
+// 5. Nothing in view at all: says so.
+r = run(zero, () => ({ count: "0" }), cal);
+assert.match(ev.description, /Nothing bright enough tonight/);
+
+// 6. Both services down everywhere: stops, changes nothing.
+const before = JSON.stringify(cal.items.map(e => [e.title, e.start, e.description]));
+assert.throws(() => run(() => 503, () => 503, cal), /Nothing was changed/);
+assert.equal(JSON.stringify(cal.items.map(e => [e.title, e.start, e.description])), before);
+
+// 7. Dry run changes nothing.
+run(cobsOk, jplOk, cal, { DRY_RUN: true });
+assert.equal(JSON.stringify(cal.items.map(e => [e.title, e.start, e.description])), before);
 assert.ok(cal.items.some(e => e.title === "Club note: bring binoculars"));
 
-// 4. Next year's calendar not published yet (HTTP 404): this year's still copied.
-r = run({ [thisYear]: feedB, [thisYear + 1]: 404 }, cal);
-assert.equal(r.result.unchanged, 2);
-
-// 5. Robot check page instead of a calendar: stops, changes nothing.
-const before = JSON.stringify(cal.items.map(e => [e.title, e.start]));
-assert.throws(() => run({ [thisYear]: "<html>Please verify you are human</html>", [thisYear + 1]: ics() }, cal), /isn't a calendar file/);
-// 6. Empty answer while we hold events: stops.
-assert.throws(() => run({ [thisYear]: ics(), [thisYear + 1]: ics() }, cal), /Nothing was changed/);
-// 7. Too many removals: stops.
-assert.throws(() => run({ [thisYear]: ics(vevent("x", "Full Moon", utc(3, "0100"))), [thisYear + 1]: ics() }, cal, { MAX_DELETES_PER_RUN: 1 }), /would be removed/);
-// 8. Dry run changes nothing.
-run({ [thisYear]: feedA, [thisYear + 1]: ics() }, cal, { DRY_RUN: true });
-assert.equal(JSON.stringify(cal.items.map(e => [e.title, e.start])), before);
+// 8. Position formats.
+const p = run(cobsOk, jplOk, fakeCalendar([])).ctx;
+assert.equal(p.skySexa_("-00:30:00"), -0.5); assert.equal(p.skySexa_("+21 30 00"), 21.5); assert.equal(p.skySexa_(12.25), 12.25);
 
 // 9. Lives happily in the same Apps Script project as the NSN copy job (no shared names).
 const both = { Utilities, Logger: { log() {} } };
@@ -109,4 +116,4 @@ vm.runInContext(code, both);
 assert.equal(JSON.stringify(both.SETTINGS), nsnSettings);
 assert.equal(typeof both.syncNsnEvents, "function"); assert.equal(typeof both.parseIcs_, "function");
 
-console.log("All 9 sky events copy checks passed.");
+console.log("All 9 comets and asteroids copy checks passed.");

@@ -6,12 +6,12 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var CATS = [["all", "All"], ["moon", "Moon and planets"], ["meteors", "Meteor showers"], ["eclipses", "Eclipses and transits"],
-    ["occultations", "Occultations"], ["comets", "Comets and asteroids"], ["jupiter", "Jupiter"]];
-  var TAGS = { moon: "SKY", meteors: "METEORS", eclipses: "ECLIPSE", occultations: "OCCULTATION", comets: "COMET", jupiter: "JUPITER" };
+    ["occultations", "Occultations"], ["jupiter", "Jupiter"]];
+  var TAGS = { moon: "SKY", meteors: "METEORS", eclipses: "ECLIPSE", occultations: "OCCULTATION", jupiter: "JUPITER", notes: "CLUB NOTE" };
 
   function catOf(e) {
     if (e.cat) return e.cat;
-    if (e.fromFeed) return e.kind === "occultation" ? "occultations" : e.kind === "transit" ? "eclipses" : "comets";
+    if (e.fromFeed) return "notes";
     if (/meteor/i.test(e.title)) return "meteors";
     if (/eclipse|transit/i.test(e.title)) return "eclipses";
     return "moon";
@@ -29,12 +29,11 @@
     var when = e.fromFeed && !e.allDay ? B.time(e.date) + " · " : "";
     return '<li data-cat="' + c + '" class="' + (k < todayKey ? "past" : k === todayKey ? "today" : "") + '"><span class="d">' + esc(label) + "</span><div>" +
       '<span class="t">' + esc(e.title) + '</span><span class="tag-sky">' + (/transit of/i.test(e.title) ? "TRANSIT" : TAGS[c]) + "</span>" +
-      "<small>" + esc(when + (e.note || "")) +
-      (e.url ? ' <a href="' + esc(e.url) + '" target="_blank" rel="noopener">More at In-The-Sky.org</a>' : "") + "</small></div></li>";
+      "<small>" + esc(when + (e.note || "")) + "</small></div></li>";
   }
 
   function drawList(events, todayKey, filter) {
-    var list = events.filter(function (e) { return filter === "all" || catOf(e) === filter; });
+    var list = events.filter(function (e) { return filter === "all" || catOf(e) === filter || (catOf(e) === "notes" && filter === "moon"); });
     $("sky-list").innerHTML = list.map(function (e) { return row(e, todayKey); }).join("") ||
       '<li><span class="d"></span><div class="muted">' + (filter === "all" ? "Nothing special this month." : "Nothing of this kind this month.") + "</div></li>";
   }
@@ -54,6 +53,20 @@
       }).join("") + "</ul></div>";
     }).join("") + "</div>";
     return html;
+  }
+
+  function drawInView(v, count, notSetUp) {
+    var box = $("inview-body");
+    if (notSetUp) { box.innerHTML = '<p class="muted">Coming soon: the club\'s nightly list of comets and asteroids in view from Nashville.</p>'; return; }
+    if (!v) { box.innerHTML = '<p class="muted">' + (count ? "No list for this month: it only covers the next four weeks." : "The comet and asteroid list couldn't be loaded just now.") + "</p>"; return; }
+    $("inview-when").textContent = "For the night of " + B.shortDate(v.date);
+    if (!v.objects.length) { box.innerHTML = '<p class="muted">No comets or asteroids bright enough for a small telescope are well placed that night.</p>'; return; }
+    box.innerHTML = '<ul class="inview">' + v.objects.map(function (o) {
+      var d = S.describeObject(o, v.date);
+      var trend = o.trend === "bright" ? ", getting brighter" : o.trend === "fade" ? ", fading" : "";
+      return "<li><b>" + esc(o.name) + '</b> <span class="tag-sky">' + (o.kind === "comet" ? "COMET" : "ASTEROID") + "</span>" +
+        '<span class="small">Magnitude ' + esc(o.mag.toFixed(1)) + esc(trend) + " · " + esc(d.gear) + " · in " + esc(d.con) + ", " + esc(d.where) + "</span></li>";
+    }).join("") + "</ul>";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -81,19 +94,24 @@
       drawList(events, todayKey, filter);
     });
 
-    // Occultations, comets and asteroids from the Sky Events calendar.
+    // Comets and asteroids (and any officer sky notes) from the Sky Events calendar.
+    var feedFrom = new Date(Math.min(mStart.getTime(), B.startOfDay(now).getTime()) - 8 * 864e5);
+    var feedTo = new Date(Math.max(mEnd.getTime(), now.getTime() + 35 * 864e5));
     if (S.feedConfigured()) {
-      $("sky-src").textContent = "Worked out in your browser · occultations, comets and asteroids from In-The-Sky.org";
-      S.loadFeed(mStart, mEnd).then(function (feed) {
-        events = events.concat(feed).sort(function (a, b) { return a.date - b.date; });
-        drawList(events, todayKey, filter);
+      S.loadFeed(feedFrom, feedTo).then(function (feed) {
+        var notes = feed.notes.filter(function (e) { return e.date >= mStart && e.date < mEnd; });
+        if (notes.length) { events = events.concat(notes).sort(function (a, b) { return a.date - b.date; }); drawList(events, todayKey, filter); }
+        var ref = (mStart <= now && now < mEnd) ? now : mStart;
+        drawInView(S.inViewFor(feed.inView, ref), feed.inView.length);
       });
-    } else {
-      $("sky-src").textContent = "Worked out in your browser · occultations, comets and asteroids coming soon";
-    }
+    } else drawInView(null, 0, true);
 
     // Jupiter takes a second or two, so let the page draw first.
     setTimeout(function () {
+      try {
+        var occ = S.occultations(mStart, mEnd);
+        if (occ.length) { events = events.concat(occ).sort(function (a, b) { return a.date - b.date; }); drawList(events, todayKey, filter); }
+      } catch (e) { console.error(e); }
       try {
         var jFrom = B.zonedToDate(p.y, p.m, 1, 12, 0);
         var jTo = new Date(mEnd.getTime() + 12 * 36e5);

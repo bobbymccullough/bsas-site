@@ -344,3 +344,10 @@ a.m-card:hover,a.m-card:focus{border-color:var(--gold)}
 .live-status.is-live{border-color:#5c2430}
 .live-player{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
 .live-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.inview-sec{margin-top:36px}
+.inview-sec h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.inview{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.inview li{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+.inview b{color:#fff}
+.inview .tag-sky{margin-left:6px}
+.inview .small{display:block;color:var(--muted);margin-top:4px}
