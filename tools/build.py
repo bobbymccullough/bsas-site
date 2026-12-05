@@ -403,6 +403,25 @@ for page_file in OUT.glob("*.html"):
     page_file.write_text(t, encoding="utf-8")
 
 # Files that tell search engines to stay away while this is a test site.
+# ---------------- Admin (for officers; not in the menu, never listed by search engines) ----------------
+# Nothing private is on this page. It only links to the club's Google files, and Google lets in
+# only the people each file is shared with. To make someone an admin, share the files with them.
+# The links themselves are set in config.js (admin: {...}).
+admin = pagehead("For officers","Update the website","Everything on the site comes from the club's Google files. Edit them there and the site follows, usually right away.") + '''<div class="content"><div class="wrap">
+<div class="join-banner" style="margin-bottom:22px"><p><b>Start here:</b> the shared "BSAS Website" folder in Google Drive holds every Sheet the site reads.</p><div class="btns"><a class="btn btn-gold" data-admin="driveFolder" href="#">Open the website folder</a><a class="btn btn-ghost" data-admin="calendar" href="#">Open the events calendar</a></div></div>
+<div class="cards">
+ <div class="card"><h3>Events and cancellations</h3><p>NASA Night Sky Network events copy into the club calendar every night. Add club-only events there, and start an event's title with <b>CANCELLED:</b> or <b>WEATHER CHECK:</b> to show its status.</p><p><a data-admin="calendar" href="#">Events calendar</a></p></div>
+ <div class="card"><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
+ <div class="card"><h3>Photo of the month</h3><p>Coming soon: drop the new photo in its Drive folder and the site picks it up overnight.</p><p><a data-admin="photoFolder" href="#">Photo folder</a></p></div>
+</div>
+<h2>If a link says "You need access"</h2>
+<p>That file hasn't been shared with the Google account you're signed in to. Ask the president or secretary to share it with you, or switch Google accounts (your picture at the top right in Google).</p>
+<p class="small muted">This page isn't linked from the rest of the site and search engines are told to skip it, so bookmark it. It holds no private information: Google decides who can open each file.</p>
+</div></div>
+'''
+page("admin.html","For officers · BSAS","",admin,scripts=["assets/js/admin.js"])
+(OUT/"admin.html").write_text((OUT/"admin.html").read_text(encoding="utf-8").replace(f'content="{ROBOTS}"','content="noindex, nofollow"',1), encoding="utf-8")
+
 (OUT/"robots.txt").write_text("User-agent: *\nDisallow: /\n" if TEST_SITE else "User-agent: *\nAllow: /\n", encoding="utf-8")
 (OUT/"_headers").write_text(("/*\n  X-Robots-Tag: noindex, nofollow\n" if TEST_SITE else "") +
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n", encoding="utf-8")

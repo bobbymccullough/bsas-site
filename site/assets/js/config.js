@@ -91,6 +91,16 @@ window.BSAS_CONFIG = {
     sheetCsvUrl: ""
   },
 
+  /* ---------------- For officers page (admin.html) ----------------
+     Links to the club's Google files. Google decides who can open them: to make someone
+     an admin, share the files with their email as "Editor". Leave a link "" until it exists. */
+  admin: {
+    driveFolder: "",      // the shared "BSAS Website" folder in Google Drive
+    calendar: "https://calendar.google.com/calendar/r",   // opens Google Calendar; the club calendar shows there once it's shared with you
+    leadershipSheet: "",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
+    photoFolder: ""       // the Photo of the month folder (coming later)
+  },
+
   social: {
     facebook: "https://www.facebook.com/bsasnashville",
     x: "https://x.com/BSASNashville",
