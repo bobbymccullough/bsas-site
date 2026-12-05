@@ -38,7 +38,7 @@ window.BSAS_CONFIG = {
      (apps-script/sky-sync.gs, set up as in SETUP.md "Sky events calendar").
      Leave calendarId "" until that calendar exists. apiKey "" means use the events key above. */
   skyEvents: {
-    google: { calendarId: "", apiKey: "" },
+    google: { calendarId: "c07d3ab410a221b39a09424faf01f34741e7c3900aac261392f95273f1a69bfd@group.calendar.google.com", apiKey: "" },
     // Where Jupiter's Great Red Spot is. It drifts slowly; update these a couple of times a
     // year from Sky & Telescope's "Transit Times of Jupiter's Great Red Spot" page.
     greatRedSpot: { longitude: 91, measured: "2026-06-01", driftPerMonth: 1.75 }

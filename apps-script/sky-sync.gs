@@ -19,7 +19,7 @@
 
 var SKY_SETTINGS = {
   // The "BSAS Sky Events" calendar's ID (Google Calendar > Settings for that calendar > Integrate calendar).
-  CALENDAR_ID: "",
+  CALENDAR_ID: "c07d3ab410a221b39a09424faf01f34741e7c3900aac261392f95273f1a69bfd@group.calendar.google.com",
 
   // In-The-Sky.org's yearly calendar. town=4644585 is Nashville; maxdiff=3 keeps events
   // you can see with a small telescope or less. {YEAR} is filled in automatically.
