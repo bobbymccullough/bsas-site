@@ -19,20 +19,23 @@
 <header class="site-head"><div class="wrap">
   <a class="logo" href="index.html"><img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt=""><span class="logo-text"><b>Barnard-Seyfert Astronomical Society</b><em>Nashville · since 1928</em></span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
-  <nav id="site-nav" aria-label="Main"><a href="events.html">Events</a><a href="index.html#tonight">Tonight's sky</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="volunteer.html">Volunteer</a><a href="loaners.html">Loaner scopes</a><a href="contact.html">Contact</a><a class="join-link" href="join.html">Join</a></nav>
+  <nav id="site-nav" aria-label="Main"><a href="events.html">Events</a><a href="index.html#tonight">Tonight's sky</a><a href="clearsky.html">Clear Sky</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="volunteer.html">Volunteer</a><a href="members.html">Members</a><a href="contact.html">Contact</a><a class="join-link" href="join.html">Join</a></nav>
 </div></header>
 <main id="main">
 <div class="page-head"><div class="wrap"><div class="eyebrow">For officers</div><h1>Update the website</h1><p>Everything on the site comes from the club's Google files. Edit them there and the site follows within a few minutes.</p></div></div>
 <div class="content"><div class="wrap">
+<div id="admin-gate"></div><div id="admin-body">
 <div class="join-banner" style="margin-bottom:22px"><p><b>Start here:</b> the shared "BSAS Website" folder in Google Drive holds every Sheet the site reads.</p><div class="btns"><a class="btn btn-gold" data-admin="driveFolder" href="#">Open the website folder</a><a class="btn btn-ghost" data-admin="calendar" href="#">Open the events calendar</a></div></div>
 <div class="cards">
  <div class="card"><h3>Events and cancellations</h3><p>NASA Night Sky Network events copy into the club calendar every night. Add club-only events there, and start an event's title with <b>CANCELLED:</b> or <b>WEATHER CHECK:</b> to show its status.</p><p><a data-admin="calendar" href="#">Events calendar</a></p></div>
  <div class="card"><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
+ <div class="card"><h3>Members, loaners and permit</h3><p>Who can sign in to the Members area (Role <b>admin</b> = officer), the loaner equipment list, and the Natchez Trace permit file. Remove someone's row and they're signed out at once.</p><p><a data-admin="membersSheet" href="#">Members Sheet</a></p></div>
  <div class="card"><h3>Photo of the month</h3><p>Coming soon: drop the new photo in its Drive folder and the site picks it up overnight.</p><p><a data-admin="photoFolder" href="#">Photo folder</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>
 <p>That file hasn't been shared with the Google account you're signed in to. Ask the president or secretary to share it with you, or switch Google accounts (your picture at the top right in Google).</p>
-<p class="small muted">This page isn't linked from the rest of the site and search engines are told to skip it, so bookmark it. It holds no private information: Google decides who can open each file.</p>
+<p class="small muted">Officers reach this page from the Members area after signing in. Search engines are told to skip it. The files themselves stay locked by Google: only people they're shared with can open them.</p>
+</div>
 </div></div>
 </main>
 <footer class="site-foot"><div class="wrap">
@@ -52,7 +55,7 @@
       <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="loaners.html">Loaner telescopes (members)</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society · Test site</span></div>
@@ -60,6 +63,7 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/sample-events.js"></script>
 <script src="assets/js/core.js"></script>
+<script src="assets/js/members.js"></script>
 <script src="assets/js/admin.js"></script>
 </body>
 </html>

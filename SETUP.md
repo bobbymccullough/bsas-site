@@ -96,6 +96,80 @@ site is a separate step on launch day.
 
 ---
 
+## Members sign-in (about 15 minutes)
+
+This turns on the Members page: a member types their email, gets a 6-digit code by email, and is
+signed in for 30 days. The member list, loaner list and permit all stay in Google; nothing private
+goes into the website. The codes are emailed from the Google account that sets this up (up to 100 a day).
+
+You'll need: the file `Website-Members.xlsx` (Claude sent it; it has three tabs: Members,
+Loaner equipment, Settings), and a copy of the Natchez Trace permit (a PDF is best).
+
+### A. Make the Members Sheet
+
+1. Open the BSAS Website folder:
+   [https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5](https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5)
+2. Drag `Website-Members.xlsx` into the folder.
+3. Double-click it, then at the top click **Open with Google Sheets**.
+4. Click **File → Save as Google Sheets**. A new tab opens with the Google Sheets copy.
+5. Click its name at the top left and rename it **Website: Members**.
+6. Go back to the folder and delete the `.xlsx` file, so nobody edits the wrong copy.
+7. Drag the permit PDF into the folder too. It can stay private: the website gets it through the script.
+
+### B. Fill in the tabs
+
+1. **Members** tab: one row per person. Email, Name, and Role (`admin` for officers, `member` or blank
+   for everyone else). Replace the two example rows with your test emails.
+2. **Loaner equipment** tab: one row per item. The first column is the item's name; any other columns
+   are shown as they are. A **Status** column gets a coloured badge ("Available" green, "On loan" amber).
+3. **Settings** tab:
+   - **Permit file:** in Drive, right-click the permit → **Share → Copy link**, and paste it here.
+   - **Loan contact:** the email address for loan requests.
+   - **Permit note** and **Loan note:** optional words shown on the Members page.
+
+### C. Add the script
+
+1. In the Members Sheet, click **Extensions → Apps Script**. A new browser tab opens.
+2. Click **Untitled project** at the top and rename it **BSAS members sign-in**.
+3. Open the script file on GitHub:
+   [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs)
+   and click the **Copy raw file** button (two overlapping squares, top right of the code).
+4. Back in Apps Script, select everything in the editor (Ctrl+A), delete it, and paste (Ctrl+V).
+   Click **Save** (the disk icon).
+5. In the function menu at the top (next to **Debug**), pick **checkSetup** and click **Run**.
+   Google asks for permission: click **Review permissions**, choose your account, then
+   **Advanced → Go to BSAS members sign-in (unsafe) → Allow**. That warning is normal for a script you added yourself.
+6. The log at the bottom should list your members, admins, loaner items and the permit file's name.
+   If it shows an error, send it to Claude.
+
+### D. Put it online
+
+1. Click the blue **Deploy** button (top right) → **New deployment**.
+2. Click the gear next to **Select type** → **Web app**.
+3. Fill in: Description **Members sign-in**; Execute as **Me**; Who has access **Anyone**.
+   ("Anyone" only lets the website talk to the script. The script itself checks every email against your list.)
+4. Click **Deploy**, then copy the **Web app URL** (it ends in `/exec`).
+5. Send Claude two links: that Web app URL, and the Members Sheet's own link (copy it from the browser's
+   address bar while the Sheet is open). Claude puts them in `site/assets/js/config.js`: the URL turns on
+   sign-in, and the Sheet link becomes the **Members Sheet** button on the For officers page.
+
+### E. Try it
+
+1. Open the Members page: [https://bobbymccullough.github.io/bsas-site/members.html](https://bobbymccullough.github.io/bsas-site/members.html)
+2. Type one of the emails on the Members tab and click **Email me a code**. The code arrives within a minute
+   (check spam the first time).
+3. Type the code. Members see Loaner equipment and the permit; admins also see **For officers**.
+4. Try an email that isn't on the list: it says a code is on its way, but none arrives. That's on purpose,
+   so nobody can use the page to find out who is a member.
+
+### Day to day
+
+- **Add or remove a member:** add or delete their row on the Members tab. Removed people are signed out at once.
+- **Make someone an officer:** set their Role to `admin`.
+- **Sign everyone out** (for example if a phone is lost): in Apps Script pick **signEveryoneOut** and click **Run**.
+- **If Claude changes the script later:** paste the new code as in C3-C4, then **Deploy → Manage deployments →**
+  the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
+
 ## Moving to the club account (before launch)
 
 Google doesn't let a personal calendar change owner, so the club account makes its own copy.
@@ -116,3 +190,7 @@ About 20 minutes, signed in to the club's Google account:
    it choose **Transfer ownership** and accept from the club account. Check the links on the
    "For officers" page (admin.html) and the Sheet's "Publish to web" link still work; if any changed,
    put the new ones in `site/assets/js/config.js` (`admin` and `leadership`).
+9. **Members sign-in:** the script belongs to the Members Sheet, so it moves with the folder. Signed in as the
+   club account, open the Sheet → **Extensions → Apps Script**, then do steps C5 and D1-D4 of "Members sign-in"
+   (codes will then come from the club's address). Put the new Web app URL in `config.js`, and in Bobby's old
+   deployment click **Deploy → Manage deployments → Archive**.

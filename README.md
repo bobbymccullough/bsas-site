@@ -19,7 +19,8 @@ everything that changes lives somewhere officers already work:
 ```
 site/                 The website itself. This folder is what gets published.
   assets/js/config.js   All the settings, with plain-English notes. Start here.
-apps-script/          The nightly NSN to Google Calendar copy job (runs in the club's Google account)
+apps-script/          Google scripts: the nightly NSN to Google Calendar copy (nsn-sync.gs) and the
+                      members sign-in (members-signin.gs). Both run in the club's Google account
 tools/build.py        Re-makes the HTML pages from one shared header and footer
 tests/                Automatic checks for the NSN copy job, including a real NSN download
 .github/workflows/    Publishes site/ to GitHub Pages whenever main changes
