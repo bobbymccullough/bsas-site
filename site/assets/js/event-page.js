@@ -21,6 +21,7 @@
       document.title = ev.title + " · " + B.shortDate(ev.start) + " · BSAS";
       var std = ev.kind === "meeting" ? MEETING : STAR_PARTY;
       var cancelled = ev.status === "CANCELLED";
+      var streamed = B.streamOn && ev.kind === "meeting" && !cancelled && ev.end >= B.now();
       var eyebrow = ev.membersOnly ? "Members' night" : ev.kind === "meeting" ? "Member meeting · public welcome" : ev.kind === "observing" ? "Public star party · free, all ages" : "Club event";
       var map = ev.membersOnly ? "" : B.mapEmbed(ev);
 
@@ -29,13 +30,15 @@
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' + B.statusBadge(ev, true) + B.sourceTag(ev) + "</div>" +
         (cancelled ? '<p class="cancel-note">This event is cancelled. Please don\'t make the trip.</p>' : "") +
         '<dl class="meta"><dt>When</dt><dd>' + esc(B.longDate(ev.start)) + " · " + esc(B.timeRange(ev)) + "</dd><dt>Where</dt><dd>" + esc(ev.location || "To be announced") + "</dd>" +
-        (ev.online ? "<dt>Online</dt><dd>Also on Zoom (link sent to the club Google Group)</dd>" : "") + "</dl>" +
+        (ev.online ? "<dt>Online</dt><dd>Also on Zoom (link sent to the club Google Group)</dd>" : "") +
+        (streamed ? '<dt>Watch</dt><dd>Streamed live on YouTube: <a href="live.html">watch it here on our website</a></dd>' : "") + "</dl>" +
         (ev.description ? '<p style="white-space:pre-line">' + esc(ev.description) + "</p>" : "") +
         '<div class="prose"><h2 style="font-size:22px">What to expect</h2><ul>' + std.expect.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
         '<h2 style="font-size:22px">What to bring</h2><ul>' + std.bring.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
         (ev.kind === "observing" && !ev.membersOnly ? '<div class="help"><b>Got a new telescope?</b> Bring it and come 30 minutes early. Members will help you set it up and find your first targets.</div>' : "") +
         "</div><aside class=\"evside\">" +
         (map ? '<div class="map-box" style="min-height:240px">' + map + '<div class="map-cap">' + esc(B.placeName(ev)) + "</div></div>" : "") +
+        (streamed && B.liveMeeting([ev], B.now()) ? '<a class="btn btn-gold" href="live.html"><span class="live-dot" aria-hidden="true"></span>Watch live now</a>' : "") +
         (!cancelled && !ev.membersOnly ? '<a class="btn btn-primary" href="' + esc(B.directionsUrl(ev)) + '" target="_blank" rel="noopener">Get directions</a>' : "") +
         (!cancelled ? '<a class="btn btn-ghost" href="' + esc(B.googleCalUrl(ev)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
           '<a class="btn btn-ghost" download="bsas-event.ics" href="' + B.icsDownload(ev) + '">Add to Apple or Outlook calendar</a>' : "") +

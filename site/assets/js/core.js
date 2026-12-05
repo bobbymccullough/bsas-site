@@ -186,7 +186,10 @@
   }
 
   // Returns { events: [...upcoming, sorted], all: [...], live: bool, note: string }
-  B.loadEvents = function () {
+  // The calendar is read once per page, however many parts of the page ask for it.
+  var eventsPromise = null;
+  B.loadEvents = function () { return eventsPromise || (eventsPromise = readEvents()); };
+  function readEvents() {
     var now = B.now();
     var conf = CFG.events;
     return loadRaw(conf, now).catch(function (err) {
@@ -202,7 +205,42 @@
         : "Sample events · will read the club Google Calendar";
       return { events: upcoming, all: all, live: res.live, note: note };
     });
+  }
+
+  /* ---------- Live meeting stream ---------- */
+  var LIVE = CFG.liveStream || {};
+  B.streamOn = !!(LIVE.youtubeChannelId && LIVE.meetingsAreStreamed);
+  // The meeting that is on now (or about to start), or null.
+  B.liveMeeting = function (events, now) {
+    if (!B.streamOn) return null;
+    var before = (LIVE.minutesBefore || 0) * 60000, after = (LIVE.minutesAfter || 0) * 60000;
+    return events.filter(function (e) {
+      return e.kind === "meeting" && e.status !== "CANCELLED" && now >= e.start - before && now <= e.end.getTime() + after;
+    })[0] || null;
   };
+  B.nextMeeting = function (events, now) {
+    return events.filter(function (e) { return e.kind === "meeting" && e.status !== "CANCELLED" && e.end >= now; })[0] || null;
+  };
+  // "Live now" bar at the top of every page while a meeting is on. Checks again every minute.
+  function liveBar(events) {
+    var ev = B.liveMeeting(events, B.now()), bar = document.getElementById("live-bar");
+    var onLivePage = /(^|\/)live\.html$/.test(location.pathname);
+    if (!ev || onLivePage) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    var main = document.getElementById("main"); if (!main) return;
+    bar = document.createElement("div");
+    bar.id = "live-bar"; bar.className = "live-bar"; bar.setAttribute("role", "status");
+    var started = B.now() >= ev.start;
+    bar.innerHTML = '<div class="wrap"><span class="live-dot" aria-hidden="true"></span><b>' + (started ? "Live now" : "Starting soon") + ":</b> " +
+      B.esc(ev.title) + ' <a class="btn btn-gold" href="live.html">Watch the meeting</a></div>';
+    main.insertBefore(bar, main.firstChild);
+  }
+  if (B.streamOn) document.addEventListener("DOMContentLoaded", function () {
+    B.loadEvents().then(function (res) {
+      liveBar(res.events);
+      setInterval(function () { liveBar(res.events); }, 60000);
+    });
+  });
 
   /* ---------- Small shared renderers ---------- */
   B.statusBadge = function (ev, long) {
