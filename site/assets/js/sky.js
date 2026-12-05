@@ -203,6 +203,16 @@
       add(se.peak.time.date, se.kind.charAt(0).toUpperCase() + se.kind.slice(1) + " solar eclipse",
         "Seen from Nashville; peak " + B.time(se.peak.time.date) + ". Never look at the sun without a proper solar filter");
     }
+    // Transits of Mercury and Venus across the sun (rare: next Mercury one is 2032)
+    ["Mercury", "Venus"].forEach(function (body) {
+      var tr = A.SearchTransit(body, new Date(mStart.getTime() - 864e5));
+      if (tr && inMonth(tr.peak.date)) {
+        var seen = [tr.start.date, tr.peak.date, tr.finish.date].some(function (x) { return horiz("Sun", x).altitude > 0; });
+        add(tr.peak.date, "Transit of " + body + " across the sun",
+          seen ? "Visible from Nashville with a properly filtered telescope; " + B.time(tr.start.date) + " to " + B.time(tr.finish.date) +
+            ". Never look at the sun without a proper solar filter" : "Not visible from Nashville (the sun is down)", { kind: "transit" });
+      }
+    });
     // Planet oppositions and greatest elongations
     ["Mars", "Jupiter", "Saturn"].forEach(function (body) {
       var r = A.SearchRelativeLongitude(body, 0, mStart);
@@ -240,6 +250,37 @@
     return { month: mStart, events: out };
   };
 
+
+  /* ---------- Rare events ahead (Sky this month page) ---------- */
+  // The next eclipses and transits that can actually be seen from Nashville.
+  S.rareAhead = function (from) {
+    var out = [], i, le, se, tr;
+    le = A.SearchLunarEclipse(from);
+    for (i = 0; i < 12 && le; i++, le = A.NextLunarEclipse(le.peak)) {
+      if (le.kind !== "penumbral" && horiz("Moon", le.peak.date).altitude > 0) {
+        out.push({ date: le.peak.date, title: (le.kind === "total" ? "Total" : "Partial") + " lunar eclipse", note: "Peak " + B.time(le.peak.date) });
+        break;
+      }
+    }
+    se = A.SearchLocalSolarEclipse(from, obs);
+    for (i = 0; i < 12 && se; i++, se = A.NextLocalSolarEclipse(se.peak.time, obs)) {
+      if (se.peak.altitude > 0) {
+        out.push({ date: se.peak.time.date, title: se.kind.charAt(0).toUpperCase() + se.kind.slice(1) + " solar eclipse",
+          note: Math.round(se.obscuration * 100) + "% of the sun covered at peak, " + B.time(se.peak.time.date) });
+        break;
+      }
+    }
+    ["Mercury", "Venus"].forEach(function (body) {
+      tr = A.SearchTransit(body, from);
+      for (i = 0; i < 6 && tr; i++, tr = A.NextTransit(body, tr.finish)) {
+        if ([tr.start.date, tr.peak.date, tr.finish.date].some(function (x) { return horiz("Sun", x).altitude > 0; })) {
+          out.push({ date: tr.peak.date, title: "Transit of " + body + " across the sun", note: "Seen from Nashville" });
+          break;
+        }
+      }
+    });
+    return out.sort(function (a, b) { return a.date - b.date; });
+  };
 
   /* ---------- Deep-sky picks ---------- */
   var DSO_LABEL = { open: "star cluster", globular: "globular cluster", planetary: "planetary nebula", nebula: "nebula", galaxy: "galaxy" };

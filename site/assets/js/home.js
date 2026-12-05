@@ -134,17 +134,29 @@
     });
   }
 
-  /* ---------- Sky events this month ---------- */
+  /* ---------- Coming up in the sky: the next few highlights ----------
+     The full list (occultations, comets, Jupiter's moons...) is on sky.html. */
+  var SKY_HIGHLIGHTS = 4;
   function renderSkyEvents(now) {
-    var res = B.sky.monthEvents(now);
+    var p = B.tzParts(now);
+    var nextMonth = B.zonedToDate(p.m === 12 ? p.y + 1 : p.y, p.m === 12 ? 1 : p.m + 1, 15, 12, 0);
+    var from = B.startOfDay(now), to = new Date(from.getTime() + 45 * 864e5);
+    var computed = B.sky.monthEvents(now).events.concat(B.sky.monthEvents(nextMonth).events)
+      .filter(function (e) { return !e.minor && e.date >= from && e.date < to; });
     var todayKey = B.dayKey(now);
-    $("skyev-month").textContent = B.monthYear(res.month);
-    $("skyev-list").innerHTML = res.events.filter(function (e) { return !e.minor || e.pair; }).map(function (e) {
-      var k = B.dayKey(e.date);
-      var label = B.monthShort(e.date) + " " + (e.span || B.dayNum(e.date));
-      return '<li class="' + (k < todayKey ? "past" : k === todayKey ? "today" : "") + '"><span class="d">' + esc(label) + "</span><div><span class=\"t\">" +
-        esc(e.title) + '</span><span class="tag-sky">SKY</span><small>' + esc(e.note) + "</small></div></li>";
-    }).join("") || '<li><span class="d"></span><div class="muted">Nothing special this month.</div></li>';
+    function draw(list) {
+      list = list.slice().sort(function (a, b) { return a.date - b.date; }).slice(0, SKY_HIGHLIGHTS);
+      $("skyev-list").innerHTML = list.map(function (e) {
+        var k = B.dayKey(e.date);
+        var label = B.monthShort(e.date) + " " + (e.span || B.dayNum(e.date));
+        var when = e.fromFeed && !e.allDay ? B.time(e.date) + " · " : "";
+        return '<li class="' + (k === todayKey ? "today" : "") + '"><span class="d">' + esc(label) + "</span><div><span class=\"t\">" +
+          esc(e.title) + '</span><span class="tag-sky">SKY</span><small>' + esc(when + (e.note || "")) + "</small></div></li>";
+      }).join("") || '<li><span class="d"></span><div class="muted">A quiet few weeks in the sky.</div></li>';
+    }
+    $("skyev-month").textContent = "Next few weeks";
+    draw(computed);
+    if (B.sky.loadFeed) B.sky.loadFeed(from, to).then(function (feed) { if (feed.length) draw(computed.concat(feed)); });
   }
 
   /* ---------- Test preview panel ----------

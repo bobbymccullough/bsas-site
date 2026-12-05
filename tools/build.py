@@ -9,7 +9,7 @@ TEST_SITE = True
 ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
-NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("clearsky.html","Clear Sky"),("about.html","About"),("faq.html","FAQ"),
+NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("sky.html","Sky this month"),("clearsky.html","Clear Sky"),("about.html","About"),("faq.html","FAQ"),
        ("volunteer.html","Volunteer"),("members.html","Members"),("contact.html","Contact")]
 
 LOGO = '<img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt="">'
@@ -97,7 +97,7 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 <section class="band" id="tonight" aria-labelledby="tonight-h"><div class="wrap">
   <div class="sky-grid">
     <div class="tsky"><h3 id="tonight-h">Tonight's sky <span class="src" id="tonight-when">Nashville</span></h3><div id="tsky-body"><p class="loading">Working out tonight's sky…</p></div></div>
-    <div class="skyev"><h3>Sky events this month <span class="src" id="skyev-month"></span></h3><ul id="skyev-list"><li class="loading">Working it out…</li></ul></div>
+    <div class="skyev"><h3>Coming up in the sky <span class="src" id="skyev-month"></span></h3><ul id="skyev-list"><li class="loading">Working it out…</li></ul><p class="skyev-more"><a href="sky.html">Everything in the sky this month: occultations, comets, Jupiter's moons &rarr;</a></p></div>
   </div>
 </div></section>
 
@@ -117,7 +117,33 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoOfTheMonth;var I=document.getElementById("potm-img");I.src=P.imageSmall;I.alt="Photo of the month: "+P.title;document.getElementById("photo-h").textContent=P.title;document.getElementById("potm-month").textContent="Photo of the month · "+P.month;document.getElementById("potm-text").textContent="By "+P.member+". "+P.details;});
 </script>
 '''
-page("index.html","Barnard-Seyfert Astronomical Society · Nashville amateur astronomy since 1928","index.html",home, SKY_SCRIPTS+["assets/js/home.js"])
+page("index.html","Barnard-Seyfert Astronomical Society · Nashville amateur astronomy since 1928","index.html",home, SKY_SCRIPTS+["assets/js/skyfeed.js","assets/js/home.js"])
+
+# ---------------- Sky this month ----------------
+# Filled in by assets/js/sky-page.js (computed events, Jupiter) and skyfeed.js (In-The-Sky.org events).
+sky = pagehead("Night sky","Sky this month","Moon phases, planets, meteor showers, eclipses, occultations, comets and Jupiter's moons, worked out for Nashville.") + \
+'''<div class="content"><div class="wrap">
+  <div class="sky-monthnav"><a id="sky-prev" href="#">&larr;</a><h2 id="sky-month">This month</h2><a id="sky-next" href="#">&rarr;</a></div>
+  <div class="filters" id="sky-filters" role="group" aria-label="Filter sky events"></div>
+  <div class="skyev sky-full"><ul id="sky-list"><li class="loading">Working it out…</li></ul><p class="src" id="sky-src" style="margin:12px 0 0"></p></div>
+
+  <section class="jup" aria-labelledby="jup-h">
+    <h2 id="jup-h">Jupiter's moons and Great Red Spot</h2>
+    <p class="muted">Through a small telescope you can watch Jupiter's four big moons (Io, Europa, Ganymede, Callisto) cross in front of the planet, cast black shadows on its clouds, and slip behind it or into its shadow. Times are for Nashville and only shown when Jupiter is well up in a dark sky. The Great Red Spot is easiest to see for about an hour either side of the time it crosses the middle of the disk.</p>
+    <div id="jup-body"><p class="loading">Working out Jupiter's moons…</p></div>
+    <p class="small muted" style="margin-top:10px">Great Red Spot times assume it sits at longitude <span id="jup-grs">about 100°</span> (System II). It drifts slowly, so times can be 10 to 20 minutes off; the setting is in config.js.</p>
+  </section>
+
+  <section class="rare" aria-labelledby="rare-h">
+    <h2 id="rare-h">Rare events ahead, seen from Nashville</h2>
+    <ul id="rare-list" class="rare-list"><li class="loading">Working it out…</li></ul>
+  </section>
+
+  <p class="small muted" style="margin-top:26px">Worked out in your browser with <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>. Occultations, comets and asteroids come from <a href="https://in-the-sky.org/" target="_blank" rel="noopener">In-The-Sky.org</a> by Dominic Ford, copied nightly. Want the weather too? See the <a href="clearsky.html">Clear Sky Chart</a>.</p>
+</div></div>
+'''
+page("sky.html","Sky this month · BSAS","sky.html",sky,["assets/vendor/astronomy.browser.min.js","assets/js/sky.js","assets/js/jupiter.js","assets/js/skyfeed.js","assets/js/sky-page.js"],
+     desc="What's in the night sky over Nashville this month: moon phases, planets, meteor showers, eclipses, occultations, comets and Jupiter's moons.")
 
 # ---------------- Events list ----------------
 events = pagehead("Events","Star parties, meetings and more","Public star parties and monthly meetings are free and open to everyone. Weather-dependent events get an ON, WEATHER CHECK or CANCELLED word by 3 pm on the day.") + '''
