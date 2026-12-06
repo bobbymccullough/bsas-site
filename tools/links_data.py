@@ -1,7 +1,7 @@
 # Starter list for the Links page (links.html).
 # The live list comes from the club's "Website: Links" Google Sheet (config.js links.sheetCsvUrl).
 # This copy is built into the page and only shows if the Sheet can't be read. It is also what
-# tools/make_links_sheet.py turns into the starter file for that Sheet.
+# tools/make_sheet_starters.py turns into the starter file for that Sheet.
 # Each row: (Category, Name, Link, Description). Rows with no Link are skipped on the site,
 # so the example member rows only show in the Sheet. All links checked 2026-12-05.
 

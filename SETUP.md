@@ -183,6 +183,7 @@ The website shows each officer only the cards for their jobs on the For officers
 | `permit` | The Natchez Trace permit | Natchez Trace permit (folder) |
 | `leadership` | Officers and directors on the About page | Website: Leadership (Sheet) |
 | `links` | The public Astronomy links page | Website: Links (Sheet) |
+| `faq` | The FAQ page | Website: FAQ (Sheet) |
 | `photos` | Photo of the month (coming later) | Photo folder |
 | `admin` | Everything above | The whole BSAS Website folder |
 
@@ -235,6 +236,7 @@ For each file, open it and click **Share** (top right), add the person's email, 
 - **Natchez Trace permit** folder → whoever renews the permit.
 - **Website: Leadership** → whoever updates the officers list.
 - **Website: Links** → whoever looks after the Links page.
+- **Website: FAQ** → whoever looks after the FAQ.
 - **Events calendar** → in Google Calendar, open the calendar's **Settings and sharing → Share with specific people →
   Add people**, and choose **Make changes to events**.
 - **BSAS Website** folder → only people with the `admin` job, since sharing the folder opens every file in it.
@@ -271,6 +273,32 @@ in Sheet order; a new Category word makes a new section. A row with an empty Lin
 drafts and the two example member rows. To give someone this job, type `links` in their Role column of the
 Members Sheet and share the Links Sheet with them as Editor (officers other than `admin` also need the
 script update in "Officer jobs" step D, so the script knows the new job).
+
+## FAQ page Sheet (about 10 minutes)
+
+The FAQ page (faq.html) reads its questions from the club's "Website: FAQ" Sheet, the same way the Links page does.
+Until the Sheet is connected, it shows the built-in questions.
+
+1. Download the starter file `Website - FAQ (starter).xlsx` (Claude attached it in the project; the same
+   rows are in `tools/faq-starter.csv`).
+2. Open the BSAS Website folder:
+   [https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5](https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5)
+   and click **+ New → File upload**, then pick the starter file.
+3. Double-click the uploaded file, then click **File → Save as Google Sheets**. Rename the new Sheet **Website: FAQ**.
+4. In the Google Sheet: **File → Share → Publish to web**. Change **Entire document** to **FAQ** and **Web page** to
+   **Comma-separated values (.csv)**. Click **Publish**, then **OK**, and copy the link.
+5. Send Claude that link and the Sheet's normal link from the address bar.
+
+**Day to day:** one row per question, with columns **Group**, **Question**, **Short answer**, **Full answer**.
+Rows show in Sheet order; a new Group word makes a new heading. Type plain text (no HTML). In an answer:
+
+- `[events page](events.html)` makes a link to one of the site's pages; `[Dyer](https://dyer.vanderbilt.edu/)` links
+  anywhere, and a bare `https://...` address becomes a link by itself.
+- `{ON}`, `{WEATHER CHECK}` and `{CANCELLED}` show the coloured status words.
+- To start a new paragraph inside a cell, press **Ctrl+Enter** twice (Cmd+Enter on a Mac).
+
+A row with no Short answer and no Full answer is hidden, which is handy for drafts. To give someone this job, type `faq`
+in their Role column and share the Sheet with them as Editor (non-`admin` officers also need "Officer jobs" step D).
 
 ## Sky events calendar: comets and asteroids (about 10 minutes)
 

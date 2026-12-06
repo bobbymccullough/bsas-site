@@ -208,39 +208,19 @@ page("live.html","Watch the meeting live · BSAS","live.html",live,["assets/js/l
      desc="Watch the Barnard-Seyfert Astronomical Society's monthly meeting live, streamed on YouTube.")
 
 # ---------------- FAQ ----------------
-# Each item: (question, one-line summary shown straight away, fuller answer shown on click).
-faq_groups = [
- ("Coming to a star party", [
-  ("Is it free?", "Yes, always: no tickets, no registration.",
-   "Public star parties and monthly meetings are free and open to everyone. Donations help keep it that way, but nobody is ever asked to pay at the field."),
-  ("Can I bring my kids?", "Please do. Star parties are family events.",
-   "Children love the moon and Saturn's rings. In the dark, keep little ones close to you and away from tripod legs and cables, and let them look first."),
-  ("What if it's cloudy?", "Check the event's status after 3 pm on the day.",
-   "Each star party gets a word by 3 pm: <span class=\"status go\">ON</span> means we're set up, <span class=\"status watch\">WEATHER CHECK</span> means we're watching the sky, <span class=\"status off\">CANCELLED</span> means please stay home. See the <a href=\"events.html\">events page</a> or the <a href=\"clearsky.html\">Clear Sky Chart</a>."),
-  ("What should I bring?", "Warm layers, a chair, and a red light if you have one.",
-   "It feels about 20 degrees colder than the forecast once you stand still. A red flashlight (or red cellophane over a white one) keeps everyone's night vision; please don't use white lights or phone screens on full brightness near the telescopes."),
-  ("Where are star parties held?", "Usually Shelby Bottoms, Warner Park or Bells Bend.",
-   "At Shelby Bottoms Nature Center in East Nashville, park in the Nature Center lot; the telescopes are in the field behind the building. Each event's page has the address, a map and directions."),
- ]),
- ("Telescopes", [
-  ("Do I need a telescope?", "No. Members share the view through theirs.",
-   "Just come and look. If you have binoculars, bring them: they show the moon, star clusters and the Milky Way beautifully."),
-  ("I just got a telescope. Can you help?", "Yes. Bring it to a star party 30 minutes early.",
-   "A member will help you set it up, line up the finder, and find your first targets. Bring the manual and all the small parts if you can."),
-  ("Can I borrow a telescope?", "Members can, from the club's loaner collection.",
-   "It's a good way to try one before you buy. See <a href=\"loaners.html\">Loaner equipment</a>."),
- ]),
- ("Meetings and membership", [
-  ("When and where are the meetings?", "Third Wednesday of the month, Warner Park Nature Center.",
-   "Unless the calendar says otherwise, at Warner Park Nature Center, 7311 Highway 100. Meetings are also streamed on Zoom for members and on YouTube, and you don't have to be a member to come."),
-  ("How do I join?", "From $15 a year; see the Join page.",
-   "Membership is $25 a year for an individual, $35 for a family, $20 for seniors and $15 for students. The <a href=\"join.html\">Join page</a> explains how to pay."),
- ]),
-]
-faq = pagehead("FAQ","Questions newcomers ask","Short answers to what people ask most before their first night out. Click a question for more.") + '<div class="content"><div class="wrap"><div class="prose faq">' + \
-  "".join(f'<h2 class="faq-h">{g}</h2>' + "".join(f'<details><summary><span class="q">{q}</span><span class="a1">{short}</span></summary><p>{more}</p></details>' for q,short,more in items) for g,items in faq_groups) + \
+# Built-in copy of the questions (tools/faq_data.py). The live list comes from the "Website: FAQ"
+# Google Sheet (config.js faq.sheetCsvUrl); this copy only shows if the Sheet can't be read.
+# The built-in HTML is drawn by the page's own script (assets/js/faq.js, run here with Node) so the
+# two can never look different.
+from faq_data import FAQ
+import json, subprocess
+_faq_rows = [["Group","Question","Short answer","Full answer"]] + [list(r) for r in FAQ]
+_faq_html = subprocess.run(["node","-e","const F=require(process.argv[1]);let d='';process.stdin.on('data',c=>d+=c).on('end',()=>process.stdout.write(F.render(F.toGroups(JSON.parse(d)))))",
+                            str(OUT/"assets/js/faq.js")], input=json.dumps(_faq_rows), capture_output=True, text=True, check=True).stdout
+faq = pagehead("FAQ","Questions newcomers ask","Short answers to what people ask most before their first night out. Click a question for more.") + \
+  '<div class="content"><div class="wrap"><div class="prose faq"><div id="faq-list">' + _faq_html + '</div>' + \
   '<div class="stub"><b>Draft:</b> answers are drafts for the board to confirm.</div></div></div></div>\n'
-page("faq.html","FAQ · BSAS","faq.html",faq)
+page("faq.html","FAQ · BSAS","faq.html",faq,scripts=["assets/js/faq.js"])
 
 # ---------------- Volunteer ----------------
 vol = pagehead("Volunteer","Lend a hand","A few hours here and there keeps star parties welcoming and the calendar current. No experience needed.") + '''<div class="content"><div class="wrap">
@@ -544,6 +524,7 @@ admin = pagehead("For officers","Update the website","Everything on the site com
  <div class="card" data-job="permit"><span class="k">Permit</span><h3>Natchez Trace permit</h3><p>Members download the newest file in this folder. When the new permit arrives each year, drop it in; you can delete the old one.</p><p><a data-admin="permitFolder" href="#">Permit folder</a></p></div>
  <div class="card" data-job="leadership"><span class="k">Leadership</span><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
  <div class="card" data-job="links"><span class="k">Links</span><h3>Astronomy links page</h3><p>The public Links page. One row per link: Category, Name, Link, Description. New categories appear on their own; leave Link blank to hide a row.</p><p><a data-admin="linksSheet" href="#">Links Sheet</a></p></div>
+ <div class="card" data-job="faq"><span class="k">FAQ</span><h3>Questions newcomers ask</h3><p>The FAQ page. One row per question: Group, Question, Short answer, Full answer. Plain text; <b>[words](events.html)</b> makes a link.</p><p><a data-admin="faqSheet" href="#">FAQ Sheet</a></p></div>
  <div class="card" data-job="photos"><span class="k">Photos</span><h3>Photo of the month</h3><p>Coming soon: drop the new photo in its Drive folder and the site picks it up overnight.</p><p><a data-admin="photoFolder" href="#">Photo folder</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>
