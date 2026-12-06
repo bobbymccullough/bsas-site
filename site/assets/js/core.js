@@ -94,7 +94,10 @@
     // Google Calendar descriptions can contain simple HTML
     desc = desc.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
     var fromNSN = /\bfrom nsn\b|\bnsn event\b|nightsky\.jpl\.nasa\.gov/i.test(desc);
-    var cleanDesc = desc.split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); }).join("\n").trim();
+    // "NON-BSAS" in the description is a label for the website only: use it, then hide it
+    var nonBsas = /\bnon[- ]?bsas\b/i.test(desc);
+    var cleanDesc = desc.replace(/\bnon[- ]?bsas\b[ \t]*[.:;,-]?/gi, "").split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); })
+      .map(function (l) { return l.replace(/[ \t]+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 
     var allDay = !!(raw.start && raw.start.date && !raw.start.dateTime);
     var start, end;
@@ -119,7 +122,7 @@
 
     return {
       id: id, title: title, status: status, description: cleanDesc, location: raw.location || "",
-      start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : /members?[- ]only|members?'? night/i.test(title + " " + cleanDesc) ? "MEMBER" : "NON-BSAS",
+      start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : nonBsas ? "NON-BSAS" : "MEMBER",
       kind: kind, weatherDependent: kind === "observing" || kind === "outreach" || !fromNSN, membersOnly: membersOnly,
       online: /zoom/i.test(cleanDesc)
     };
@@ -252,7 +255,7 @@
   };
   B.sourceTag = function (ev) {
     return ev.source === "BSAS" ? '<span class="tag-bsas" title="Official BSAS event, also listed on NASA Night Sky Network">BSAS</span>'
-      : ev.source === "MEMBER" ? '<span class="tag-member" title="For BSAS members only">MEMBER</span>'
+      : ev.source === "MEMBER" ? '<span class="tag-member" title="Member-led event">MEMBER</span>'
       : '<span class="tag-nonbsas" title="Run by another group, such as a state park, with BSAS members taking part">NON-BSAS</span>';
   };
   B.timeRange = function (ev) {
