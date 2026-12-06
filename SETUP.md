@@ -270,7 +270,7 @@ Do the steps in order. Set the email address and links **in the Sheet, never in 
 
 1. Open [the form](https://bobbymccullough.github.io/bsas-site/outreach.html) and send a test request (use a date in the future).
 2. Within a minute an email arrives at the outreach address, and a row appears in the Sheet's **Outreach requests** tab with Status **New**.
-3. Set Status to **Accepted**. Within 15 minutes the **Note** column says "On the members-only calendar", and
+3. Set Status to **Accepted**. Within 15 minutes the **Calendar note** column says "On the members-only calendar", and
    [the Events page](https://bobbymccullough.github.io/bsas-site/events.html) shows the event (with a **MEMBER ONLY** tag) once you are signed in. Signed out, it is not there.
    (To skip the wait: in the Members Sheet click **BSAS website → Create outreach events now**.)
 4. Set Status to **Declined** to see the event disappear again. Then delete the test row.
