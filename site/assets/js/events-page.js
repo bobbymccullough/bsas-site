@@ -16,8 +16,8 @@
       var note = document.createElement("p");
       note.className = "small muted";
       note.style.margin = "0 0 14px";
-      note.innerHTML = B.isMember() ? "Signed in: member-only events are included in this list."
-        : 'Members: <a href="members.html?next=events.html">sign in</a> to see member-only events.';
+      note.innerHTML = B.isMember() ? "You're signed in, so member-only events are included in this list."
+        : 'You must be a signed-in member to see member-only events. <a href="members.html?next=events.html">Members: sign in here</a>.';
       root.parentNode.insertBefore(note, root);
     }
     B.loadEvents().then(function (res) {
