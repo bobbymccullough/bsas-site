@@ -9,8 +9,8 @@
  *      to the address in the Settings tab ("Outreach email"). No email address is kept in the website.
  *   3. When an officer changes Status to "Accepted" (or "Scheduled"), processOutreach (every 15 minutes,
  *      or "BSAS website -> Create outreach events now") puts the event on the PRIVATE "BSAS Member
- *      Events" calendar (Settings "Member calendar"). Only signed-in members ever see it, and the
- *      requester's name, email and phone are never copied onto it.
+ *      Events" calendar (Settings "Member calendar"). Only signed-in members ever see it. The
+ *      requester's contact details and notes are copied onto it, so members know who the event is for.
  *
  * Spam protection: a hidden "honeypot" field and a minimum fill-in time (robots fail both silently),
  * at most 3 requests per email per hour and 30 per hour overall, short length limits, and
@@ -182,10 +182,13 @@ function outreachSync_(cal, r, col, idCell) {
   if (!when) return { note: "Needs a valid Date (like 2027-03-14). Fix the Date cell; the event is made on the next run.", log: "" };
   var location = String(r[col["Location"]]).trim(), att = String(r[col["Attendance"]]).trim();
   var title = (type === "Other" ? "Outreach" : "Outreach " + type.toLowerCase()) + ": " + group;
-  var desc = "Outreach request accepted by BSAS (members only).\nGroup: " + group + "\nType: " + type +
-    (att ? "\nExpected attendance: " + att : "") +
+  var contact = String(r[col["Contact name"]]).trim(), email = String(r[col["Email"]]).trim(), phone = String(r[col["Phone"]]).trim();
+  var notes = String(r[col["Notes"]]).trim();
+  var desc = "Outreach request accepted by BSAS (members only: this calendar is never public).\nGroup: " + group + "\nType: " + type +
+    (contact ? "\nContact: " + contact : "") + (email ? "\nEmail: " + email : "") + (phone ? "\nPhone: " + phone : "") +
+    (att ? "\nExpected attendance: " + att : "") + (notes ? "\nNotes: " + notes : "") +
     (when.allDay ? "\nTime to be confirmed." : "") +
-    "\nWant to help? Ask the outreach officer. Contact details are kept off this calendar.";
+    "\nWant to help? Ask the outreach officer.";
   var fp = [title, when.key, location, desc].join("|"), parts = idCell.split("|"), evId = parts[0], oldFp = parts.slice(1).join("|");
   var ev = null;
   if (evId) {

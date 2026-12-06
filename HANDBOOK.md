@@ -237,7 +237,7 @@ One row per question: **Group**, **Question**, **Short answer**, **Full answer**
 Groups ask for a star party or talk on the [Request a talk page](https://bobbymccullough.github.io/bsas-site/outreach.html).
 
 - **New request:** you get an email (its Reply button answers the group directly) and a row appears in the **Outreach requests** Sheet with Status **New**.
-- **Say yes:** reply to the group, then set **Status** to **Accepted**. Within 15 minutes the event is on the members-only calendar, with the group, type, place and date, and no contact details.
+- **Say yes:** reply to the group, then set **Status** to **Accepted**. Within 15 minutes the event is on the members-only calendar, with the group, type, place, date, contact name, email, phone and notes, so members can see who it is for.
 - **Say no:** set Status to **Declined**. If an event was already made, it is removed.
 - **Fix details:** change Date, Start time (like `7 pm`), Hours (blank = 2) or Location in the row, and the event follows. No Start time means an all-day event marked "Time to be confirmed".
 - **Where it shows:** on the Events page for signed-in members only, tagged MEMBER ONLY. If you want the public to know about it, add it to the public calendar by hand.

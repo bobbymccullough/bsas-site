@@ -110,7 +110,7 @@ w.advance(3601e3); assert.ok(send(w, good()).ok);
 w = world({ "Member calendar": SET["Member calendar"] });
 assert.ok(send(w, good()).ok); assert.strictEqual(w.rows().length, 2); assert.strictEqual(w.mail.length, 0);
 
-// 6. Accepting creates one event on the PRIVATE calendar, with no contact details, and only once.
+// 6. Accepting creates one event on the PRIVATE calendar, with contact details for members, and only once.
 w = world(SET); send(w, good());
 const set = (n, v) => { const rr = w.rows(); rr[1][rr[0].indexOf(n)] = v; }, get = n => w.rows()[1][w.rows()[0].indexOf(n)];
 w.ctx.processOutreach(); assert.strictEqual(w.events.length, 0, "New requests make no event");
@@ -119,7 +119,8 @@ assert.strictEqual(w.events.length, 1);
 let ev = w.events[0];
 assert.strictEqual(ev.title, "Outreach star party: Oak Hill Elementary");
 assert.strictEqual(ev.start.getHours(), 19); assert.strictEqual(ev.end.getHours(), 21); assert.strictEqual(ev.location, "100 Oak St, Nashville, TN");
-for (const secret of ["pat@school.example", "615-555-0100", "Pat Smith", "Science night"]) assert.ok(!ev.description.includes(secret) && !ev.title.includes(secret), secret);
+for (const shown of ["pat@school.example", "615-555-0100", "Pat Smith", "Science night"]) assert.ok(ev.description.includes(shown), shown);
+for (const hidden of ["pat@school.example", "615-555-0100", "Pat Smith"]) assert.ok(!ev.title.includes(hidden), "not in the title");
 assert.ok(get("Event ID")); assert.ok(/members-only calendar/.test(get("Calendar note")));
 w.ctx.processOutreach(); w.ctx.processOutreach(); assert.strictEqual(w.events.length, 1, "no duplicates");
 

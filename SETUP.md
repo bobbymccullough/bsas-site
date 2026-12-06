@@ -226,7 +226,7 @@ members only. They show up on the Events page, the homepage and search with a **
 Schools, scouts, libraries and other groups fill in a public form
 ([the Request a talk page](https://bobbymccullough.github.io/bsas-site/outreach.html)). Each request becomes a row in a Google
 Sheet and an email goes to the outreach officer. When an officer sets a row's **Status** to **Accepted**, the event is put on the
-private **BSAS Member Events** calendar by itself (members only, and without the group's contact details).
+private **BSAS Member Events** calendar by itself (members only, with the group's contact details and notes so members know who it is for).
 
 Do the steps in order. Set the email address and links **in the Sheet, never in the website or on GitHub**: the repository is public.
 
