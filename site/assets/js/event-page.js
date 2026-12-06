@@ -4,7 +4,7 @@
   var B = window.BSAS, esc = B.esc;
 
   var STAR_PARTY = {
-    expect: ["Members set up telescopes; walk up and take a look", "No tickets or registration needed", "Kids are welcome; keep them close to the scopes in the dark"],
+    expect: ["Members set up telescopes; walk up and take a look", "No tickets or registration needed", "Kids and friendly dogs are welcome; keep them close to the scopes in the dark"],
     bring: ["Warm layers: dress for 20 degrees colder than the forecast", "A red flashlight, if you have one; no white lights near the scopes", "A chair, and binoculars if you own them"]
   };
   var MEETING = {
