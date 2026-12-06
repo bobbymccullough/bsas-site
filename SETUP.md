@@ -306,6 +306,61 @@ The sign-in web app doesn't need a new deployment for this.
 - **People you shared by hand before** keep that access. To let the script look after them, remove them from
   the file's **Share** menu once, then click **Update sharing now**: it shares again only what their Role says.
 
+## Nightly backups of the Sheets and calendars (about 5 minutes)
+
+Once this is set up, every night around 3 am a copy of every Google Sheet the site uses (Members,
+Loaner equipment, Leadership, Links, FAQ, every tab) and of both calendars is saved in a new dated
+folder in **BSAS Website backups** in your own My Drive. Backups older than 30 days go to Drive's Trash
+on their own (the newest 10 are always kept). If something can't be saved you get an email, and old
+backups are left alone.
+
+Good to know:
+- The backups folder is **not** inside the BSAS Website folder, so it isn't shared with the admins and
+  nobody else can delete it. It holds member emails, so don't share it.
+- For a quick undo of a recent mistake in one Sheet, Google's own history is faster: in the Sheet, click
+  **File → Version history → See version history**, pick a time from before the mistake, and click
+  **Restore this version**. The nightly backups are for when that isn't enough (a Sheet deleted, or the
+  mistake noticed weeks later).
+
+### A. Add the script
+
+1. Open the Members Sheet:
+   [https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)
+   and click **Extensions → Apps Script**.
+2. On the left, next to **Files**, click the **+** and choose **Script**. Type the name **backup** and press Enter.
+3. Open the new code: [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/backup.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/backup.gs)
+   and click **Copy raw file** (two overlapping squares, top right of the code).
+4. Back in Apps Script, in the new **backup.gs** file, select everything (Ctrl+A), delete it, paste (Ctrl+V),
+   and click **Save** (the disk icon). Leave the other two files as they are.
+
+### B. Take the first backup now
+
+1. In the function menu at the top (next to **Debug**), pick **backupNow** and click **Run**.
+2. If Google asks for permission again (to save files in your Drive): click **Review permissions**, choose
+   your account, then **Advanced → Go to BSAS members sign-in (unsafe) → Allow**.
+3. It takes about half a minute. Then open [https://drive.google.com/drive/my-drive](https://drive.google.com/drive/my-drive):
+   there's a new **BSAS Website backups** folder with today's date folder inside, holding five Excel files,
+   two calendar files and **About this backup.txt** (which lists what was saved).
+
+### C. Make it run every night
+
+1. In Apps Script, pick **installBackupTrigger** and click **Run**. That's it.
+
+The sign-in web app doesn't need a new deployment for this. You can run **backupNow** by hand any time,
+for example just before a big change.
+
+### Getting something back from a backup
+
+Don't replace the live Sheet with the backup: the website is wired to the live Sheet, so copy the data back instead.
+
+1. Open [https://drive.google.com/drive/my-drive](https://drive.google.com/drive/my-drive) → **BSAS Website backups** →
+   the date you want, and double-click the Sheet's Excel file. At the top, click **Open with Google Sheets**.
+2. Select the rows (or the whole tab) you need, copy (Ctrl+C), and paste them into the same place in the live Sheet.
+3. **A calendar:** in [Google Calendar settings → Import](https://calendar.google.com/calendar/r/settings/export),
+   choose the calendar's **.ics** file from the backup (download it from Drive first), pick the calendar to add it to,
+   and click **Import**. Only import into an empty or damaged calendar, or you'll get doubles. Imported NSN events are
+   matched up again by the nightly NSN copy.
+
 ## Links page Sheet (about 10 minutes)
 
 The Links page (links.html) lists other clubs, observing places, forums, space images and planning tools.
@@ -433,3 +488,6 @@ About 20 minutes, signed in to the club's Google account:
 10. **Automatic sharing:** still signed in as the club account, in that Apps Script project run **installSharingTrigger**
     once, and in Bobby's account delete his hourly **updateSharing** trigger (Triggers, the clock icon). If any file's
     link changed in the move, put the new ID at the top of `apps-script/sharing-sync.gs` (or send it to Claude).
+11. **Nightly backups:** same again: as the club account run **installBackupTrigger** once (a new **BSAS Website backups**
+    folder appears in the club's My Drive), and in Bobby's account delete his nightly **backupNow** trigger. Bobby can
+    keep or delete his old backups folder.
