@@ -18,6 +18,12 @@
     return A.Horizon(date, obs, eq.ra, eq.dec, "normal");
   }
   S.horiz = horiz;
+  // Run `fn` as if standing at another spot (an event's location), then put the club's own spot back.
+  S.withPlace = function (lat, lon, fn) {
+    var keep = obs;
+    obs = new A.Observer(lat, lon, 150);
+    try { return fn(); } finally { obs = keep; }
+  };
 
   /* ---------- What you need to see it: three small icons ----------
      gear is "eye", "bino", "scope", or two of them ("bino scope" = either works).
@@ -380,13 +386,32 @@
     var c = Math.sin(de1 * r) * Math.sin(de2 * r) + Math.cos(de1 * r) * Math.cos(de2 * r) * Math.cos((ra1 - ra2) * r);
     return Math.acos(Math.max(-1, Math.min(1, c))) / r;
   }
-  function gear(o) {
+  // Faintest star a person can see by eye under each Bortle class (1 = darkest, 9 = inner city).
+  var LIMIT_MAG = [0, 7.6, 7.1, 6.6, 6.2, 5.6, 5.1, 4.6, 4.1, 3.6];
+  // Rough guess of the sky class from the distance to downtown Nashville. It is only a guess: a
+  // park inside the city can be darker and a hilltop with a floodlight brighter. Officers can
+  // say better by writing "Bortle 3" in the event description.
+  S.bortleGuess = function (lat, lon) {
+    var r = Math.PI / 180, la = CFG.site.latitude, lo = CFG.site.longitude;
+    var c = Math.sin(lat * r) * Math.sin(la * r) + Math.cos(lat * r) * Math.cos(la * r) * Math.cos((lon - lo) * r);
+    var km = 6371 * Math.acos(Math.max(-1, Math.min(1, c)));
+    if (km > 150) return null;     // too far away for this guess to mean anything
+    return km < 6 ? 8 : km < 14 ? 7 : km < 25 ? 6 : km < 40 ? 5 : km < 70 ? 4 : 3;
+  };
+  function gear(o, bortle) {
+    if (bortle) {
+      var lim = LIMIT_MAG[bortle], eff = o[5] + DSO_TYPE_PEN[o[2]];
+      if (eff <= lim - 0.8) return "eye";
+      if (eff <= lim + 1.8) return "bino";
+      return "scope";
+    }
     if (o[5] <= 4.5) return "eye";
     if (o[5] <= 7 || (o[2] === "open" && o[5] <= 7.5)) return "bino";
     return "scope";
   }
   // Best targets about an hour after full dark. `night` comes from S.night().
-  S.deepSky = function (night, count) {
+  S.deepSky = function (night, count, opts) {
+    var bortle = opts && opts.bortle;
     var cat = window.BSAS_DSO || [];
     var t = night.dark ? new Date(night.dark.getTime() + 36e5) : night.civilDusk ? new Date(night.civilDusk.getTime() + 90 * 6e4) : null;
     if (!t || !cat.length) return { at: null, picks: [] };
@@ -404,7 +429,8 @@
         if (sep(o[3], o[4], meq.ra * 15, meq.dec) < 25) eff += 2;
       }
       if (h.altitude < 35) eff += (35 - h.altitude) / 8;
-      scored.push({ id: o[0], name: o[1], con: A.Constellation(o[3] / 15, o[4]).name, type: o[2], label: DSO_LABEL[o[2]], mag: o[5], gear: gear(o), gearNote: o[2] === "galaxy" && o[5] > 9 ? "dark site" : "",
+      if (bortle > 4 && (o[2] === "galaxy" || o[2] === "nebula")) eff += (bortle - 4) * 0.4;   // glow hides faint, spread-out objects first
+      scored.push({ id: o[0], name: o[1], con: A.Constellation(o[3] / 15, o[4]).name, type: o[2], label: DSO_LABEL[o[2]], mag: o[5], gear: gear(o, bortle), gearNote: o[2] === "galaxy" && o[5] > 9 ? "dark site" : "",
         alt: h.altitude, az: h.azimuth, where: (h.altitude > 60 ? "high " : h.altitude < 35 ? "low " : "") + "in the " + dir(h.azimuth), score: eff });
     });
     scored.sort(function (a, b) { return a.score - b.score; });

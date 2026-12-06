@@ -119,8 +119,8 @@
 
     return {
       id: id, title: title, status: status, description: cleanDesc, location: raw.location || "",
-      start: start, end: end, allDay: allDay, source: fromNSN ? "NSN" : "CLUB",
-      kind: kind, weatherDependent: kind === "observing" || kind === "outreach", membersOnly: membersOnly,
+      start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : /members?[- ]only|members?'? night/i.test(title + " " + cleanDesc) ? "MEMBER" : "NON-BSAS",
+      kind: kind, weatherDependent: kind === "observing" || kind === "outreach" || !fromNSN, membersOnly: membersOnly,
       online: /zoom/i.test(cleanDesc)
     };
   };
@@ -251,8 +251,9 @@
     return "";
   };
   B.sourceTag = function (ev) {
-    return ev.source === "NSN" ? '<span class="tag-nsn" title="Also listed on NASA Night Sky Network">NSN</span>'
-      : '<span class="tag-club" title="Club calendar event">CLUB</span>';
+    return ev.source === "BSAS" ? '<span class="tag-bsas" title="Official BSAS event, also listed on NASA Night Sky Network">BSAS</span>'
+      : ev.source === "MEMBER" ? '<span class="tag-member" title="For BSAS members only">MEMBER</span>'
+      : '<span class="tag-nonbsas" title="Run by another group, such as a state park, with BSAS members taking part">NON-BSAS</span>';
   };
   B.timeRange = function (ev) {
     if (ev.allDay) return "All day";
@@ -291,9 +292,43 @@
     "Warner Park Nature Center": [36.0607, -86.9060],
     "Centennial Park": [36.1498, -86.8141]
   };
+  // Officers can pin the exact spot by typing coordinates, such as "36.1661, -86.7249", in the location or on a line "Map: 36.1661, -86.7249" in the description.
+  B.coordsIn = function (ev) {
+    var m = (ev.location || "").match(/^\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/) ||
+            (ev.description || "").match(/^\s*(?:map|coordinates|coords)\s*:\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)\s*$/im);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : null;
+  };
+  // Where is the event? Known places and typed coordinates first, then a free OpenStreetMap lookup (remembered in this browser).
+  B.geocode = function (ev) {
+    var ll = B.PLACES[B.placeName(ev)] || B.coordsIn(ev);
+    if (ll) return Promise.resolve(ll);
+    if (!ev.location || !window.fetch) return Promise.resolve(null);
+    var key = "bsas-geo:" + ev.location, hit = null;
+    try { hit = JSON.parse(localStorage.getItem(key)); } catch (e) {}
+    if (hit) return Promise.resolve(hit.ll);
+    var parts = ev.location.split(",");
+    var tries = [ev.location]; if (parts.length > 2) tries.push(parts.slice(1).join(","));
+    var look = function (q) {
+      return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=" + encodeURIComponent(q))
+        .then(function (r) { return r.json(); }).then(function (a) { return a && a[0] ? [parseFloat(a[0].lat), parseFloat(a[0].lon)] : null; });
+    };
+    var i = 0;
+    return (function next() {
+      if (i >= tries.length) return Promise.resolve(null);
+      return look(tries[i++]).then(function (r) { return r || next(); });
+    })().then(function (r) {
+      try { if (r) localStorage.setItem(key, JSON.stringify({ ll: r })); } catch (e) {}
+      return r;
+    }).catch(function () { return null; });
+  };
   B.mapEmbed = function (ev) {
-    var ll = B.PLACES[B.placeName(ev)];
-    if (!ll) return "";
+    var ll = B.PLACES[B.placeName(ev)] || B.coordsIn(ev);
+    if (!ll) {
+      // Any other address: let Google draw it (same search text as "Get directions")
+      if (!ev.location) return "";
+      return '<iframe class="map-frame" title="Map of ' + B.esc(B.placeName(ev)) + '" loading="lazy" src="https://maps.google.com/maps?output=embed&q=' +
+        encodeURIComponent(ev.location) + '"></iframe>';
+    }
     var d = 0.012;
     var bbox = [ll[1] - d * 1.6, ll[0] - d, ll[1] + d * 1.6, ll[0] + d].join(",");
     return '<iframe class="map-frame" title="Map of ' + B.esc(B.placeName(ev)) + '" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' +
