@@ -154,7 +154,7 @@ window.BSAS_CONFIG = {
     leadershipSheet: "https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
     linksSheet: "https://docs.google.com/spreadsheets/d/14oCqjqZr3F5k2dtPpG8neqJ4O3dboFkuwD2-xzJ3eOY/edit",       // the "Website: Links" Google Sheet (the normal edit link, not the published one)
     faqSheet: "https://docs.google.com/spreadsheets/d/1nWrR16w4JPU-PeDQ1klXb7j_-5c0lybES4j7ixMW9HY/edit",         // the "Website: FAQ" Google Sheet (the normal edit link, not the published one)
-    outreachSheet: "",    // the Outreach requests Google Sheet (the normal edit link). Same link as the "Outreach sheet" row in the Members Sheet's Settings tab
+    outreachSheet: "https://docs.google.com/spreadsheets/d/11YedrifsaA_lutmTBl3io7oDP_P6o97S9sUdk-OlgdI/edit",    // the Outreach requests Google Sheet (the normal edit link). Same link as the "Outreach sheet" row in the Members Sheet's Settings tab
     photoFolder: ""       // not needed: photo officers get the gallery's Sheet and folder links on the Gallery page
   },
 
