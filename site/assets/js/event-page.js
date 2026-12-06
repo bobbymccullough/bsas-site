@@ -34,7 +34,7 @@
         '<dl class="meta"><dt>When</dt><dd>' + esc(B.longDate(ev.start)) + " · " + esc(B.timeRange(ev)) + "</dd><dt>Where</dt><dd>" + esc(ev.location || "To be announced") + "</dd>" +
         (ev.online ? "<dt>Online</dt><dd>Also on Zoom (link sent to the club Google Group)</dd>" : "") +
         (streamed ? '<dt>Watch</dt><dd>Streamed live on YouTube: <a href="live.html">watch it here on our website</a></dd>' : "") + "</dl>" +
-        (ev.description ? '<p style="white-space:pre-line">' + esc(ev.description) + "</p>" : "") +
+        (ev.description ? '<p style="white-space:pre-line">' + B.linkify(ev.description) + "</p>" : "") +
         '<div class="prose"><h2 style="font-size:22px">What to expect</h2><ul>' + std.expect.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
         '<h2 style="font-size:22px">What to bring</h2><ul>' + std.bring.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
         (ev.kind === "observing" && !ev.membersOnly ? '<div class="help"><b>Got a new telescope?</b> Bring it and come 30 minutes early. Members will help you set it up and find your first targets.</div>' : "") +

@@ -92,7 +92,14 @@
     else if ((m = title.match(STATUS_TAIL_RE))) { status = normStatus(m[1]); title = title.replace(STATUS_TAIL_RE, ""); }
     var desc = raw.description || "";
     // Google Calendar descriptions can contain simple HTML
-    desc = desc.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
+    // Keep the address of any link before the tags are stripped: "<a href=U>words</a>" becomes "words (U)"
+    desc = desc.replace(/<a\s[^>]*?href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, function (all, url, label) {
+      url = url.replace(/&amp;/g, "&");
+      var text = label.replace(/<[^>]+>/g, "").trim();
+      return !text || text.replace(/^https?:\/\//i, "").replace(/\/$/, "") === url.replace(/^https?:\/\//i, "").replace(/\/$/, "") ? url : text + " (" + url + ")";
+    });
+    desc = desc.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li)>/gi, "\n").replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
     var fromNSN = /\bfrom nsn\b|\bnsn event\b|nightsky\.jpl\.nasa\.gov/i.test(desc);
     // "NON-BSAS" in the description is a label for the website only: use it, then hide it
     var nonBsas = /\bnon[- ]?bsas\b/i.test(desc);
@@ -269,6 +276,19 @@
     var u = "event.html?id=" + encodeURIComponent(ev.id);
     if (B.params.get("date")) u += "&date=" + B.params.get("date");
     return u;
+  };
+  // Text to safe HTML where web addresses (and www. addresses) are clickable and open in a new tab.
+  B.linkify = function (text) {
+    var out = "", last = 0, re = /\b(?:https?:\/\/|www\.)[^\s<>"]+/gi, m;
+    while ((m = re.exec(text))) {
+      var url = m[0], tail = "";
+      var t = url.match(/[.,;:!?)\]]+$/);
+      if (t) { tail = t[0]; url = url.slice(0, -tail.length); }
+      var href = /^www\./i.test(url) ? "https://" + url : url;
+      out += B.esc(text.slice(last, m.index)) + '<a href="' + B.esc(href) + '" target="_blank" rel="noopener noreferrer">' + B.esc(url) + "</a>" + B.esc(tail);
+      last = m.index + m[0].length;
+    }
+    return out + B.esc(text.slice(last));
   };
   B.placeName = function (ev) { return (ev.location || "").split(",")[0]; };
   B.directionsUrl = function (ev) {
