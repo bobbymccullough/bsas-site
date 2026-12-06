@@ -120,7 +120,7 @@ window.BSAS_CONFIG = {
     scriptUrl: "https://script.google.com/macros/s/AKfycbyROXPlTJfAMyCdffRmhwBtQZhXsQ0VP8IDQTqB9MqX43BnYqtJsc3YbmQ5oY9olPtR/exec"
   },
 
-  /* ---------------- For officers page (admin.html) ----------------
+  /* ---------------- Site Admin page (admin.html) ----------------
      Links to the club's Google files. Each officer only sees the cards for their jobs
      (Role column of the Members Sheet), and Google decides who can open each file: share
      each file with the people who do that job, as "Editor". Leave a link "" until it exists. */

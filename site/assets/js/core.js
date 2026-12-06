@@ -308,6 +308,14 @@
       var open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    // "The Sky" chooser: close it on a click elsewhere, on Escape, or once a choice is made
+    document.querySelectorAll(".nav-drop").forEach(function (dd) {
+      document.addEventListener("click", function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+      dd.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dd.open) { dd.open = false; dd.querySelector("summary").focus(); }
+      });
+      dd.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { dd.open = false; }); });
+    });
     // Carry a test preview date (?date=YYYY-MM-DD) across internal links
     var d = B.params.get("date");
     if (d) document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
