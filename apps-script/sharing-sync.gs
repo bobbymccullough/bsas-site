@@ -187,7 +187,8 @@ function friendly_(err) {
   var m = String(err && err.message || err);
   if (/invalid argument|not a valid|no account|does not have a google account|access denied/i.test(m))
     return "Google wouldn't share this with that email, most likely because it isn't a Google account " +
-           "(folders need one; single files sometimes work without). Ask them for a Gmail or Google email.";
+           "(folders need one). They can make a free one with this same email at accounts.google.com/signup " +
+           "(choose \"Use your existing email\"), or give you a Gmail address for their row.";
   return m;
 }
 
