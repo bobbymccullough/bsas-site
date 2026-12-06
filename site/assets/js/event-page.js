@@ -5,7 +5,8 @@
 
   var STAR_PARTY = {
     expect: ["Members set up telescopes; walk up and take a look", "No tickets or registration needed", "Kids and friendly dogs are welcome; keep them close to the scopes in the dark"],
-    bring: ["Warm layers: dress for 20 degrees colder than the forecast", "A red flashlight, if you have one; no white lights near the scopes", "A chair, and binoculars if you own them"]
+    bring: ["Warm layers: dress for 20 degrees colder than the forecast", "A red flashlight, if you have one; no white lights near the scopes", "A chair, and binoculars if you own them",
+      'Optional: the free <a href="https://stellarium.com/products" target="_blank" rel="noopener noreferrer">Stellarium Mobile</a> sky-map app on your phone (<a href="https://apps.apple.com/app/id1458716890" target="_blank" rel="noopener noreferrer">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.noctuasoftware.stellarium_free" target="_blank" rel="noopener noreferrer">Android</a>). Turn on its red night mode so it won\'t spoil your eyes in the dark']
   };
   var MEETING = {
     expect: ["A talk on an astronomy topic, plus club news", "Time to chat with members about gear and observing", "Visitors are always welcome"],
@@ -36,7 +37,7 @@
         (streamed ? '<dt>Watch</dt><dd>Streamed live on YouTube: <a href="live.html">watch it here on our website</a></dd>' : "") + "</dl>" +
         (ev.description ? '<p style="white-space:pre-line">' + B.linkify(ev.description) + "</p>" : "") +
         (ev.noStatus ? "" : '<div class="prose"><h2 style="font-size:22px">What to expect</h2><ul>' + std.expect.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-        '<h2 style="font-size:22px">What to bring</h2><ul>' + std.bring.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>") +
+        '<h2 style="font-size:22px">What to bring</h2><ul>' + std.bring.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>") +
         (ev.kind === "observing" && !ev.membersOnly && !ev.noStatus ? '<div class="help"><b>Got a new telescope?</b> Bring it and come 30 minutes early. Members will help you set it up and find your first targets.</div>' : "") +
         "</div><aside class=\"evside\">" +
         (map ? '<div class="map-box" style="min-height:240px">' + map + '<div class="map-cap">' + esc(B.placeName(ev)) + "</div></div>" : "") +
