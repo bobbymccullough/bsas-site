@@ -47,6 +47,8 @@ function world(opts) {
     } },
     CalendarApp: { getCalendarById: id => cals[id] ? { getEvents: () => cals[id] } : null },
     MailApp: { sendEmail: (to, subj, body) => mails.push({ to, subj, body }) },
+    settings_: () => opts.settings || {},
+    SETTING_NAMES: { memberCalendar: "member calendar" },
     things_: () => [
       { kind: "folder", name: "BSAS Website folder", id: "WEB" },
       { kind: "calendar", name: "Events calendar", id: "cal" },
@@ -135,6 +137,14 @@ function world(opts) {
   const n = w.ctx.pruneOld_(home, new Date(2026, 11, 6));
   assert.strictEqual(n, 5);
   assert.deepStrictEqual(home.kids.filter(k => !k.trashed).map(k => k.name)[0], "2026-01-06 0300");
+}
+
+// The private member-events calendar (Settings "Member calendar") is backed up too, when it's set.
+{
+  const w = world({ settings: { "member calendar": "private@group.calendar.google.com" } });
+  const r = w.ctx.backupNow();
+  assert.ok(r.problems.some(p => /BSAS Member Events calendar/.test(p)) || w.files.some(f => /Member Events calendar/.test(f.name)),
+    "member calendar is tried: " + JSON.stringify(r.problems));
 }
 
 console.log("backup tests passed");

@@ -11,6 +11,15 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     var root = document.getElementById("events-all");
+    // Members: a way in, then straight back here
+    if ((window.BSAS_CONFIG.members || {}).scriptUrl) {
+      var note = document.createElement("p");
+      note.className = "small muted";
+      note.style.margin = "0 0 14px";
+      note.innerHTML = B.isMember() ? "You're signed in, so member-only events are included in this list."
+        : 'BSAS also holds member-only events, such as dark-sky nights at private sites. You must be a signed-in member to see them. <a href="members.html?next=events.html">Members: sign in here</a>, or <a href="join.html">join the club</a>.';
+      root.parentNode.insertBefore(note, root);
+    }
     B.loadEvents().then(function (res) {
       document.getElementById("events-src").textContent = res.note;
       function draw(f) {

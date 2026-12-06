@@ -50,7 +50,7 @@ function backupNow() {
     } catch (err) { problems.push(s.name + ": " + err.message); }
   });
 
-  BACKUP.CALENDARS.forEach(function (c) {
+  calendarsToBackUp_().forEach(function (c) {
     try {
       var cal = CalendarApp.getCalendarById(c.id);
       if (!cal) throw new Error("couldn't open it");
@@ -96,6 +96,14 @@ function sheetsToBackUp_() {
     if (t.kind !== "file" || !t.id || seen[t.id]) return false;
     return (seen[t.id] = true);
   }).map(function (t) { return { name: t.name, id: t.id }; });
+}
+
+// The two fixed calendars, plus the private member-events calendar named in the Settings tab (if any).
+function calendarsToBackUp_() {
+  var list = BACKUP.CALENDARS.slice();
+  var id = (settings_()[SETTING_NAMES.memberCalendar] || "").trim();
+  if (id) list.push({ name: "BSAS Member Events calendar", id: id });
+  return list;
 }
 
 function exportXlsx_(id) {
