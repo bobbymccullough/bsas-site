@@ -185,8 +185,9 @@ function unshare_(t, email) {
 
 function friendly_(err) {
   var m = String(err && err.message || err);
-  if (/invalid argument|not a valid|no account|does not have a google account/i.test(m))
-    return "Google couldn't share with this email. It may not be a Google account; ask them for their Gmail or Google email.";
+  if (/invalid argument|not a valid|no account|does not have a google account|access denied/i.test(m))
+    return "Google wouldn't share this with that email, most likely because it isn't a Google account " +
+           "(folders need one; single files sometimes work without). Ask them for a Gmail or Google email.";
   return m;
 }
 

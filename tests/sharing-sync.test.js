@@ -21,7 +21,7 @@ function world() {
     return {
       getEditors: () => [...it.editors].map(e => ({ getEmail: () => e })),
       getOwner: () => ({ getEmail: () => OWNER }),
-      addEditor: e => { if (bad.has(e)) throw new Error("Invalid argument: email"); it.editors.add(e); },
+      addEditor: e => { if (bad.has(e)) throw new Error("Access denied: DriveApp."); it.editors.add(e); },
       removeEditor: e => { it.editors.delete(e); }
     };
   };
