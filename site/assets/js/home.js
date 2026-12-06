@@ -197,7 +197,7 @@
         }
         // The next two later passes join the "Coming up in the sky" list.
         if (B.skyHighlights) B.skyHighlights.add("iss", later.slice(0, 2).map(function (p) {
-          return { date: p.start, tag: "ISS", title: "Space Station pass" + (p.bright ? ", bright" : ""), note: B.timeExact(p.start) + " · " + issText(p) };
+          return { date: p.start, tag: "ISS", gear: "eye", title: "Space Station pass" + (p.bright ? ", bright" : ""), note: B.timeExact(p.start) + " · " + issText(p) };
         }));
       }, 30);
     });
@@ -225,7 +225,7 @@
         var label = B.monthShort(e.date) + " " + (e.span || B.dayNum(e.date));
         var when = e.fromFeed && !e.allDay ? B.time(e.date) + " · " : "";
         return '<li class="' + (k === todayKey ? "today" : "") + '"><span class="d">' + esc(label) + "</span><div><span class=\"t\">" +
-          esc(e.title) + '</span><span class="tag-sky">' + (e.tag || "SKY") + '</span><small>' + esc(when + (e.note || "")) + "</small></div></li>";
+          esc(e.title) + '</span><span class="tag-sky">' + esc(B.sky.tagFor(e)) + "</span>" + B.sky.gearHTML(e.gear, e.gearNote) + '<small>' + esc(when + (e.note || "")) + "</small></div></li>";
       }).join("") || '<li><span class="d"></span><div class="muted">A quiet few weeks in the sky.</div></li>';
     }
     B.skyHighlights = { add: function (key, items) { parts[key] = items || []; draw(); } };
@@ -239,7 +239,7 @@
         var v = B.sky.inViewFor(feed.inView, now), more = [];
         if (v && B.dayKey(v.date) === todayKey) v.objects.filter(function (o) { return o.kind === "comet" ? o.mag <= 8 : o.mag <= 6.5; }).forEach(function (o) {
           var d = B.sky.describeObject(o, v.date);
-          more.push({ date: v.date, title: (o.kind === "comet" ? "Comet " : "Asteroid ") + o.name + " in binocular range",
+          more.push({ date: v.date, tag: o.kind === "comet" ? "COMET" : "ASTEROID", gear: "bino", title: (o.kind === "comet" ? "Comet " : "Asteroid ") + o.name + " in binocular range",
             note: "Magnitude " + o.mag.toFixed(1) + ", in " + d.con + ", " + d.where });
         });
         B.skyHighlights.add("feed", more.concat(feed.notes));

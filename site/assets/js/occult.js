@@ -99,8 +99,8 @@
       var daylight = S.horiz("Sun", dSeen ? h.D : h.R).altitude > -6;
       out.push({ date: dSeen ? h.D : h.R, cat: "occultations", target: h.tg.name,
         title: "Moon hides " + h.tg.name,
-        note: h.tg.name + " " + parts.join(", ") + ". Moon " + lit + "% lit" +
-          (daylight ? "; in daylight, so you'll need a telescope" : h.tg.planet || h.tg.mag < 1.5 ? "; binoculars show it well" : "; best in binoculars or a small telescope") + ".",
+        note: h.tg.name + " " + parts.join(", ") + ". Moon " + lit + "% lit" + (daylight ? ", in daylight" : "") + ".",
+        gear: daylight ? "scope" : h.tg.planet || h.tg.mag < 1.5 ? "bino" : "bino scope",
         minor: !h.tg.planet && h.tg.mag > 1.5 });
     });
     // Group Pleiades stars hidden within a few hours of each other.
@@ -113,7 +113,7 @@
     out = out.map(function (e) {
       if (!e.names) return e;
       return { date: e.start, cat: "occultations", target: "Pleiades", title: "Moon passes over the Pleiades",
-        note: "The Moon hides " + e.names.join(", ") + " between about " + B.time(e.first) + " and " + B.time(e.last) + ". Lovely in binoculars." };
+        note: "The Moon hides " + e.names.join(", ") + " between about " + B.time(e.first) + " and " + B.time(e.last) + ".", gear: "bino" };
     });
     return out.sort(function (a, b) { return a.date - b.date; });
   };

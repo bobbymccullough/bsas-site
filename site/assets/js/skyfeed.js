@@ -73,14 +73,14 @@
         if (!best || h.altitude > best.alt) best = { t: new Date(t), alt: h.altitude, az: h.azimuth };
       }
     }
-    var gear = o.kind === "comet"
-      ? (o.mag <= 5 ? "Naked eye from a dark site" : o.mag <= 8 ? "Binoculars" : "Small telescope")
-      : (o.mag <= 6 ? "Binoculars (just naked eye from a dark site)" : o.mag <= 8 ? "Binoculars" : "Small telescope");
+    var bright = o.kind === "comet" ? 5 : 0;   // asteroids are never an easy naked-eye sight
+    var gear = o.mag <= bright ? "eye" : o.mag <= 8 ? "bino" : "scope";
+    var gearNote = gear === "eye" ? "dark site" : "";
     var where = "";
     if (best && best.alt > 10) {
       var dir = DIRS[Math.round(((best.az % 360) + 360) % 360 / 45) % 8];
       where = "best around " + B.time(best.t) + ", " + (best.alt > 60 ? "high " : best.alt < 30 ? "low " : "") + "in the " + dir;
     } else where = "low in the sky, best near the start or end of the night";
-    return { gear: gear, where: where, con: A.Constellation(o.ra, o.dec).name };
+    return { gear: gear, gearNote: gearNote, where: where, con: A.Constellation(o.ra, o.dec).name };
   };
 })();
