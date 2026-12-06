@@ -49,6 +49,7 @@ var SETTING_NAMES = {
   permitNote: "permit note",       // optional words shown above the permit button
   loanContact: "loan contact",     // email for loan requests
   loanNote: "loan note",           // optional words shown above the loaner list
+  statusHours: "status hours before start", // public: hours before an event's start that its status is posted (default 3)
   memberCalendar: "member calendar" // ID of the private "BSAS Member Events" calendar (members-only events)
 };
 
@@ -69,6 +70,7 @@ function doPost(e) {
       case "content":     return json_(content_(req.token));
       case "permit":      return json_(permit_(req.token));
       case "events":      return json_(events_(req.token));
+      case "settings":    return json_(publicSettings_());
       default:
         // The photo gallery (photos.gs, if it's been added to this project) handles its own actions.
         var photos = typeof handlePhotos_ === "function" ? handlePhotos_(req) : null;
@@ -126,6 +128,12 @@ function verifyCode_(email, code) {
   if (!member) return { ok: false, error: "not-member", message: "That email is no longer on the member list." };
   var exp = Date.now() + SIGNIN.PASS_DAYS * 864e5;
   return { ok: true, token: makePass_(email, exp), expires: exp, name: member.name, role: member.role, jobs: member.jobs };
+}
+
+/** Settings anyone may read (no sign-in): only the status deadline, in hours before an event starts. */
+function publicSettings_() {
+  var h = parseFloat(String(settings_()[SETTING_NAMES.statusHours] || "").replace(/[^\d.]/g, ""));
+  return { ok: true, statusHours: h > 0 && h <= 72 ? h : 3 };
 }
 
 function content_(token) {

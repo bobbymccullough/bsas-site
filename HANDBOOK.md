@@ -156,13 +156,15 @@ change. You can safely edit the description and the status word at the start of 
 - **Public event run by another group** (a state park, for example): add it to the club's public calendar. It
   shows a **NON-BSAS** tag automatically.
 - **Public event BSAS hosts itself** (not on NSN): add it to the public calendar and type `BSAS EVENT` in the title
-  or description. The website hides those words and gives it the **BSAS** tag, "Status by 3 pm" and the BSAS
+  or description. The website hides those words and gives it the **BSAS** tag, "Status by" time and the BSAS
   "what to expect / bring" text.
 - **Members-only event** (a private farm, an address you don't want public): add it to the separate **BSAS Member
   Events** calendar. It shows a **MEMBER ONLY** tag, only to signed-in members. Never put a members-only event
   in the public calendar: anyone can read that one.
 
-**Status:** every event you add shows "Status by 3 pm" until you put `ON: ` or `CANCELLED: ` in the title.
+**Status:** every event you add shows "Status by 5 pm" (or whatever time applies) until you put `ON: ` or `CANCELLED: ` in the title.
+The time is the event's start minus the number of hours in the Members Sheet's **Settings** tab, row **Status hours before start**
+(3 if the row is missing or blank). To change it, edit that number; the website picks it up within minutes.
 If the club can't know the status (another group runs it and BSAS provides nothing), type `NO STATUS` anywhere in
 the description. The website then leaves the status line and the BSAS "what to expect / bring" text off, hides
 those words, and for a NON-BSAS event says "Hosted by another group. Check with the organizer for details."

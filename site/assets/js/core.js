@@ -225,12 +225,23 @@
         .then(function (d) { if (d && d.ok) memberItems = d.items || []; })
         .catch(function () {});
     })();
-    return Promise.all([loadRaw(conf, now).catch(function (err) {
+    // The status deadline (hours before start) is a public setting kept in the Members Sheet's Settings tab.
+    var hoursJob = (function () {
+      var M = window.BSAS_CONFIG && window.BSAS_CONFIG.members;
+      if (!M || !M.scriptUrl) return Promise.resolve();
+      return Promise.race([
+        fetch(M.scriptUrl, { method: "POST", body: JSON.stringify({ action: "settings" }), redirect: "follow" })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (d && d.ok && +d.statusHours > 0) { B.statusHours = +d.statusHours; try { localStorage.setItem("bsas.statusHours", String(B.statusHours)); } catch (e) {} } }),
+        new Promise(function (ok) { setTimeout(ok, 2500); })
+      ]).catch(function () {});
+    })();
+    return Promise.all([hoursJob, loadRaw(conf, now).catch(function (err) {
       // On the real site, never show made-up events: show none and say so.
       console.warn("Calendar unavailable:", err);
       return { items: [], live: false, failed: true };
     }), memberJob]).then(function (both) {
-      var res = both[0];
+      var res = both[1];
       // Public calendar events, plus (for signed-in members only) the private member calendar's events
       var all = res.items.map(function (r) { return B.normalizeEvent(r, false); })
         .concat(memberItems.map(function (r) { return B.normalizeEvent(r, true); }))
@@ -280,12 +291,21 @@
   });
 
   /* ---------- Small shared renderers ---------- */
+  // Hours before an event's start by which officers post its status. The Members Sheet's Settings tab
+  // ("Status hours before start") sets it; the sign-in script hands it over, and 3 is used until then.
+  B.statusHours = (function () { var v = 0; try { v = +localStorage.getItem("bsas.statusHours"); } catch (e) {} return v > 0 ? v : 3; })();
+  B.statusDeadline = function (ev) {
+    if (!ev || ev.allDay || !ev.start) return null;
+    var d = new Date(+ev.start - B.statusHours * 36e5);
+    var day = { year: "numeric", month: "numeric", day: "numeric" };
+    return (fmt(d, day) === fmt(ev.start, day) ? "" : fmt(d, { weekday: "short" }) + " ") + B.timeExact(d);
+  };
   B.statusBadge = function (ev, long) {
     if (ev.status === "ON") return '<span class="status go">' + (long ? "ON · from the club calendar" : "ON") + "</span>";
-    if (ev.status === "WEATHER CHECK") return '<span class="status watch">WEATHER CHECK' + (long ? " · decision by 3 pm" : "") + "</span>";
+    if (ev.status === "WEATHER CHECK") return '<span class="status watch">WEATHER CHECK' + (long && B.statusDeadline(ev) ? " · decision by " + B.statusDeadline(ev) : "") + "</span>";
     if (ev.status === "CANCELLED") return '<span class="status off">CANCELLED</span>';
     if (ev.noStatus && ev.source === "NON-BSAS" && long) return '<span class="status pending">Hosted by another group. Check with the organizer for details.</span>';
-    if (ev.weatherDependent) return '<span class="status pending">' + (long ? "Status posted by 3 pm on the day" : "Status by 3 pm") + "</span>";
+    if (ev.weatherDependent) return '<span class="status pending">' + (B.statusDeadline(ev) ? (long ? "Status posted by " : "Status by ") + B.statusDeadline(ev) : "Status posted on the day") + "</span>";
     return "";
   };
   B.sourceTag = function (ev) {

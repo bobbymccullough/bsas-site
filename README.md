@@ -40,11 +40,11 @@ HANDBOOK.md           Plain-language guide for the board and officers: everyday 
   The description and the status word at the start of the title are safe to edit in the calendar.
 - Anything you add by hand to the **public** calendar shows a **NON-BSAS** tag (run by another group, such as a
   state park) and is never touched by the copy job. If BSAS hosts it itself, type `BSAS EVENT` in the title or
-  description (hidden on the site): it then gets the **BSAS** tag, "Status by 3 pm" and the BSAS "what to expect / bring" text.
+  description (hidden on the site): it then gets the **BSAS** tag, "Status by" time (hours before start, see Settings) and the BSAS "what to expect / bring" text.
 - **Members-only events** go in the separate private calendar "BSAS Member Events" (SETUP.md "Member-only events").
   The website shows them, tagged **MEMBER ONLY**, only to signed-in members: the sign-in script reads that calendar
   and hands the events over after sign-in, so their addresses never sit in a public calendar.
-- Hand-added events show "Status by 3 pm" until an officer puts `ON: ` or `CANCELLED: ` in the title. Write
+- Hand-added events show "Status by (start time minus the Settings hours)" until an officer puts `ON: ` or `CANCELLED: ` in the title. Write
   `NO STATUS` in the description when BSAS can't know the status: the site then shows no status line and none of the
   BSAS "what to expect / bring" text, hides those words, and for NON-BSAS says "Hosted by another group. Check with
   the organizer for details." Put who may come and how to sign up in the description.
