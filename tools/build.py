@@ -537,7 +537,7 @@ admin = pagehead("Site Admin","Manage the website","Where you manage certain web
  <div class="card" data-job="photos"><span class="k">Photos</span><h3>Photo of the month</h3><p>Coming soon: drop the new photo in its Drive folder and the site picks it up overnight.</p><p><a data-admin="photoFolder" href="#">Photo folder</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>
-<p>That file hasn't been shared with the Google account you're signed in to. Ask the president or secretary to share it with you, or switch Google accounts (your picture at the top right in Google).</p>
+<p>That file hasn't been shared with the Google account you're signed in to. Files are shared automatically, within the hour, with the email in your row of the member list, so check you're signed in to Google with that email (your picture at the top right in Google). If it's still locked, ask the membership officer to check your Role.</p>
 <p class="small muted">You reach this page from the Members area after signing in. Search engines are told to skip it. The files themselves stay locked by Google: only people they're shared with can open them.</p>
 </div>
 </div></div>

@@ -228,7 +228,8 @@ The website shows each officer only the cards for their jobs on the Site Admin p
 
 ### E. Share each file with the right people
 
-For each file, open it and click **Share** (top right), add the person's email, choose **Editor**, and click **Send**.
+The easy way: set up **Automatic sharing** (next section) and the Role column does this for you.
+To do it by hand instead: for each file, open it and click **Share** (top right), add the person's email, choose **Editor**, and click **Send**.
 
 - **Members Sheet** → the membership officer. Anyone who can edit this Sheet can also open its script, so only share it
   with people you trust with the member list.
@@ -246,6 +247,62 @@ For each file, open it and click **Share** (top right), add the person's email, 
 
 The **Website: Loaner equipment** Sheet's link and the **Natchez Trace permit** folder's link. They become the buttons
 on the Site Admin page.
+
+## Automatic sharing: the Role column shares the files (about 10 minutes)
+
+Once this is set up, typing a job in someone's Role cell shares that job's Google file with them (as Editor)
+within the hour, and clearing it takes the sharing away again. `admin` gets every file plus the whole
+BSAS Website folder. The table in "Officer jobs" above shows which file goes with which job.
+
+Good to know:
+- Each person needs a Google account for the email in their row (Gmail, or any email registered with Google).
+  If Google refuses an email, the **Sharing log** tab says so once.
+- It only takes away sharing it added itself. Anyone you shared a file with by hand keeps their access,
+  and you (the owner) are never touched.
+- If one run would take sharing away more than 5 times at once (for example, rows deleted by mistake),
+  it takes nothing away and says so in the **Sharing log** tab. If that's really what you want, run
+  **confirmBigRemoval** once (step C1, picking that name instead).
+
+### A. Add the script
+
+1. Open the Members Sheet:
+   [https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)
+   and click **Extensions → Apps Script**.
+2. On the left, next to **Files**, click the **+** and choose **Script**. Type the name **sharing-sync** and press Enter.
+3. Open the new code: [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs)
+   and click **Copy raw file** (two overlapping squares, top right of the code).
+4. Back in Apps Script, in the new **sharing-sync.gs** file, select everything (Ctrl+A), delete it, paste (Ctrl+V),
+   and click **Save** (the disk icon). Leave the other file (the sign-in code) as it is.
+
+### B. Turn on the Calendar service
+
+This lets the script share the events calendar.
+
+1. On the left, next to **Services**, click the **+**.
+2. Pick **Google Calendar API**, leave the Identifier as **Calendar**, and click **Add**.
+
+### C. Run it once
+
+1. In the function menu at the top (next to **Debug**), pick **updateSharing** and click **Run**.
+2. Google asks for permission again (this time to manage calendars and run on a schedule): click
+   **Review permissions**, choose your account, then **Advanced → Go to BSAS members sign-in (unsafe) → Allow**.
+3. Go back to the Members Sheet. A new tab, **Sharing log**, lists everything that was shared, newest at the top.
+   People get Google's usual "shared with you" email.
+
+### D. Make it run every hour
+
+1. In Apps Script, pick **installSharingTrigger** and click **Run**.
+2. Reload the Members Sheet. A **BSAS website** menu appears at the top, with **Update sharing now**
+   for when you don't want to wait for the hour.
+
+The sign-in web app doesn't need a new deployment for this.
+
+### Day to day
+
+- **Give someone a job:** type it in their Role cell. They're shared within the hour (or use **BSAS website → Update sharing now**).
+- **Take a job away, or delete their row:** the sharing the script added is removed the same way.
+- **People you shared by hand before** keep that access. To let the script look after them, remove them from
+  the file's **Share** menu once, then click **Update sharing now**: it shares again only what their Role says.
 
 ## Links page Sheet (about 10 minutes)
 
@@ -371,3 +428,6 @@ About 20 minutes, signed in to the club's Google account:
    club account, open the Sheet → **Extensions → Apps Script**, then do steps C5 and D1-D4 of "Members sign-in"
    (codes will then come from the club's address). Put the new Web app URL in `config.js`, and in Bobby's old
    deployment click **Deploy → Manage deployments → Archive**.
+10. **Automatic sharing:** still signed in as the club account, in that Apps Script project run **installSharingTrigger**
+    once, and in Bobby's account delete his hourly **updateSharing** trigger (Triggers, the clock icon). If any file's
+    link changed in the move, put the new ID at the top of `apps-script/sharing-sync.gs` (or send it to Claude).
