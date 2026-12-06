@@ -151,14 +151,14 @@ Loaner equipment, Settings), and a copy of the Natchez Trace permit (a PDF is be
 4. Click **Deploy**, then copy the **Web app URL** (it ends in `/exec`).
 5. Send Claude two links: that Web app URL, and the Members Sheet's own link (copy it from the browser's
    address bar while the Sheet is open). Claude puts them in `site/assets/js/config.js`: the URL turns on
-   sign-in, and the Sheet link becomes the **Members Sheet** button on the For officers page.
+   sign-in, and the Sheet link becomes the **Members Sheet** button on the Site Admin page.
 
 ### E. Try it
 
 1. Open the Members page: [https://bobbymccullough.github.io/bsas-site/members.html](https://bobbymccullough.github.io/bsas-site/members.html)
 2. Type one of the emails on the Members tab and click **Email me a code**. The code arrives within a minute
    (check spam the first time).
-3. Type the code. Members see Loaner equipment and the permit; admins also see **For officers**.
+3. Type the code. Members see Loaner equipment and the permit; admins also see **Site Admin**.
 4. Try an email that isn't on the list: it says a code is on its way, but none arrives. That's on purpose,
    so nobody can use the page to find out who is a member.
 
@@ -173,7 +173,7 @@ Loaner equipment, Settings), and a copy of the Natchez Trace permit (a PDF is be
 ## Officer jobs: who can update what (about 20 minutes)
 
 Each officer job gets its own Google file, so each person can only open the files for their job.
-The website shows each officer only the cards for their jobs on the For officers page.
+The website shows each officer only the cards for their jobs on the Site Admin page.
 
 | Job (word for the Role column) | What it covers | Google file to share |
 |---|---|---|
@@ -245,7 +245,7 @@ For each file, open it and click **Share** (top right), add the person's email, 
 ### F. Send Claude two links
 
 The **Website: Loaner equipment** Sheet's link and the **Natchez Trace permit** folder's link. They become the buttons
-on the For officers page.
+on the Site Admin page.
 
 ## Links page Sheet (about 10 minutes)
 
@@ -266,7 +266,7 @@ changes the page within a few minutes.
    the link it shows.
 5. Copy the Sheet's normal link from the browser's address bar too.
 6. Send Claude both links. The published (.csv) one goes in `config.js` as `links.sheetCsvUrl`; the normal one
-   becomes the "Links Sheet" button on the For officers page.
+   becomes the "Links Sheet" button on the Site Admin page.
 
 **Day to day:** one row per link, with columns **Category**, **Name**, **Link**, **Description**. Rows show
 in Sheet order; a new Category word makes a new section. A row with an empty Link is hidden, which is handy for
@@ -365,7 +365,7 @@ About 20 minutes, signed in to the club's Google account:
 8. **Bobby:** the "BSAS Website" Drive folder (Leadership Sheet and other files the site reads) is in
    his Drive for now. Open the folder's **Share** menu, add the club account as **Editor**, then next to
    it choose **Transfer ownership** and accept from the club account. Check the links on the
-   "For officers" page (admin.html) and the Sheet's "Publish to web" link still work; if any changed,
+   "Site Admin" page (admin.html) and the Sheet's "Publish to web" link still work; if any changed,
    put the new ones in `site/assets/js/config.js` (`admin` and `leadership`).
 9. **Members sign-in:** the script belongs to the Members Sheet, so it moves with the folder. Signed in as the
    club account, open the Sheet → **Extensions → Apps Script**, then do steps C5 and D1-D4 of "Members sign-in"

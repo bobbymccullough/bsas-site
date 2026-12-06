@@ -11,13 +11,23 @@ TEST_SITE = True
 ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
-NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("sky.html","Sky this month"),("clearsky.html","Clear Sky"),("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
+NAV = [("events.html","Events"),"SKY",("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
        ("volunteer.html","Volunteer"),("members.html","Members"),("contact.html","Contact")]
+# "The Sky" menu item opens a small chooser with these three pages.
+SKY_MENU = [("index.html#tonight","Tonight's sky","What's up from Nashville tonight"),
+            ("sky.html","Sky this month","Moon phases, planets, meteor showers and more"),
+            ("clearsky.html","Clear Sky","Will it be clear enough to observe?")]
+
+def sky_menu(active):
+    cur = any(h==active for h,_,_ in SKY_MENU)
+    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==active else ""}><b>{t}</b><span>{d}</span></a>' for h,t,d in SKY_MENU)
+    return (f'<details class="nav-drop"><summary{" class=\"current\"" if cur else ""}>The Sky</summary>'
+            f'<div class="drop-panel">{items}</div></details>')
 
 LOGO = '<img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt="">'
 
 def head(title, active, desc="Barnard-Seyfert Astronomical Society: Nashville's amateur astronomy club since 1928. Free public star parties, monthly meetings, and help with your first telescope."):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==active else ""}>{t}</a>' for h,t in NAV)
+    links = "".join(sky_menu(active) if n=="SKY" else f'<a href="{n[0]}"{" aria-current=\"page\"" if n[0]==active else ""}>{n[1]}</a>' for n in NAV)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -228,7 +238,6 @@ vol = pagehead("Volunteer","Lend a hand","A few hours here and there keeps star 
  <div class="card"><h3>Star party greeter</h3><p class="muted">Welcome newcomers at the edge of the field, explain red-light etiquette, and point them to the telescopes.</p></div>
  <div class="card"><h3>Calendar backup</h3><p class="muted">Set the ON / WEATHER CHECK / CANCELLED word in the club calendar when the calendar admin is away. Takes a minute.</p></div>
  <div class="card"><h3>Outreach helper</h3><p class="muted">Bring a telescope (or just yourself) to school, library and scout events around Nashville.</p></div>
- <div class="card"><h3>Photo of the month</h3><p class="muted">Pick a member astrophoto each month and drop it in the shared folder with a credit line.</p></div>
 </div>
 <p><a class="btn btn-primary" href="contact.html">Tell us you'd like to help</a></p>
 <div class="stub"><b>Draft:</b> roles are examples from the proposal. The sign-up method (email or a Google Form) is still to be decided.</div>
@@ -341,7 +350,7 @@ about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-vo
 <p>Unless the <a href="events.html">calendar</a> says otherwise, BSAS meets on the <b>third Wednesday of each month</b> at <a href="https://warnerparks.org/" target="_blank" rel="noopener">Warner Park Nature Center</a>, 7311 Highway 100. Meetings are also streamed on Zoom for members and on YouTube.</p>
 <p>Members or guest speakers talk about some part of astronomy or observing, from how the universe formed to how to build your own telescope. Meetings are informal, with time to chat. <b>You don't have to be a member to come.</b></p>
 <h2>Star parties and outreach</h2>
-<p>BSAS runs free public star parties at parks around Nashville, often timed to a special sky event such as a lunar eclipse or a meteor shower. We celebrate Astronomy Day, and members visit schools to set up telescopes for children and their parents. Members also meet up for their own observing nights when the weather allows.</p>
+<p>BSAS runs free public star parties at parks around Nashville, often timed to a special sky event such as a lunar eclipse or a meteor shower. Members also lead star parties at area state parks, sharing their telescopes with campers and visitors under darker skies. Watch the <a href="events.html">events calendar</a> for the next one. We celebrate Astronomy Day, and members visit schools to set up telescopes for children and their parents. Members also meet up for their own observing nights when the weather allows.</p>
 <h2>Leadership</h2>
 <div class="cards" id="leadership">
  <div class="card"><span class="k">Officers</span><ul class="plain">''' + "".join(f"<li><b>{n}</b> · {r}</li>" for r,n in OFFICERS) + '''</ul></div>
@@ -509,13 +518,13 @@ for page_file in OUT.glob("*.html"):
     page_file.write_text(t, encoding="utf-8")
 
 # Files that tell search engines to stay away while this is a test site.
-# ---------------- Admin (for officers; not in the menu, never listed by search engines) ----------------
+# ---------------- Site Admin (for members with jobs on the site; not in the menu, never listed by search engines) ----------------
 # Nothing private is on this page. It only links to the club's Google files, and Google lets in
 # only the people each file is shared with. To make someone an admin, share the files with them.
 # The links themselves are set in config.js (admin: {...}).
-admin = pagehead("For officers","Update the website","Everything on the site comes from the club's Google files. Edit them there and the site follows within a few minutes.") + '''<div class="content"><div class="wrap">
+admin = pagehead("Site Admin","Manage the website","Where you manage certain website pages and content: the events calendar, members and sign-in, loaner equipment, the Natchez Trace permit, leadership, links, the FAQ and the photo of the month. Each card below opens the Google file behind that part of the site: edit it there and the site follows within a few minutes.") + '''<div class="content"><div class="wrap">
 <div id="admin-gate"></div><div id="admin-body">
-<div class="join-banner" data-job="admin" style="margin-bottom:22px"><p><b>Everything in one place:</b> the "BSAS Website" folder in Google Drive holds every file the site reads.</p><div class="btns"><a class="btn btn-gold" data-admin="driveFolder" href="#">Open the website folder</a></div></div>
+<div class="join-banner" data-job="admin" style="margin-bottom:22px"><p><b>Everything in one place:</b> the "BSAS Website" folder in Google Drive holds everything these pages read.</p><div class="btns"><a class="btn btn-gold" data-admin="driveFolder" href="#">Open the website folder</a></div></div>
 <p class="muted" id="admin-jobs"></p>
 <div class="cards">
  <div class="card" data-job="calendar"><span class="k">Calendar</span><h3>Events and cancellations</h3><p>NASA Night Sky Network events copy into the club calendar every night. Add club-only events there, and start an event's title with <b>CANCELLED:</b> or <b>WEATHER CHECK:</b> to show its status.</p><p><a data-admin="calendar" href="#">Events calendar</a></p></div>
@@ -529,11 +538,11 @@ admin = pagehead("For officers","Update the website","Everything on the site com
 </div>
 <h2>If a link says "You need access"</h2>
 <p>That file hasn't been shared with the Google account you're signed in to. Ask the president or secretary to share it with you, or switch Google accounts (your picture at the top right in Google).</p>
-<p class="small muted">Officers reach this page from the Members area after signing in. Search engines are told to skip it. The files themselves stay locked by Google: only people they're shared with can open them.</p>
+<p class="small muted">You reach this page from the Members area after signing in. Search engines are told to skip it. The files themselves stay locked by Google: only people they're shared with can open them.</p>
 </div>
 </div></div>
 '''
-page("admin.html","For officers · BSAS","",admin,scripts=["assets/js/members.js","assets/js/admin.js"])
+page("admin.html","Site Admin · BSAS","",admin,scripts=["assets/js/members.js","assets/js/admin.js"])
 (OUT/"admin.html").write_text((OUT/"admin.html").read_text(encoding="utf-8").replace(f'content="{ROBOTS}"','content="noindex, nofollow"',1), encoding="utf-8")
 
 (OUT/"robots.txt").write_text("User-agent: *\nDisallow: /\n" if TEST_SITE else "User-agent: *\nAllow: /\n", encoding="utf-8")

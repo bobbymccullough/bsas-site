@@ -31,7 +31,7 @@
   function savePass(p) { localStorage.setItem(KEY, JSON.stringify(p)); }
   function signOut() { localStorage.removeItem(KEY); }
 
-  // Shared with other pages (the For officers page checks the role).
+  // Shared with other pages (the Site Admin page checks the role).
   window.BSAS_MEMBERS = { call: call, getPass: getPass, savePass: savePass, signOut: signOut, esc: esc };
 
   var root = document.getElementById("members-app");
@@ -120,7 +120,7 @@
       '<div class="cards">' +
       ' <a class="card m-card" href="#loaners"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Telescopes, binoculars and more you can borrow from the club.</p></a>' +
       ' <a class="card m-card" href="#permit"><span class="k">Observe</span><h3>Natchez Trace permit</h3><p class="muted">The club permit for darker spots along the Trace after hours.</p></a>' +
-      (admin ? ' <a class="card m-card" href="admin.html"><span class="k">Officers</span><h3>For officers</h3><p class="muted">The club files for your officer jobs: calendar, members, loaners, permit and more.</p></a>' : "") +
+      (admin ? ' <a class="card m-card" href="admin.html"><span class="k">Manage</span><h3>Site Admin</h3><p class="muted">Manage the website pages you look after: calendar, members, loaners, permit, leadership, links, FAQ and photos.</p></a>' : "") +
       '</div>' + loanersHtml(r.loaners) + permitHtml(r.permit);
     show(html);
     document.getElementById("m-out").addEventListener("click", function () { signOut(); emailStep(); });
