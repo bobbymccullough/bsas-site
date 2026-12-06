@@ -113,7 +113,7 @@ window.BSAS_CONFIG = {
      Heading, Message, and optional Show). Publish that tab to the web as CSV like the officers
      tab and paste its link here. Leave it "" and the page says there is no message right now.  */
   leadershipMessage: {
-    sheetCsvUrl: ""
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQE9YVj1Ne5KqyH6nTLmmAl-O3fh-DMppDafdeGlZrMrn5MLfLqPsdmDj1fuLgOLeiqgmjqPsHWyZrz/pub?gid=692761303&single=true&output=csv"
   },
 
   /* ---------------- Astronomy links page (links.html) ----------------
