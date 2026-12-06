@@ -47,6 +47,16 @@ commit both the script and the changed files in `site/`.
 
 Small text or setting changes in `config.js` need no build step.
 
+## Site search
+
+The magnifying glass in the header (or the `/` key) searches the whole site in the visitor's
+browser. `tools/build.py` writes `site/assets/data/search-index.js`, a list of every public
+page cut into sections, each time it runs; `site/assets/js/search.js` also reads upcoming events,
+the FAQ and Links Sheets and gallery photo titles live, so officers' changes there are found
+straight away. Pages left out of the search are listed in `SKIP` in `tools/search_index.py`
+(the officers' page, Share a photo, placeholders). Members-only content is never in the list,
+because it only ever reaches the browser after sign-in.
+
 ## Test site
 
 While the site lives on its test address, `TEST_SITE = True` in `tools/build.py` keeps it out
