@@ -48,7 +48,8 @@ var SETTING_NAMES = {
   loanerSheet: "loaner sheet",     // link to the separate Loaner equipment Sheet (blank = tab in this Sheet)
   permitNote: "permit note",       // optional words shown above the permit button
   loanContact: "loan contact",     // email for loan requests
-  loanNote: "loan note"            // optional words shown above the loaner list
+  loanNote: "loan note",           // optional words shown above the loaner list
+  memberCalendar: "member calendar" // ID of the private "BSAS Member Events" calendar (members-only events)
 };
 
 /* ---------------- Web app entry points ---------------- */
@@ -67,6 +68,7 @@ function doPost(e) {
       case "verifyCode":  return json_(verifyCode_(req.email, req.code));
       case "content":     return json_(content_(req.token));
       case "permit":      return json_(permit_(req.token));
+      case "events":      return json_(events_(req.token));
       default:
         // The photo gallery (photos.gs, if it's been added to this project) handles its own actions.
         var photos = typeof handlePhotos_ === "function" ? handlePhotos_(req) : null;
@@ -137,6 +139,37 @@ function content_(token) {
   };
 }
 
+/**
+ * Members-only events, from the private "BSAS Member Events" calendar (Settings "Member calendar").
+ * Only signed-in members get them: the calendar is never public, so addresses stay private.
+ * Returned in the same shape as Google's public calendar answer, so the website reads both alike.
+ */
+function events_(token) {
+  var who = checkPass_(token);
+  if (!who) return signedOut_();
+  var id = (settings_()[SETTING_NAMES.memberCalendar] || "").trim();
+  if (!id) return { ok: true, items: [] };
+  var cal = CalendarApp.getCalendarById(id);
+  if (!cal) return { ok: false, error: "no-calendar", message: "The member calendar can't be opened. Ask an officer." };
+  var from = new Date(Date.now() - 864e5), to = new Date(Date.now() + 400 * 864e5);
+  var items = cal.getEvents(from, to).map(function (e) {
+    var allDay = e.isAllDayEvent();
+    var item = {
+      id: "m" + String(e.getId()).split("@")[0].replace(/[^a-z0-9]/gi, "").toLowerCase(),
+      summary: e.getTitle(), location: e.getLocation() || "", description: e.getDescription() || ""
+    };
+    if (allDay) {
+      item.start = { date: Utilities.formatDate(e.getAllDayStartDate(), "America/Chicago", "yyyy-MM-dd") };
+      item.end = { date: Utilities.formatDate(e.getAllDayEndDate(), "America/Chicago", "yyyy-MM-dd") };
+    } else {
+      item.start = { dateTime: e.getStartTime().toISOString() };
+      item.end = { dateTime: e.getEndTime().toISOString() };
+    }
+    return item;
+  });
+  return { ok: true, items: items };
+}
+
 function permit_(token) {
   var who = checkPass_(token);
   if (!who) return signedOut_();
@@ -191,6 +224,12 @@ function checkSetup() {
   Logger.log("Loaner list (" + L.from + "): " + L.rows.length + " items.");
   var f = permitFile_(s);
   Logger.log(f ? "Permit: " + f.getName() : "Permit: not set (Settings tab, 'Permit folder' or 'Permit file').");
+  var mc = (s[SETTING_NAMES.memberCalendar] || "").trim();
+  if (!mc) Logger.log("Member calendar: not set (Settings tab, 'Member calendar').");
+  else {
+    var mcal = CalendarApp.getCalendarById(mc);
+    Logger.log(mcal ? "Member calendar: " + mcal.getName() : "Member calendar: can't be opened. Check the ID in the Settings tab.");
+  }
   Logger.log("Emails left today: " + MailApp.getRemainingDailyQuota());
   secret_();
 }

@@ -17,6 +17,7 @@ function setup(tabs) {
     console: { error() {}, log() {} }, Logger: { log() {} },
     Date: class extends Date { constructor(...a) { a.length ? super(...a) : super(now); } static now() { return now; } },
     Utilities: {
+      formatDate: (d, tz, f) => d.toISOString().slice(0, 10),
       getUuid: () => crypto.randomUUID(),
       computeHmacSha256Signature: (v, k) => toBytes(crypto.createHmac("sha256", k).update(v).digest()),
       base64EncodeWebSafe: s => Buffer.from(typeof s === "string" ? s : s.map(x => x & 255)).toString("base64").replace(/\+/g, "-").replace(/\//g, "_"),
@@ -35,6 +36,11 @@ function setup(tabs) {
     DriveApp: {
       getFileById: id => { assert.ok(files[id], "unknown file " + id); return files[id]; },
       getFolderById: id => { const list = (folders[id] || []).slice(); return { getFiles: () => ({ hasNext: () => list.length > 0, next: () => list.shift() }) }; } },
+    CalendarApp: { getCalendarById: id => id === "private-cal@group.calendar.google.com" ? { getName: () => "BSAS Member Events", getEvents: () => [
+      { getId: () => "AbC123@google.com", isAllDayEvent: () => false, getTitle: () => "Dark night at the farm", getLocation: () => "12 Farm Rd, Franklin, TN", getDescription: () => "Bring a chair",
+        getStartTime: () => new Date("2026-12-12T23:00:00Z"), getEndTime: () => new Date("2026-12-13T02:00:00Z") },
+      { getId: () => "Zz9@google.com", isAllDayEvent: () => true, getTitle: () => "Member picnic", getLocation: () => "", getDescription: () => "",
+        getAllDayStartDate: () => new Date("2026-12-20T12:00:00Z"), getAllDayEndDate: () => new Date("2026-12-21T12:00:00Z") }] } : null },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: s => ({ setMimeType: () => JSON.parse(s) }) }
   };
   vm.createContext(ctx); vm.runInContext(code, ctx);
@@ -167,6 +173,27 @@ assert.strictEqual(t2.call({ action: "dance" }).error, "bad-request");
   t3.call({ action: "requestCode", email: "mem@example.com" });
   const m = t3.call({ action: "verifyCode", email: "mem@example.com", code: codeFrom(t3.mail[1]) });
   assert.deepStrictEqual(m.jobs, []); assert.strictEqual(m.role, "member");
+}
+
+// Members-only events: only for signed-in members, from the private calendar named in Settings.
+{
+  const t4 = setup({
+    "Members": [["Email", "Name", "Role"], ["mem@example.com", "Mem", ""]],
+    "Loaner equipment": [["Item"], ["x"]],
+    "Settings": [["Setting", "Value"], ["Member calendar", "private-cal@group.calendar.google.com"]] });
+  assert.strictEqual(t4.call({ action: "events", token: "bogus" }).error, "signed-out");
+  t4.call({ action: "requestCode", email: "mem@example.com" });
+  const v4 = t4.call({ action: "verifyCode", email: "mem@example.com", code: codeFrom(t4.mail[0]) });
+  const ev = t4.call({ action: "events", token: v4.token });
+  assert.ok(ev.ok); assert.strictEqual(ev.items.length, 2);
+  assert.strictEqual(ev.items[0].id, "mabc123"); assert.strictEqual(ev.items[0].location, "12 Farm Rd, Franklin, TN");
+  assert.strictEqual(ev.items[0].start.dateTime, "2026-12-12T23:00:00.000Z");
+  assert.strictEqual(ev.items[1].start.date, "2026-12-20");
+  // No calendar named: an empty list, not an error
+  const t5 = setup({ "Members": [["Email", "Name", "Role"], ["mem@example.com", "Mem", ""]], "Loaner equipment": [["Item"], ["x"]], "Settings": [["Setting", "Value"]] });
+  t5.call({ action: "requestCode", email: "mem@example.com" });
+  const v5 = t5.call({ action: "verifyCode", email: "mem@example.com", code: codeFrom(t5.mail[0]) });
+  assert.deepStrictEqual(t5.call({ action: "events", token: v5.token }), { ok: true, items: [] });
 }
 
 console.log("members sign-in: all checks passed");

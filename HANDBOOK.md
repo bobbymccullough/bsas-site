@@ -152,10 +152,14 @@ and click the button on your job's card.
 name, time or place **on Night Sky Network**, not in the calendar, or the next night's copy will undo your
 change. You can safely edit the description and the status word at the start of the title; the copy keeps both.
 
-**Events you add yourself** are **MEMBER ONLY** by default: the website shows them only to signed-in members.
-To make one public because another group runs it, such as a state park, type `NON-BSAS` in the title or
-description: the website then shows the **NON-BSAS** tag and leaves that word out of the text. Note that this
-hides events on the website only; anyone who opens the public Google Calendar address can still read them. Every event you add
+**Two places to add an event yourself:**
+- **Public event run by another group** (a state park, for example): add it to the club's public calendar. It
+  shows a **NON-BSAS** tag.
+- **Members-only event** (a private farm, an address you don't want public): add it to the separate **BSAS Member
+  Events** calendar. It shows a **MEMBER ONLY** tag, only to signed-in members. Never put a members-only event
+  in the public calendar: anyone can read that one.
+
+Every event you add
 by hand is treated as weather dependent, so it shows "Status by 3 pm" until you put `ON: ` or `CANCELLED: ` in
 the title. Put who may come, cost and how to sign up in the description.
 For the map, type the full street address in Location (or coordinates like `36.1661, -86.7249`). For the

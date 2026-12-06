@@ -38,10 +38,11 @@ HANDBOOK.md           Plain-language guide for the board and officers: everyday 
 - Events copied from NSN say "From NSN" in the description and show a **BSAS** tag on the site.
   Change their name, time or place on NSN, not in the calendar; the next night's copy would undo it.
   The description and the status word at the start of the title are safe to edit in the calendar.
-- Anything you add by hand is **MEMBER ONLY** by default: it shows a MEMBER ONLY tag and is hidden from anyone not
-  signed in on the website. The copy job never touches it. Write `NON-BSAS` in its title or description to make it
-  public, run by another group (a state park, for example): the site shows the **NON-BSAS** tag and hides that word.
-  Hiding is done by the page, not by Google: the public calendar itself still lists every event.
+- Anything you add by hand to the **public** calendar shows a **NON-BSAS** tag (run by another group, such as a
+  state park) and is never touched by the copy job.
+- **Members-only events** go in the separate private calendar "BSAS Member Events" (SETUP.md "Member-only events").
+  The website shows them, tagged **MEMBER ONLY**, only to signed-in members: the sign-in script reads that calendar
+  and hands the events over after sign-in, so their addresses never sit in a public calendar.
 - Hand-added events always get "Status by 3 pm" (they are all weather dependent) and no standard "no registration"
   line: put who may come and how to sign up in the description.
 - The map comes from the Location field. To pin the exact spot, put coordinates in the Location

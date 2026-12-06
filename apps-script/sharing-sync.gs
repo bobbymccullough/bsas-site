@@ -138,6 +138,7 @@ function things_() {
   return [
     { key: "folder:website", kind: "folder", name: "BSAS Website folder", id: SHARING.websiteFolder, jobs: ["admin"] },
     { key: "calendar", kind: "calendar", name: "Events calendar", id: SHARING.calendarId, jobs: ["calendar"] },
+    { key: "calendar:members", kind: "calendar", name: "Member events calendar", id: (s[SETTING_NAMES.memberCalendar] || "").trim(), jobs: ["calendar"] },
     { key: "sheet:members", kind: "file", name: "Website: Members", id: SpreadsheetApp.getActive().getId(), jobs: ["membership"] },
     { key: "sheet:loaners", kind: "file", name: "Website: Loaner equipment", id: fileId_(s[SETTING_NAMES.loanerSheet]), jobs: ["loaners"] },
     { key: "folder:permit", kind: "folder", name: "Natchez Trace permit folder", id: folderId_(s[SETTING_NAMES.permitFolder]), jobs: ["permit"] },
