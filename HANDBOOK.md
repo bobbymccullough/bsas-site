@@ -132,6 +132,8 @@ and click the button on your job's card.
 
 ### Calendar (job: `calendar`)
 
+> **Step-by-step with pictures** (computer, Android, iPhone/iPad): see the [Calendar guide for officers](docs/calendar-guide/BSAS-Calendar-Admin-Guide.pdf) ([web version](docs/calendar-guide/BSAS-Calendar-Admin-Guide.html)).
+
 **Post a new club event** (anything not on NSN)
 
 1. Open [Google Calendar](https://calendar.google.com/).
