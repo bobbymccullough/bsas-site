@@ -170,6 +170,52 @@ Loaner equipment, Settings), and a copy of the Natchez Trace permit (a PDF is be
 - **If Claude changes the script later:** paste the new code as in C3-C4, then **Deploy → Manage deployments →**
   the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
 
+## Member-only events (about 10 minutes)
+
+Events that only signed-in members should see (a private farm, an address you don't want public) live in a
+second Google calendar that is **never public**. The sign-in script reads it and gives those events to signed-in
+members only. They show up on the Events page, the homepage and search with a **MEMBER ONLY** tag.
+
+### A. Make the private calendar
+
+1. Open [Google Calendar](https://calendar.google.com/).
+2. On the left, next to **Other calendars**, click **+ → Create new calendar**.
+3. Name: **BSAS Member Events**. Time zone: **Central Time - Chicago**. Click **Create calendar**.
+4. Leave every sharing box **unticked** (no "Make available to public"). That is what keeps it private.
+5. Click the calendar's name on the left → **Settings and sharing**, scroll to **Integrate calendar**,
+   and copy the **Calendar ID** (it ends in `@group.calendar.google.com`).
+
+### B. Tell the script about it
+
+1. Open the Members Sheet ([Website: Members](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)) and click the **Settings** tab.
+2. On a new row, type **Member calendar** in column A and paste the Calendar ID in column B.
+
+### C. Update the script
+
+1. In the Members Sheet click **Extensions → Apps Script**.
+2. Open **members-signin.gs**, select all (Ctrl+A) and delete. Open
+   [members-signin.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs),
+   click **Copy raw file**, and paste it into Apps Script. Click **Save**.
+3. Do the same for **sharing-sync.gs** ([on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs)).
+4. Pick **checkSetup** in the function menu and click **Run**. The log should say `Member calendar: BSAS Member Events`.
+   If Google asks for permission, click **Review permissions → Allow**.
+5. Click **Deploy → Manage deployments →** the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
+6. Back in the Sheet, click **BSAS website → Update sharing now** so officers with the `calendar` job can edit the new calendar.
+
+### D. Try it
+
+1. Add a test event to **BSAS Member Events** (with an address).
+2. Signed out, open [the Events page](https://bobbymccullough.github.io/bsas-site/events.html): the event must not appear.
+3. Sign in on [the Members page](https://bobbymccullough.github.io/bsas-site/members.html), then open the Events page again:
+   the event appears with a **MEMBER ONLY** tag.
+
+### Day to day
+
+- **Public events from other groups:** add them to the club's public calendar. They show a **NON-BSAS** tag.
+- **Members-only events:** add them to **BSAS Member Events**. Never put them in the public calendar.
+- Events already in the public calendar stay public. To make one members-only, copy it into **BSAS Member Events** and delete the public one.
+- **Moving to the club account:** make the same calendar there, and paste its ID into the **Member calendar** row.
+
 ## Officer jobs: who can update what (about 20 minutes)
 
 Each officer job gets its own Google file, so each person can only open the files for their job.

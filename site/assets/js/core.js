@@ -84,7 +84,7 @@
 
   function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60); }
 
-  B.normalizeEvent = function (raw) {
+  B.normalizeEvent = function (raw, memberOnly) {
     var title = raw.summary || "Untitled event";
     var status = "";
     var m = title.match(STATUS_RE);
@@ -101,8 +101,9 @@
     desc = desc.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li)>/gi, "\n").replace(/<[^>]+>/g, "")
       .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
     var fromNSN = /\bfrom nsn\b|\bnsn event\b|nightsky\.jpl\.nasa\.gov/i.test(desc);
-    // "NON-BSAS" in the description is a label for the website only: use it, then hide it
-    var nonBsas = /\bnon[- ]?bsas\b/i.test(desc);
+    // A "NON-BSAS" label typed into an event is for the website only: hide it
+
+    title = title.replace(/\s*\bnon[- ]?bsas\b\s*[:\-–—|]?\s*/i, " ").trim() || title;
     var cleanDesc = desc.replace(/\bnon[- ]?bsas\b[ \t]*[.:;,-]?/gi, "").split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); })
       .map(function (l) { return l.replace(/[ \t]+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 
@@ -129,8 +130,8 @@
 
     return {
       id: id, title: title, status: status, description: cleanDesc, location: raw.location || "",
-      start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : nonBsas ? "NON-BSAS" : "MEMBER",
-      kind: kind, weatherDependent: kind === "observing" || kind === "outreach" || !fromNSN, membersOnly: membersOnly,
+      start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : memberOnly ? "MEMBER ONLY" : "NON-BSAS",
+      kind: kind, weatherDependent: kind === "observing" || kind === "outreach" || !fromNSN, membersOnly: membersOnly && !memberOnly,
       online: /zoom/i.test(cleanDesc)
     };
   };
@@ -195,6 +196,11 @@
     return Promise.resolve({ items: window.BSAS_SAMPLE_EVENTS || [], live: false });
   }
 
+  // Signed in? The sign-in pass is kept in this browser by the members page (30 days).
+  B.isMember = function () {
+    try { var p = JSON.parse(localStorage.getItem("bsas.memberPass") || "null"); return !!(p && p.token && p.expires > Date.now()); }
+    catch (e) { return false; }
+  };
   // Returns { events: [...upcoming, sorted], all: [...], live: bool, note: string }
   // The calendar is read once per page, however many parts of the page ask for it.
   var eventsPromise = null;
@@ -202,12 +208,27 @@
   function readEvents() {
     var now = B.now();
     var conf = CFG.events;
-    return loadRaw(conf, now).catch(function (err) {
+    var memberItems = [];
+    // Members-only events live in a private calendar; the sign-in script hands them over only to signed-in members.
+    var memberJob = !B.isMember() ? Promise.resolve() : (function () {
+      var M = window.BSAS_CONFIG && window.BSAS_CONFIG.members, pass;
+      try { pass = JSON.parse(localStorage.getItem("bsas.memberPass") || "null"); } catch (e) {}
+      if (!M || !M.scriptUrl || !pass) return Promise.resolve();
+      return fetch(M.scriptUrl, { method: "POST", body: JSON.stringify({ action: "events", token: pass.token }), redirect: "follow" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.ok) memberItems = d.items || []; })
+        .catch(function () {});
+    })();
+    return Promise.all([loadRaw(conf, now).catch(function (err) {
       // On the real site, never show made-up events: show none and say so.
       console.warn("Calendar unavailable:", err);
       return { items: [], live: false, failed: true };
-    }).then(function (res) {
-      var all = res.items.map(B.normalizeEvent).sort(function (a, b) { return a.start - b.start; });
+    }), memberJob]).then(function (both) {
+      var res = both[0];
+      // Public calendar events, plus (for signed-in members only) the private member calendar's events
+      var all = res.items.map(function (r) { return B.normalizeEvent(r, false); })
+        .concat(memberItems.map(function (r) { return B.normalizeEvent(r, true); }))
+        .sort(function (a, b) { return a.start - b.start; });
       var cutoff = B.startOfDay(now);
       var upcoming = all.filter(function (e) { return e.end >= now || e.start >= cutoff; });
       var note = res.live ? "Live from the club Google Calendar · NSN events synced nightly"
@@ -262,7 +283,7 @@
   };
   B.sourceTag = function (ev) {
     return ev.source === "BSAS" ? '<span class="tag-bsas" title="Official BSAS event, also listed on NASA Night Sky Network">BSAS</span>'
-      : ev.source === "MEMBER" ? '<span class="tag-member" title="Member-led event">MEMBER</span>'
+      : ev.source === "MEMBER ONLY" ? '<span class="tag-member" title="Only visible to signed-in members">MEMBER ONLY</span>'
       : '<span class="tag-nonbsas" title="Run by another group, such as a state park, with BSAS members taking part">NON-BSAS</span>';
   };
   B.timeRange = function (ev) {
