@@ -20,9 +20,11 @@
       if (!ev) { root.innerHTML = "<h1>Event not found</h1><p><a href=\"events.html\">See all events</a></p>"; return; }
       document.title = ev.title + " · " + B.shortDate(ev.start) + " · BSAS";
       var std = ev.kind === "meeting" ? MEETING : STAR_PARTY;
+      // Member-led events say who can come and whether to sign up in their own description
+      if (ev.source !== "BSAS") std = { expect: std.expect.filter(function (x) { return !/registration/i.test(x); }), bring: std.bring };
       var cancelled = ev.status === "CANCELLED";
       var streamed = B.streamOn && ev.kind === "meeting" && !cancelled && ev.end >= B.now();
-      var eyebrow = ev.membersOnly ? "Members' night" : ev.kind === "meeting" ? "Member meeting · public welcome" : ev.kind === "observing" ? "Public star party · free, all ages" : "Club event";
+      var eyebrow = ev.membersOnly ? "Members' night" : ev.kind === "meeting" ? "Member meeting · public welcome" : ev.source === "NON-BSAS" ? "Event run by another group" : ev.kind === "observing" ? "Public star party · free, all ages" : "Club event";
       var map = ev.membersOnly ? "" : B.mapEmbed(ev);
 
       var html = '<p class="small"><a href="events.html">&larr; All events</a></p><div class="evpage"><div>' +
@@ -47,14 +49,27 @@
         "</aside></div>";
       root.innerHTML = html;
 
+      // Work out the sky for the event's own spot: where is it, and how dark is it there?
+      var bm = (ev.description || "").match(/\bbortle(?:\s*(?:class|scale))?\s*[:#]?\s*([1-9])\b/i);
+      var skyP = ev.membersOnly || !ev.location ? Promise.resolve(null) : Promise.race([B.geocode(ev), new Promise(function (r) { setTimeout(r, 5000, null); })]);
+      skyP.then(function (ll) {
       try {
-        var n = B.sky.night(ev.start);
+        var bortle = bm ? +bm[1] : ll ? B.sky.bortleGuess(ll[0], ll[1]) : null;
+        var run = function (fn) { return ll ? B.sky.withPlace(ll[0], ll[1], fn) : fn(); };
+        var n = run(function () { return B.sky.night(ev.start); });
+        var deep = run(function () { return B.sky.deepSky(n, 3, { bortle: bortle }); });
+        var where = !ll ? (ev.location && !ev.membersOnly ? "Shown for Nashville; we couldn't find this address on the map." : "Shown for Nashville.") :
+          "Worked out for " + esc(B.placeName(ev)) + ".";
+        var dark = !bortle ? "" : "<dt>Sky glow</dt><dd>About <b>Bortle " + bortle + "</b>" + (bm ? " (set by the organizer)" : " (our estimate from the distance to downtown Nashville)") +
+          "<br><span class=\"small\">Faintest stars by eye: about magnitude " + [0, 7.6, 7.1, 6.6, 6.2, 5.6, 5.1, 4.6, 4.1, 3.6][bortle] + ". " +
+          (ll ? '<a href="https://www.lightpollutionmap.info/#zoom=10.00&lat=' + ll[0].toFixed(4) + "&lon=" + ll[1].toFixed(4) + '" target="_blank" rel="noopener">Check the light pollution map</a>' : "") + "</span></dd>";
         document.getElementById("ev-sky").innerHTML = '<h3 style="font-size:18px">Sky that night <span class="tag-sky">SKY</span></h3>' +
           '<div class="moonrow">' + B.sky.moonSVG(n.moon.phaseDeg, 44) + "<div><b>" + esc(n.moon.name) + ", " + Math.round(n.moon.lit * 100) + "% lit</b><br>" + esc(n.moon.summary) + "</div></div>" +
-          "<dl>" + B.sky.darknessRows(n, esc) +
+          "<p class=\"small\" style=\"margin:0 0 8px\">" + where + "</p><dl>" + B.sky.darknessRows(n, esc) + dark +
           "<dt>Planets</dt><dd>" + (n.planets.filter(function (p) { return p.first < ev.end; }).map(function (p) { return "<b style=\"color:#fff\">" + esc(p.name) + "</b> " + esc(p.text); }).join("<br>") || "None bright during the event") + "</dd>" +
-          "<dt>Deep sky</dt><dd>" + B.sky.deepSkyHTML(B.sky.deepSky(n, 3), esc) + "</dd></dl>";
-      } catch (e) { console.error(e); }
+          "<dt>Deep sky</dt><dd>" + B.sky.deepSkyHTML(deep, esc) + "</dd></dl>";
+      } catch (e) { console.error(e); document.getElementById("ev-sky").innerHTML = ""; }
+      });
 
       document.getElementById("share-btn").addEventListener("click", function () {
         var data = { title: ev.title, text: ev.title + ", " + B.shortDate(ev.start) + " · BSAS", url: location.href };
