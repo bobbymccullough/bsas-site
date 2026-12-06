@@ -137,7 +137,8 @@ assert.strictEqual(t2.call({ action: "dance" }).error, "bad-request");
   assert.deepStrictEqual(j("Calendar, loaners"), ["calendar", "loaners"]);
   assert.deepStrictEqual(j("loan; Members  +permit"), ["loaners", "membership", "permit"]);
   assert.deepStrictEqual(j("member"), []); assert.deepStrictEqual(j(""), []);
-  assert.deepStrictEqual(j("Admin"), ["admin", "calendar", "membership", "loaners", "permit", "leadership", "photos"]);
+  assert.deepStrictEqual(j("Admin"), ["admin", "calendar", "membership", "loaners", "permit", "leadership", "links", "photos"]);
+  assert.deepStrictEqual(j("Resources"), ["links"]);
 }
 
 // Separate loaner Sheet, permit folder (newest file wins), jobs come back after sign-in.

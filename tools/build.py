@@ -1,5 +1,7 @@
 # Builds the static pages of the BSAS prototype from one shared header/footer.
-import pathlib, html
+import pathlib, html, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from links_data import LINKS
 # Writes the finished pages into the site/ folder next to this tools/ folder.
 OUT = pathlib.Path(__file__).resolve().parent.parent / "site"
 
@@ -9,7 +11,7 @@ TEST_SITE = True
 ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
-NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("sky.html","Sky this month"),("clearsky.html","Clear Sky"),("about.html","About"),("faq.html","FAQ"),
+NAV = [("events.html","Events"),("index.html#tonight","Tonight's sky"),("sky.html","Sky this month"),("clearsky.html","Clear Sky"),("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
        ("volunteer.html","Volunteer"),("members.html","Members"),("contact.html","Contact")]
 
 LOGO = '<img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt="">'
@@ -60,7 +62,7 @@ FOOT = f'''</main>
       <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="links.html">Astronomy links</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society{STAMP}</span></div>
@@ -375,6 +377,31 @@ about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-vo
 '''
 page("about.html","About · BSAS","about.html",about,scripts=["assets/js/leadership.js"])
 
+# ---------------- Links ----------------
+# Built-in copy of the list (tools/links_data.py). The live list comes from the "Website: Links"
+# Google Sheet (config.js links.sheetCsvUrl); this copy only shows if the Sheet can't be read.
+# The markup must match render() in assets/js/links.js.
+def _esc(s): return html.escape(s).replace("&#x27;","&#39;")   # same as esc() in links.js
+def _slug(s): return "cat-" + re.sub(r"[^a-z0-9]+","-",s.lower()).strip("-")
+def _host(u):
+    m = re.match(r"https?://(?:www\.)?([^/?#:]+)", u, re.I); return m.group(1) if m else ""
+_cats = {}
+for c,n,u,d in LINKS:
+    if u: _cats.setdefault(c, []).append((n,u,d))
+_toc = "".join(f'<li><a href="#{_slug(c)}">{_esc(c)}</a></li>' for c in _cats)
+_list = "".join(f'<section class="link-cat" id="{_slug(c)}"><h2>{_esc(c)}</h2><div class="cards link-cards">' +
+    "".join(f'<a class="card link-card" href="{_esc(u)}" target="_blank" rel="noopener"><b>{_esc(n)}</b>' + (f'<span>{_esc(d)}</span>' if d else "") + f'<span class="k">{_esc(_host(u))}</span></a>' for n,u,d in ls) +
+    "</div></section>" for c,ls in _cats.items())
+links = pagehead("Astronomy links","Astronomy around Middle Tennessee and beyond","Other clubs, places to observe, forums, space images, and the tools local astronomers use to plan a night out. For everyone, member or not.") + f'''<div class="content"><div class="wrap">
+<div class="link-tools"><label for="links-search" class="k">Search the links</label><input id="links-search" type="search" placeholder="e.g. Webb, forecast, Alabama" autocomplete="off"></div>
+<nav class="toc" aria-label="Link categories"><span class="k">Jump to</span><ul id="links-toc">{_toc}</ul></nav>
+<div id="links-list">{_list}</div>
+<p id="links-none" class="muted" hidden>No links match that search.</p>
+<p class="small muted" style="margin-top:26px">Know a good link, or want your AstroBin or social page listed here? Email <a href="mailto:webmaster@bsasnashville.com">webmaster@bsasnashville.com</a>. Links go to other websites, which BSAS doesn't run.</p>
+</div></div>
+'''
+page("links.html","Astronomy links · BSAS","links.html",links,scripts=["assets/js/links.js"],desc="Astronomy links for Middle Tennessee: nearby clubs, observatories and dark-sky parks, forums, NASA and Webb images, sky planning tools and astronomy weather.")
+
 # ---------------- Donate ----------------
 donate = pagehead("Support BSAS","Donate to BSAS","BSAS is an all-volunteer 501(c)(3) nonprofit. Gifts of money, gear, or a dark place to observe all go straight to free public astronomy.") + '''<div class="content"><div class="wrap"><div class="prose">
 <h2>Give money</h2>
@@ -516,6 +543,7 @@ admin = pagehead("For officers","Update the website","Everything on the site com
  <div class="card" data-job="loaners"><span class="k">Loaners</span><h3>Loaner equipment</h3><p>The list members see, one row per item. Set the Status column to <b>Available</b> or <b>On loan</b> as things go out and come back.</p><p><a data-admin="loanerSheet" href="#">Loaner equipment Sheet</a></p></div>
  <div class="card" data-job="permit"><span class="k">Permit</span><h3>Natchez Trace permit</h3><p>Members download the newest file in this folder. When the new permit arrives each year, drop it in; you can delete the old one.</p><p><a data-admin="permitFolder" href="#">Permit folder</a></p></div>
  <div class="card" data-job="leadership"><span class="k">Leadership</span><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
+ <div class="card" data-job="links"><span class="k">Links</span><h3>Astronomy links page</h3><p>The public Links page. One row per link: Category, Name, Link, Description. New categories appear on their own; leave Link blank to hide a row.</p><p><a data-admin="linksSheet" href="#">Links Sheet</a></p></div>
  <div class="card" data-job="photos"><span class="k">Photos</span><h3>Photo of the month</h3><p>Coming soon: drop the new photo in its Drive folder and the site picks it up overnight.</p><p><a data-admin="photoFolder" href="#">Photo folder</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>

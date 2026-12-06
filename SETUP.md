@@ -182,6 +182,7 @@ The website shows each officer only the cards for their jobs on the For officers
 | `loaners` | The loaner equipment list | Website: Loaner equipment (Sheet) |
 | `permit` | The Natchez Trace permit | Natchez Trace permit (folder) |
 | `leadership` | Officers and directors on the About page | Website: Leadership (Sheet) |
+| `links` | The public Astronomy links page | Website: Links (Sheet) |
 | `photos` | Photo of the month (coming later) | Photo folder |
 | `admin` | Everything above | The whole BSAS Website folder |
 
@@ -233,6 +234,7 @@ For each file, open it and click **Share** (top right), add the person's email, 
 - **Website: Loaner equipment** → the loan coordinator.
 - **Natchez Trace permit** folder → whoever renews the permit.
 - **Website: Leadership** → whoever updates the officers list.
+- **Website: Links** → whoever looks after the Links page.
 - **Events calendar** → in Google Calendar, open the calendar's **Settings and sharing → Share with specific people →
   Add people**, and choose **Make changes to events**.
 - **BSAS Website** folder → only people with the `admin` job, since sharing the folder opens every file in it.
@@ -242,6 +244,33 @@ For each file, open it and click **Share** (top right), add the person's email, 
 
 The **Website: Loaner equipment** Sheet's link and the **Natchez Trace permit** folder's link. They become the buttons
 on the For officers page.
+
+## Links page Sheet (about 10 minutes)
+
+The Links page (links.html) lists other clubs, observing places, forums, space images and planning tools.
+It shows a built-in starter list until the club's own Sheet is connected; after that, editing the Sheet
+changes the page within a few minutes.
+
+1. Download the starter file `Website - Links (starter).xlsx` (Claude attached it in the project; the same
+   list is in `tools/links-starter.csv`).
+2. Open the BSAS Website folder:
+   [https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5](https://drive.google.com/drive/folders/1-2LJgSI7KPD9U_jG96au8BfG5zImFMO5)
+   and click **+ New → File upload**, then pick the starter file.
+3. Double-click the uploaded file to open it, then click **File → Save as Google Sheets**. A new tab opens with
+   the Google Sheet. Click its name at the top left and rename it **Website: Links**.
+   (You can then delete the uploaded .xlsx from the folder: right-click it → **Move to trash**.)
+4. In the Google Sheet: **File → Share → Publish to web**. Under "Link", change **Entire document** to
+   **Links**, and **Web page** to **Comma-separated values (.csv)**. Click **Publish**, then **OK**, and copy
+   the link it shows.
+5. Copy the Sheet's normal link from the browser's address bar too.
+6. Send Claude both links. The published (.csv) one goes in `config.js` as `links.sheetCsvUrl`; the normal one
+   becomes the "Links Sheet" button on the For officers page.
+
+**Day to day:** one row per link, with columns **Category**, **Name**, **Link**, **Description**. Rows show
+in Sheet order; a new Category word makes a new section. A row with an empty Link is hidden, which is handy for
+drafts and the two example member rows. To give someone this job, type `links` in their Role column of the
+Members Sheet and share the Links Sheet with them as Editor (officers other than `admin` also need the
+script update in "Officer jobs" step D, so the script knows the new job).
 
 ## Sky events calendar: comets and asteroids (about 10 minutes)
 
