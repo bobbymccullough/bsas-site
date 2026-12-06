@@ -40,6 +40,7 @@ var SHARING = {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("BSAS website")
     .addItem("Update sharing now", "updateSharing")
+    .addItem("Create outreach events now", "processOutreach")
     .addToUi();
 }
 
@@ -145,6 +146,7 @@ function things_() {
     { key: "sheet:leadership", kind: "file", name: "Website: Leadership", id: SHARING.leadershipSheet, jobs: ["leadership"] },
     { key: "sheet:links", kind: "file", name: "Website: Links", id: SHARING.linksSheet, jobs: ["links"] },
     { key: "sheet:faq", kind: "file", name: "Website: FAQ", id: SHARING.faqSheet, jobs: ["faq"] },
+    { key: "sheet:outreach", kind: "file", name: "Outreach requests", id: fileId_(s[SETTING_NAMES.outreachSheet]), jobs: ["outreach"] },
     { key: "folder:photos", kind: "folder", name: "Photo gallery folder", id: folderId_(s["photo folder"]) || SHARING.photoFolder, jobs: ["photos"] },
     { key: "sheet:photos", kind: "file", name: "Website: Photos", id: fileId_(s["photo sheet"]), jobs: ["photos"] }
   ];

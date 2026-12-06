@@ -221,6 +221,72 @@ members only. They show up on the Events page, the homepage and search with a **
 - Events already in the public calendar stay public. To make one members-only, copy it into **BSAS Member Events** and delete the public one.
 - **Moving to the club account:** make the same calendar there, and paste its ID into the **Member calendar** row.
 
+## Outreach requests: "Request a star party or talk" (about 15 minutes)
+
+Schools, scouts, libraries and other groups fill in a public form
+([the Request a talk page](https://bobbymccullough.github.io/bsas-site/outreach.html)). Each request becomes a row in a Google
+Sheet and an email goes to the outreach officer. When an officer sets a row's **Status** to **Accepted**, the event is put on the
+private **BSAS Member Events** calendar by itself (members only, with the group's contact details and notes so members know who it is for).
+
+Do the steps in order. Set the email address and links **in the Sheet, never in the website or on GitHub**: the repository is public.
+
+### A. Make the Outreach Sheet
+
+1. Open [Google Sheets](https://sheets.google.com/) and click **Blank spreadsheet**.
+2. Name it **Website: Outreach requests** (click "Untitled spreadsheet" at the top left).
+3. Click **Share**, then **Copy link**, and keep that link for step B. (You don't need to share it with anyone: officers with the `outreach` job are
+   shared in automatically.)
+   *Prefer to keep it simple?* Skip A and leave the "Outreach sheet" row out of step B: the requests then go into a tab of the Members Sheet.
+   A separate Sheet is better, because the outreach officer then can't see the member list.
+
+### B. Tell the script (the Settings tab)
+
+1. Open the Members Sheet ([Website: Members](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)) and click the **Settings** tab.
+2. On a new row, type **Outreach email** in column A and **the address that should receive requests** in column B. Type it yourself;
+   it lives only in this Sheet. To change who gets the emails later, change this one cell.
+3. On another new row, type **Outreach sheet** in column A and paste the link from step A in column B.
+4. Make sure the **Member calendar** row is filled in (see "Member-only events" above). Accepted requests are put on that calendar.
+
+### C. Add the script
+
+1. In the Members Sheet click **Extensions → Apps Script**.
+2. Open **members-signin.gs**, select all (Ctrl+A) and delete. Open
+   [members-signin.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs),
+   click **Copy raw file**, and paste it in. Click **Save**.
+3. Do the same for **sharing-sync.gs** ([on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs)).
+4. Click **+** next to **Files → Script**, name it **outreach**, then paste in
+   [outreach.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/outreach.gs) the same way. Click **Save**.
+5. Pick **checkOutreachSetup** in the function menu and click **Run**. If Google asks for permission, click **Review permissions → Allow**
+   (it needs to send email and use your Sheets and calendar). The log must say the outreach email is set, the number of requests, and `Member calendar: BSAS Member Events`.
+6. Pick **installOutreachTrigger** and click **Run**. This checks for accepted requests every 15 minutes.
+7. Click **Deploy → Manage deployments →** the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
+
+### D. Show the Sheet on the Site Admin page
+
+1. Open [config.js on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/site/assets/js/config.js), click the pencil (edit), and find `outreachSheet: ""`.
+2. Paste the Sheet's normal edit link between the quotes, then **Commit changes**. (This is only a link; nobody can open the Sheet with it unless it is shared with them.)
+
+### E. Try it
+
+1. Open [the form](https://bobbymccullough.github.io/bsas-site/outreach.html) and send a test request (use a date in the future).
+2. Within a minute an email arrives at the outreach address, and a row appears in the Sheet's **Outreach requests** tab with Status **New**.
+3. Set Status to **Accepted**. Within 15 minutes the **Calendar note** column says "On the members-only calendar", and
+   [the Events page](https://bobbymccullough.github.io/bsas-site/events.html) shows the event (with a **MEMBER ONLY** tag) once you are signed in. Signed out, it is not there.
+   (To skip the wait: in the Members Sheet click **BSAS website → Create outreach events now**.)
+4. Set Status to **Declined** to see the event disappear again. Then delete the test row.
+
+### Day to day
+
+- **Who looks after it:** give them `outreach` in the Role column of the Members tab. They are shared the Outreach Sheet within the hour.
+- **Status:** `New` (just arrived), `Accepted` (or `Scheduled`) makes the event, `Declined` removes it. Anything else is left alone.
+- **No start time given:** if "Start time" is blank or isn't a time (like "after school"), an **all-day** event is made, marked "Time to be confirmed". Type a time like `7 pm` or `19:00` in **Start time** and it is fixed on the next check. **Hours** is how long it lasts (blank = 2).
+- **Changes after accepting:** change the Date, Start time, Hours, Location or Group in the row and the calendar event follows. Changes made by hand in the calendar are kept until the row changes again.
+- **Deleted the event by hand?** It isn't remade by itself. Clear the row's **Event ID** cell to make it again.
+- **Spam:** robots are stopped by a hidden field and a minimum fill-in time; one email can send 3 requests an hour and the form 30 an hour. Delete any junk rows.
+- Nothing is ever emailed to the group by the script: reply from your own email (the notification's Reply goes straight to them).
+
+---
+
 ## Officer jobs: who can update what (about 20 minutes)
 
 Each officer job gets its own Google file, so each person can only open the files for their job.

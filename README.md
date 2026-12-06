@@ -22,7 +22,7 @@ site/                 The website itself. This folder is what gets published.
   assets/js/config.js   All the settings, with plain-English notes. Start here.
 apps-script/          Google scripts: the nightly NSN to Google Calendar copy (nsn-sync.gs), the nightly
                       comets and asteroids copy (sky-sync.gs), and the
-                      members sign-in (members-signin.gs), the hourly sharing (sharing-sync.gs) and the
+                      members sign-in (members-signin.gs), the hourly sharing (sharing-sync.gs), the outreach request form (outreach.gs) and the
                       nightly backup of the Sheets and calendars (backup.gs). All run in the club's Google account
 tools/build.py        Re-makes the HTML pages from one shared header and footer
 tests/                Automatic checks for the NSN copy job, including a real NSN download

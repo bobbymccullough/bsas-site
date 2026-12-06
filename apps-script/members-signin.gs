@@ -15,7 +15,7 @@
  * The Members Sheet's tabs:
  *   Members   Email | Name | Role
  *             Role is left blank for members. Officers get one or more jobs, separated
- *             by commas: calendar, membership, loaners, permit, leadership, links, faq, photos.
+ *             by commas: calendar, membership, loaners, permit, leadership, links, faq, photos, outreach.
  *             "admin" means every job. Jobs decide which cards the Site Admin page shows,
  *             and (with sharing-sync.gs) which Google files are shared with them.
  *   Settings  Setting | Value    (see SETTING_NAMES below)
@@ -40,7 +40,7 @@ var SIGNIN = {
   CLUB_NAME: "BSAS (Barnard-Seyfert Astronomical Society)"
 };
 
-var JOBS = ["calendar", "membership", "loaners", "permit", "leadership", "links", "faq", "photos"];
+var JOBS = ["calendar", "membership", "loaners", "permit", "leadership", "links", "faq", "photos", "outreach"];
 
 var SETTING_NAMES = {
   permit: "permit file",           // Drive link (or ID) of the Natchez Trace permit
@@ -50,7 +50,9 @@ var SETTING_NAMES = {
   loanContact: "loan contact",     // email for loan requests
   loanNote: "loan note",           // optional words shown above the loaner list
   statusHours: "status hours before start", // public: hours before an event's start that its status is posted (default 3)
-  memberCalendar: "member calendar" // ID of the private "BSAS Member Events" calendar (members-only events)
+  memberCalendar: "member calendar", // ID of the private "BSAS Member Events" calendar (members-only events)
+  outreachEmail: "outreach email",  // who is emailed about new star party / talk requests (outreach.gs); never put it in the website
+  outreachSheet: "outreach sheet"   // optional link to a separate Sheet for the requests (blank = a tab in this Sheet)
 };
 
 /* ---------------- Web app entry points ---------------- */
@@ -71,6 +73,9 @@ function doPost(e) {
       case "permit":      return json_(permit_(req.token));
       case "events":      return json_(events_(req.token));
       case "settings":    return json_(publicSettings_());
+      // The public "Request a star party or talk" form (outreach.gs, if it's been added to this project).
+      case "outreach":
+        return json_(typeof handleOutreach_ === "function" ? handleOutreach_(req) : { ok: false, error: "not-set-up", message: "The request form isn't switched on yet. Please email us instead." });
       default:
         // The photo gallery (photos.gs, if it's been added to this project) handles its own actions.
         var photos = typeof handlePhotos_ === "function" ? handlePhotos_(req) : null;
@@ -265,7 +270,7 @@ function jobsFrom_(cell) {
   var words = String(cell || "").toLowerCase().split(/[\s,;\/+&]+/).filter(String);
   if (words.indexOf("admin") >= 0) return ["admin"].concat(JOBS);
   var aliases = { loaner: "loaners", loan: "loaners", loans: "loaners", members: "membership", member_list: "membership",
-                  events: "calendar", photo: "photos", officers: "leadership", board: "leadership", permits: "permit", link: "links", resources: "links", faqs: "faq", questions: "faq" };
+                  events: "calendar", photo: "photos", officers: "leadership", board: "leadership", permits: "permit", link: "links", resources: "links", faqs: "faq", questions: "faq", talks: "outreach", talk: "outreach" };
   var out = [];
   words.forEach(function (w) { w = aliases[w] || w; if (JOBS.indexOf(w) >= 0 && out.indexOf(w) < 0) out.push(w); });
   return out;

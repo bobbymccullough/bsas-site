@@ -108,6 +108,7 @@ file. Clear the job and the access is taken away again.
 | `links` | Astronomy links page | Website: Links Sheet |
 | `faq` | FAQ page | Website: FAQ Sheet |
 | `photos` | Gallery and Photo of the month | Photo gallery folder and Website: Photos Sheet |
+| `outreach` | Star party and talk requests | Website: Outreach requests Sheet |
 | `admin` | Everything above | The whole BSAS Website folder |
 
 Several jobs go in one cell with commas, for example `calendar, loaners`.
@@ -230,6 +231,17 @@ One row per question: **Group**, **Question**, **Short answer**, **Full answer**
 - `{ON}`, `{WEATHER CHECK}` and `{CANCELLED}` show the coloured status words.
 - For a new paragraph inside a cell, press **Ctrl+Enter** twice (**Cmd+Enter** on a Mac).
 - A row with no answers is hidden.
+
+### Outreach requests (job: `outreach`)
+
+Groups ask for a star party or talk on the [Request a talk page](https://bobbymccullough.github.io/bsas-site/outreach.html).
+
+- **New request:** you get an email (its Reply button answers the group directly) and a row appears in the **Outreach requests** Sheet with Status **New**.
+- **Say yes:** reply to the group, then set **Status** to **Accepted**. Within 15 minutes the event is on the members-only calendar, with the group, type, place, date, contact name, email, phone and notes, so members can see who it is for.
+- **Say no:** set Status to **Declined**. If an event was already made, it is removed.
+- **Fix details:** change Date, Start time (like `7 pm`), Hours (blank = 2) or Location in the row, and the event follows. No Start time means an all-day event marked "Time to be confirmed".
+- **Where it shows:** on the Events page for signed-in members only, tagged MEMBER ONLY. If you want the public to know about it, add it to the public calendar by hand.
+- **Who gets the emails:** the **Outreach email** row on the Members Sheet's Settings tab (the membership officer changes it).
 
 ### Photos (job: `photos`)
 
