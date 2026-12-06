@@ -35,9 +35,9 @@
         (ev.online ? "<dt>Online</dt><dd>Also on Zoom (link sent to the club Google Group)</dd>" : "") +
         (streamed ? '<dt>Watch</dt><dd>Streamed live on YouTube: <a href="live.html">watch it here on our website</a></dd>' : "") + "</dl>" +
         (ev.description ? '<p style="white-space:pre-line">' + B.linkify(ev.description) + "</p>" : "") +
-        (ev.source === "NON-BSAS" ? "" : '<div class="prose"><h2 style="font-size:22px">What to expect</h2><ul>' + std.expect.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        (ev.noStatus ? "" : '<div class="prose"><h2 style="font-size:22px">What to expect</h2><ul>' + std.expect.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
         '<h2 style="font-size:22px">What to bring</h2><ul>' + std.bring.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>") +
-        (ev.kind === "observing" && !ev.membersOnly && ev.source !== "NON-BSAS" ? '<div class="help"><b>Got a new telescope?</b> Bring it and come 30 minutes early. Members will help you set it up and find your first targets.</div>' : "") +
+        (ev.kind === "observing" && !ev.membersOnly && !ev.noStatus ? '<div class="help"><b>Got a new telescope?</b> Bring it and come 30 minutes early. Members will help you set it up and find your first targets.</div>' : "") +
         "</div><aside class=\"evside\">" +
         (map ? '<div class="map-box" style="min-height:240px">' + map + '<div class="map-cap">' + esc(B.placeName(ev)) + "</div></div>" : "") +
         (streamed && B.liveMeeting([ev], B.now()) ? '<a class="btn btn-gold" href="live.html"><span class="live-dot" aria-hidden="true"></span>Watch live now</a>' : "") +
