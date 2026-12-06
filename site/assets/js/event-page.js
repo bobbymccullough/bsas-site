@@ -19,12 +19,12 @@
       var ev = id ? res.all.filter(function (e) { return e.id === id; })[0] : res.events[0];
       if (!ev) { root.innerHTML = "<h1>Event not found</h1><p><a href=\"events.html\">See all events</a></p>" + (B.isMember() ? "" : "<p class=\"muted\">Looking for a members-only event? <a href=\"members.html\">Sign in</a> and open the link again.</p>"); return; }
       document.title = ev.title + " · " + B.shortDate(ev.start) + " · BSAS";
-      var std = ev.kind === "meeting" ? MEETING : STAR_PARTY;
+      var std = ev.kind === "meeting" && ev.source === "BSAS" ? MEETING : STAR_PARTY;   // the meeting text is about BSAS meetings only
       // Member-led events say who can come and whether to sign up in their own description
       if (ev.source !== "BSAS") std = { expect: std.expect.filter(function (x) { return !/registration/i.test(x); }), bring: std.bring };
       var cancelled = ev.status === "CANCELLED";
       var streamed = B.streamOn && ev.kind === "meeting" && !cancelled && ev.end >= B.now();
-      var eyebrow = ev.source === "MEMBER ONLY" ? "Members only" : ev.membersOnly ? "Members' night" : ev.kind === "meeting" ? "Member meeting · public welcome" : ev.source === "NON-BSAS" ? "Event run by another group" :  ev.kind === "observing" ? "Public star party · free, all ages" : "Club event";
+      var eyebrow = ev.source === "MEMBER ONLY" ? "Members only" : ev.membersOnly ? "Members' night" : ev.source === "NON-BSAS" ? "Event run by another group" : ev.kind === "meeting" ? "Member meeting · public welcome" :  ev.kind === "observing" ? "Public star party · free, all ages" : "Club event";
       var map = ev.membersOnly ? "" : B.mapEmbed(ev);
 
       var html = '<p class="small"><a href="events.html">&larr; All events</a></p><div class="evpage"><div>' +
