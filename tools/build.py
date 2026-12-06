@@ -48,6 +48,7 @@ def head(title, active, desc="Barnard-Seyfert Astronomical Society: Nashville's 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="index.html">{LOGO}<span class="logo-text"><b>Barnard-Seyfert Astronomical Society</b><em>Nashville · since 1928</em></span></a>
+  <button type="button" class="search-btn" data-index="assets/data/search-index.js" aria-label="Search the site" title="Search the site (press /)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><span>Search</span></button>
   <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
   <nav id="site-nav" aria-label="Main">{links}<a class="join-link" href="join.html"{" aria-current=\"page\"" if active=="join.html" else ""}>Join</a></nav>
 </div></header>
@@ -80,6 +81,7 @@ FOOT = f'''</main>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/sample-events.js"></script>
 <script src="assets/js/core.js"></script>
+<script src="assets/js/search.js"></script>
 '''
 
 def page(name, title, active, body, scripts=(), desc=None):
@@ -520,6 +522,10 @@ hatch = pagehead("90th anniversary","Our Hatch Show Print poster","A one-time ru
 </div></div></div>
 '''
 page("hatch.html","Hatch Show Print poster · BSAS","hatch.html",hatch)
+
+# The site search's list of what's on every public page (see tools/search_index.py).
+import search_index
+print("search index:", search_index.build(OUT), "entries")
 
 # Cache-busting: add ?v=<fingerprint> to every CSS/JS/image link, so visitors get the new
 # file as soon as it changes instead of a copy their browser saved up to 10 minutes earlier.
