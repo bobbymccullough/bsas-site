@@ -13,14 +13,14 @@ STAMP = " · Test site" if TEST_SITE else ""
 
 NAV = [("events.html","Events"),"SKY",("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
        ("volunteer.html","Volunteer"),("members.html","Members"),("contact.html","Contact")]
-# "The Sky" menu item drops down a short list of these three links.
+# "The Sky" menu item opens a small chooser with these three pages.
 SKY_MENU = [("index.html#tonight","Tonight's sky","What's up from Nashville tonight"),
             ("sky.html","Sky this month","Moon phases, planets, meteor showers and more"),
             ("clearsky.html","Clear Sky","Will it be clear enough to observe?")]
 
 def sky_menu(active):
     cur = any(h==active for h,_,_ in SKY_MENU)
-    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==active else ""}>{t}</a>' for h,t,_ in SKY_MENU)
+    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==active else ""}><b>{t}</b><span>{d}</span></a>' for h,t,d in SKY_MENU)
     return (f'<details class="nav-drop"><summary{" class=\"current\"" if cur else ""}>The Sky</summary>'
             f'<div class="drop-panel">{items}</div></details>')
 
