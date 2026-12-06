@@ -105,9 +105,12 @@
 
     // "NO STATUS" (a label for the website only) = BSAS can't say if it's on, so no "Status by 3 pm"
     var noStatus = /\bno[- ]status\b/i.test(desc + " " + title);
+    // "BSAS EVENT" typed into a hand-added event marks one the club hosts itself: full BSAS treatment
+    var bsasFlag = /\bbsas[- ]event\b/i.test(desc + " " + title);
+    title = title.replace(/\s*\bbsas[- ]event\b\s*[:\-–—|]?\s*/i, " ").trim() || title;
     title = title.replace(/\s*\bno[- ]status\b\s*[:\-–—|]?\s*/i, " ").trim() || title;
     title = title.replace(/\s*\bnon[- ]?bsas\b\s*[:\-–—|]?\s*/i, " ").trim() || title;
-    var cleanDesc = desc.replace(/\b(?:non[- ]?bsas|no[- ]status)\b[ \t]*[.:;,-]?/gi, "").split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); })
+    var cleanDesc = desc.replace(/\b(?:non[- ]?bsas|no[- ]status|bsas[- ]event)\b[ \t]*[.:;,-]?/gi, "").split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); })
       .map(function (l) { return l.replace(/[ \t]+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 
     var allDay = !!(raw.start && raw.start.date && !raw.start.dateTime);
@@ -133,8 +136,8 @@
 
     return {
       id: id, title: title, status: status, description: cleanDesc, location: raw.location || "",
-      start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : memberOnly ? "MEMBER ONLY" : "NON-BSAS",
-      kind: kind, weatherDependent: fromNSN ? (kind === "observing" || kind === "outreach") : !noStatus, noStatus: noStatus, membersOnly: membersOnly && !memberOnly,
+      start: start, end: end, allDay: allDay, source: fromNSN || (bsasFlag && !memberOnly) ? "BSAS" : memberOnly ? "MEMBER ONLY" : "NON-BSAS",
+      kind: kind, weatherDependent: fromNSN ? (kind === "observing" || kind === "outreach") : bsasFlag ? (kind !== "meeting" && !noStatus) : !noStatus, noStatus: noStatus, membersOnly: membersOnly && !memberOnly,
       online: /zoom/i.test(cleanDesc)
     };
   };
