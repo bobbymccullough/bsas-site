@@ -108,7 +108,7 @@ file. Clear the job and the access is taken away again.
 | `links` | Astronomy links page | Website: Links Sheet |
 | `faq` | FAQ page | Website: FAQ Sheet |
 | `photos` | Gallery and Photo of the month | Photo gallery folder and Website: Photos Sheet |
-| `outreach` | Star party and talk requests | Website: Outreach requests Sheet |
+| `outreach` | Event requests (star parties, talks) | Website: Outreach requests Sheet |
 | `admin` | Everything above | The whole BSAS Website folder |
 
 Several jobs go in one cell with commas, for example `calendar, loaners`.
@@ -234,7 +234,7 @@ One row per question: **Group**, **Question**, **Short answer**, **Full answer**
 
 ### Outreach requests (job: `outreach`)
 
-Groups ask for a star party or talk on the [Request a talk page](https://bobbymccullough.github.io/bsas-site/outreach.html).
+Groups ask for a star party or talk on the [Request an event page](https://bobbymccullough.github.io/bsas-site/outreach.html).
 
 - **New request:** you get an email (its Reply button answers the group directly) and a row appears in the **Outreach requests** Sheet with Status **New**.
 - **Say yes:** reply to the group, then set **Status** to **Accepted**. Within 15 minutes the event is on the members-only calendar, with the group, type, place, date, contact name, email, phone and notes, so members can see who it is for.

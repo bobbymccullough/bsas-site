@@ -51,7 +51,7 @@ var SETTING_NAMES = {
   loanNote: "loan note",           // optional words shown above the loaner list
   statusHours: "status hours before start", // public: hours before an event's start that its status is posted (default 3)
   memberCalendar: "member calendar", // ID of the private "BSAS Member Events" calendar (members-only events)
-  outreachEmail: "outreach email",  // who is emailed about new star party / talk requests (outreach.gs); never put it in the website
+  outreachEmail: "outreach email",  // who is emailed about new event requests (star party, talk, etc.) (outreach.gs); never put it in the website
   outreachSheet: "outreach sheet"   // optional link to a separate Sheet for the requests (blank = a tab in this Sheet)
 };
 
@@ -73,7 +73,7 @@ function doPost(e) {
       case "permit":      return json_(permit_(req.token));
       case "events":      return json_(events_(req.token));
       case "settings":    return json_(publicSettings_());
-      // The public "Request a star party or talk" form (outreach.gs, if it's been added to this project).
+      // The public "Request an event" form (outreach.gs, if it's been added to this project).
       case "outreach":
         return json_(typeof handleOutreach_ === "function" ? handleOutreach_(req) : { ok: false, error: "not-set-up", message: "The request form isn't switched on yet. Please email us instead." });
       default:

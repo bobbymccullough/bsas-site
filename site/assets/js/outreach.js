@@ -1,4 +1,4 @@
-/* "Request a star party or talk" form.
+/* "Request an event" form.
    Sends the request to the club's Google script (config.js members.scriptUrl), which saves it to a Sheet and
    emails the outreach officer. No email address is kept in the website. If the script isn't set up or can't be
    reached, the person is offered an email to the club's public contact address instead. */
@@ -14,7 +14,7 @@
   function fallback(why) {
     msg.className = "m-msg bad"; msg.innerHTML = "";
     msg.appendChild(document.createTextNode(why + " Please "));
-    var a = document.createElement("a"); a.href = "mailto:" + email + "?subject=" + encodeURIComponent("Star party or talk request");
+    var a = document.createElement("a"); a.href = "mailto:" + email + "?subject=" + encodeURIComponent("Event request");
     a.textContent = "email us at " + email; msg.appendChild(a); msg.appendChild(document.createTextNode(" instead."));
   }
 

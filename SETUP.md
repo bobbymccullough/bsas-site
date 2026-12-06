@@ -221,10 +221,10 @@ members only. They show up on the Events page, the homepage and search with a **
 - Events already in the public calendar stay public. To make one members-only, copy it into **BSAS Member Events** and delete the public one.
 - **Moving to the club account:** make the same calendar there, and paste its ID into the **Member calendar** row.
 
-## Outreach requests: "Request a star party or talk" (about 15 minutes)
+## Outreach requests: "Request an event" (about 15 minutes)
 
 Schools, scouts, libraries and other groups fill in a public form
-([the Request a talk page](https://bobbymccullough.github.io/bsas-site/outreach.html)). Each request becomes a row in a Google
+([the Request an event page](https://bobbymccullough.github.io/bsas-site/outreach.html)). Each request becomes a row in a Google
 Sheet and an email goes to the outreach officer. When an officer sets a row's **Status** to **Accepted**, the event is put on the
 private **BSAS Member Events** calendar by itself (members only, with the group's contact details and notes so members know who it is for).
 
