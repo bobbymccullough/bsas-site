@@ -28,6 +28,7 @@ tools/build.py        Re-makes the HTML pages from one shared header and footer
 tests/                Automatic checks for the NSN copy job, including a real NSN download
 .github/workflows/    Publishes site/ to GitHub Pages whenever main changes
 SETUP.md              Step-by-step setup: GitHub, Google Calendar, the test address
+HANDBOOK.md           Plain-language guide for the board and officers: everyday tasks and fixes
 ```
 
 ## Calendar conventions for officers
