@@ -115,7 +115,7 @@
 
   function hub(r, pass) {
     var admin = (r.jobs && r.jobs.length > 0) || r.role === "admin";
-    var html = '<div class="m-who"><span>Signed in as <b>' + esc(r.name || r.email) + '</b>' + (admin ? ' <span class="status go">Officer</span>' : "") + '</span>' +
+    var html = '<div class="m-who"><span>Signed in as <b>' + esc(r.name || r.email) + '</b>' + (admin ? ' <span class="status go">Site Admin</span>' : "") + '</span>' +
       '<button class="btn btn-ghost" id="m-out" type="button">Sign out</button></div>' +
       '<div class="cards">' +
       ' <a class="card m-card" href="#loaners"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Telescopes, binoculars and more you can borrow from the club.</p></a>' +
