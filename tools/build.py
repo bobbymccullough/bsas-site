@@ -11,7 +11,7 @@ TEST_SITE = True
 ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
-NAV = [("events.html","Events"),"SKY",("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
+NAV = [("events.html","Events"),"SKY",("gallery.html","Gallery"),("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
        ("volunteer.html","Volunteer"),("members.html","Members"),("contact.html","Contact")]
 # "The Sky" menu item opens a small chooser with these three pages.
 SKY_MENU = [("index.html#tonight","Tonight's sky","What's up from Nashville tonight"),
@@ -72,7 +72,7 @@ FOOT = f'''</main>
       <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="links.html">Astronomy links</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="links.html">Astronomy links</a></li><li><a href="gallery.html">Members' photo gallery</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society{STAMP}</span></div>
@@ -115,8 +115,8 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
 
 <section class="band" id="photo" aria-labelledby="photo-h"><div class="wrap">
   <div class="potm">
-    <figure><img id="potm-img" src="assets/img/photo-of-the-month-small.jpg" alt="Photo of the month" width="960" height="568" loading="lazy"></figure>
-    <div><div class="eyebrow" id="potm-month">Photo of the month</div><h2 id="photo-h">Photo of the month</h2><p class="muted" id="potm-text"></p><p><a href="contact.html">Share your astrophoto for a future month &rarr;</a></p></div>
+    <figure><a href="gallery.html" aria-label="Open the members' gallery"><img id="potm-img" alt="Photo of the month" width="960" height="568" loading="lazy"></a></figure>
+    <div><div class="eyebrow" id="potm-month">Photo of the month</div><h2 id="photo-h">Photo of the month</h2><p class="muted" id="potm-text"></p><p class="btns"><a class="btn btn-gold" href="gallery.html">See the members' gallery</a> <a class="btn btn-ghost" id="potm-full" href="#" target="_blank" rel="noopener" hidden>Full size</a></p><p class="small"><a href="share-photo.html">Members: share your astrophoto &rarr;</a></p></div>
   </div>
 </div></section>
 
@@ -125,11 +125,8 @@ home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div 
   <div class="timeline"><div><b>1928</b>Club founded in Nashville</div><div><b>1950s</b>Milestone <span class="sample">(sample)</span></div><div><b>1983</b>Incorporated as a Tennessee nonprofit</div><div><b>2000s</b>The Eclipse newsletter goes online</div><div><b>2026</b>90 years, and a Hatch Show poster to mark it</div></div>
   <p class="small muted" style="margin-top:12px">Milestones marked sample are for the club historian to fill in.</p>
 </div></section>
-<script>
-document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoOfTheMonth;var I=document.getElementById("potm-img");I.src=P.imageSmall;I.alt="Photo of the month: "+P.title;document.getElementById("photo-h").textContent=P.title;document.getElementById("potm-month").textContent="Photo of the month · "+P.month;document.getElementById("potm-text").textContent="By "+P.member+". "+P.details;});
-</script>
 '''
-page("index.html","Barnard-Seyfert Astronomical Society · Nashville amateur astronomy since 1928","index.html",home, SKY_SCRIPTS+["assets/js/occult.js","assets/js/skyfeed.js","assets/js/home.js"])
+page("index.html","Barnard-Seyfert Astronomical Society · Nashville amateur astronomy since 1928","index.html",home, SKY_SCRIPTS+["assets/js/occult.js","assets/js/skyfeed.js","assets/js/photos.js","assets/js/home.js"])
 
 # ---------------- Sky this month ----------------
 # Filled in by assets/js/sky-page.js (computed events, Jupiter) occult.js (occultations) and skyfeed.js (comets and asteroids from the Sky Events calendar).
@@ -263,6 +260,25 @@ members = pagehead("Members","Members area","Borrow club equipment, get the Natc
 </div></div>
 '''
 page("members.html","Members · BSAS","members.html",members,scripts=["assets/js/members.js"])
+
+# ---------------- Gallery (photos come from the club's Google script; see apps-script/photos.gs) ----------------
+gallery = pagehead("Members' gallery","Photo gallery","Astrophotos by BSAS members, from backyards, dark-sky sites and star parties around Middle Tennessee. Click a photo to see it big.") + '''<div class="content"><div class="wrap">
+<p class="btns"><a class="btn btn-gold" href="share-photo.html">Members: share your photo</a> <a class="btn btn-ghost" href="index.html#photo">This month's Photo of the month</a></p>
+<div id="gallery-app"><noscript><p>Turn on JavaScript to see the gallery.</p></noscript><p class="loading">Loading the gallery…</p></div>
+<dialog id="gal-box" class="lightbox" aria-label="Photo">
+  <form method="dialog"><button class="popup-x" aria-label="Close">&times;</button></form>
+  <div class="lb-img"></div>
+  <div class="lb-row"><button type="button" class="btn btn-ghost lb-prev" aria-label="Previous photo">&larr;</button><div class="lb-text"></div><button type="button" class="btn btn-ghost lb-next" aria-label="Next photo">&rarr;</button></div>
+</dialog>
+</div></div>
+'''
+page("gallery.html","Photo gallery · BSAS","gallery.html",gallery,scripts=["assets/js/members.js","assets/js/photos.js","assets/js/gallery.js"])
+
+share = pagehead("Members' gallery","Share a photo","Add your astrophoto to the gallery. The photo officer picks each month's Photo of the month from here.") + '''<div class="content"><div class="wrap">
+<div id="share-app"><noscript><p>Turn on JavaScript to share a photo.</p></noscript><p class="loading">Loading…</p></div>
+</div></div>
+'''
+page("share-photo.html","Share a photo · BSAS","gallery.html",share,scripts=["assets/js/members.js","assets/js/photos.js","assets/js/share-photo.js"])
 
 # ---------------- Clear Sky Chart (public) ----------------
 clearsky = pagehead("Will it be clear?","Clear Sky Chart","The astronomer's forecast for Nashville: cloud cover, transparency and seeing, hour by hour for the next two days.") + '''<div class="content"><div class="wrap">
@@ -534,7 +550,7 @@ admin = pagehead("Site Admin","Manage the website","Where you manage certain web
  <div class="card" data-job="leadership"><span class="k">Leadership</span><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
  <div class="card" data-job="links"><span class="k">Links</span><h3>Astronomy links page</h3><p>The public Links page. One row per link: Category, Name, Link, Description. New categories appear on their own; leave Link blank to hide a row.</p><p><a data-admin="linksSheet" href="#">Links Sheet</a></p></div>
  <div class="card" data-job="faq"><span class="k">FAQ</span><h3>Questions newcomers ask</h3><p>The FAQ page. One row per question: Group, Question, Short answer, Full answer. Plain text; <b>[words](events.html)</b> makes a link.</p><p><a data-admin="faqSheet" href="#">FAQ Sheet</a></p></div>
- <div class="card" data-job="photos"><span class="k">Photos</span><h3>Photo of the month</h3><p>Coming soon: drop the new photo in its Drive folder and the site picks it up overnight.</p><p><a data-admin="photoFolder" href="#">Photo folder</a></p></div>
+ <div class="card" data-job="photos"><span class="k">Photos</span><h3>Gallery and Photo of the month</h3><p>On the Gallery page (signed in) you get buttons on each photo: <b>Make Photo of the month</b>, <b>Keep</b>, <b>Hide</b> and <b>Remove</b>. Add photos for anyone, with their credit, on Share a photo.</p><p><a href="gallery.html">Manage the gallery</a> · <a href="share-photo.html">Share a photo</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>
 <p>That file hasn't been shared with the Google account you're signed in to. Files are shared automatically, within the hour, with the email in your row of the member list, so check you're signed in to Google with that email (your picture at the top right in Google). If it's still locked, ask the membership officer to check your Role.</p>

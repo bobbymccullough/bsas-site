@@ -56,15 +56,67 @@
     return html;
   }
 
-  function renderShowcaseHero(next, now) {
+  /* ---------- Photo of the month ----------
+     Comes from the members' photo gallery (the photo officer picks it on the Gallery page).
+     If the gallery isn't set up or can't be reached, the built-in photo in config.js is used. */
+  var PH = window.BSAS_PHOTOS, potm = null;
+  function potmFromConfig() {
     var P = CFG.photoOfTheMonth;
-    var html = '<section class="hero-show' + (P.flipOnHomepage ? " flip" : "") + '" style="--hero-img:url(\'' + esc(new URL(P.image, location.href).href) + '\')" aria-labelledby="hero-title"><div class="wrap">' +
+    return { id: "config", title: P.title, credit: P.member, month: P.month, details: P.details, mirror: !!P.flipOnHomepage,
+             image: new URL(P.image, location.href).href, imageSmall: new URL(P.imageSmall, location.href).href };
+  }
+  function potmFromGallery(p) {
+    return { id: p.id, title: p.title, credit: p.credit, month: p.potm, details: p.description, mirror: !!p.mirror, large: p.large, link: p.link };
+  }
+  // Resolves with the Photo of the month to show first; a newer one found later is swapped in.
+  var potmReady = (function () {
+    if (!PH || !PH.ready) return Promise.resolve(potmFromConfig());
+    var c = PH.cached(), first = c && c.data.potm ? potmFromGallery(c.data.potm) : null;
+    var fresh = PH.load().then(function (d) { return d && d.ok && d.potm ? potmFromGallery(d.potm) : potmFromConfig(); })
+      .catch(function () { return null; });
+    fresh.then(function (p) { if (p && potm && p.id !== potm.id) applyPotm(p); });
+    if (first) return Promise.resolve(first);
+    return Promise.race([fresh, new Promise(function (ok) { setTimeout(ok, 3500); })])
+      .then(function (p) { return p || potmFromConfig(); });
+  })();
+
+  function applyPotm(p) {
+    potm = p;
+    var hero = document.querySelector(".hero-show");
+    if (hero) {
+      hero.classList.toggle("flip", p.mirror);
+      var cr = hero.querySelector(".credit");
+      if (cr) { cr.textContent = "Photo of the month: " + p.title + " · " + p.credit; cr.hidden = false; }
+      var setBg = function (src) { if (potm === p) hero.style.setProperty("--hero-img", "url('" + String(src).replace(/'/g, "%27") + "')"); };
+      if (p.large) PH.preload(p.large, PH.widthFor(window.innerWidth)).then(setBg).catch(function () { setBg(potmFromConfig().image); });
+      else setBg(p.image);
+    }
+    var I = $("potm-img");
+    if (I) {
+      I.alt = "Photo of the month: " + p.title;
+      if (p.large) {
+        var n = 0;
+        I.onerror = function () { if (++n < 2) I.src = PH.url(p.large, PH.widthFor(760), n); else I.src = potmFromConfig().imageSmall; };
+        I.src = PH.url(p.large, PH.widthFor(760), 0);
+      } else I.src = p.imageSmall;
+      $("photo-h").textContent = p.title;
+      $("potm-month").textContent = "Photo of the month" + (p.month ? " · " + p.month : "");
+      $("potm-text").textContent = "By " + p.credit + (/[.!?]$/.test(p.credit) ? "" : ".") + (p.details ? " " + p.details : "");
+      var full = $("potm-full");
+      if (full) { full.hidden = !p.link; if (p.link) full.href = p.link; }
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () { potmReady.then(applyPotm); });
+
+  function renderShowcaseHero(next, now) {
+    // The photo and its credit are filled in by applyPotm once it's known.
+    var html = '<section class="hero-show" aria-labelledby="hero-title"><div class="wrap">' +
       '<div class="badge">90 years under Nashville skies</div>' +
       '<h1 id="hero-title">The sky has been our meeting place since 1928.</h1>' +
       '<p class="lead">Free public star parties, monthly talks, and a community that will help you find your first galaxy.</p>' +
       '<div class="btns"><a class="btn btn-gold" href="faq.html">Start here: your first night out</a>' +
       '<a class="btn btn-ghost" href="events.html">See upcoming events</a></div></div>' +
-      '<a class="credit" href="#photo">Photo of the month: ' + esc(P.title) + " · " + esc(P.member) + "</a></section>";
+      '<a class="credit" href="#photo" hidden></a></section>';
     html += '<div class="wrap"><div class="tiles">' +
       '<a class="tile" href="#tonight"><span class="k">Tonight\'s sky</span><b id="tile-sky">Working it out…</b><span id="tile-sky-sub"></span><span class="tag-sky">SKY</span></a>';
     if (next) {
@@ -234,6 +286,7 @@
         heroSlot.innerHTML = renderEventHero(layout.ev, now, layout.forced ? "" : "");
       } else {
         heroSlot.innerHTML = renderShowcaseHero(layout.ev, now);
+        if (potm) applyPotm(potm); else potmReady.then(applyPotm);
       }
       $("coming-src").textContent = res.note;
       $("coming-list").innerHTML = renderComingUp(res.events);

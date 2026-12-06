@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=57aa0043">
+<link rel="stylesheet" href="assets/css/site.css?v=5db6d884">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="index.html"><img class="logo-img" src="assets/img/bsas-logo.webp?v=5cd23477" width="48" height="48" alt=""><span class="logo-text"><b>Barnard-Seyfert Astronomical Society</b><em>Nashville · since 1928</em></span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
-  <nav id="site-nav" aria-label="Main"><a href="events.html">Events</a><details class="nav-drop"><summary>The Sky</summary><div class="drop-panel"><a href="index.html#tonight"><b>Tonight's sky</b><span>What's up from Nashville tonight</span></a><a href="sky.html"><b>Sky this month</b><span>Moon phases, planets, meteor showers and more</span></a><a href="clearsky.html"><b>Clear Sky</b><span>Will it be clear enough to observe?</span></a></div></details><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="links.html">Links</a><a href="volunteer.html">Volunteer</a><a href="members.html">Members</a><a href="contact.html">Contact</a><a class="join-link" href="join.html">Join</a></nav>
+  <nav id="site-nav" aria-label="Main"><a href="events.html">Events</a><details class="nav-drop"><summary>The Sky</summary><div class="drop-panel"><a href="index.html#tonight"><b>Tonight's sky</b><span>What's up from Nashville tonight</span></a><a href="sky.html"><b>Sky this month</b><span>Moon phases, planets, meteor showers and more</span></a><a href="clearsky.html"><b>Clear Sky</b><span>Will it be clear enough to observe?</span></a></div></details><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="links.html">Links</a><a href="volunteer.html">Volunteer</a><a href="members.html">Members</a><a href="contact.html">Contact</a><a class="join-link" href="join.html">Join</a></nav>
 </div></header>
 <main id="main">
 <div id="hero-slot"><section class="hero-show"><div class="wrap"><div class="badge">90 years under Nashville skies</div><h1>The sky has been our meeting place since 1928.</h1><p class="lead">Free public star parties, monthly talks, and a community that will help you find your first galaxy.</p><div class="btns"><a class="btn btn-gold" href="faq.html">Start here: your first night out</a><a class="btn btn-ghost" href="events.html">See upcoming events</a></div></div></section></div>
@@ -44,8 +44,8 @@
 
 <section class="band" id="photo" aria-labelledby="photo-h"><div class="wrap">
   <div class="potm">
-    <figure><img id="potm-img" src="assets/img/photo-of-the-month-small.jpg?v=e0282512" alt="Photo of the month" width="960" height="568" loading="lazy"></figure>
-    <div><div class="eyebrow" id="potm-month">Photo of the month</div><h2 id="photo-h">Photo of the month</h2><p class="muted" id="potm-text"></p><p><a href="contact.html">Share your astrophoto for a future month &rarr;</a></p></div>
+    <figure><a href="gallery.html" aria-label="Open the members' gallery"><img id="potm-img" alt="Photo of the month" width="960" height="568" loading="lazy"></a></figure>
+    <div><div class="eyebrow" id="potm-month">Photo of the month</div><h2 id="photo-h">Photo of the month</h2><p class="muted" id="potm-text"></p><p class="btns"><a class="btn btn-gold" href="gallery.html">See the members' gallery</a> <a class="btn btn-ghost" id="potm-full" href="#" target="_blank" rel="noopener" hidden>Full size</a></p><p class="small"><a href="share-photo.html">Members: share your astrophoto &rarr;</a></p></div>
   </div>
 </div></section>
 
@@ -54,9 +54,6 @@
   <div class="timeline"><div><b>1928</b>Club founded in Nashville</div><div><b>1950s</b>Milestone <span class="sample">(sample)</span></div><div><b>1983</b>Incorporated as a Tennessee nonprofit</div><div><b>2000s</b>The Eclipse newsletter goes online</div><div><b>2026</b>90 years, and a Hatch Show poster to mark it</div></div>
   <p class="small muted" style="margin-top:12px">Milestones marked sample are for the club historian to fill in.</p>
 </div></section>
-<script>
-document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoOfTheMonth;var I=document.getElementById("potm-img");I.src=P.imageSmall;I.alt="Photo of the month: "+P.title;document.getElementById("photo-h").textContent=P.title;document.getElementById("potm-month").textContent="Photo of the month · "+P.month;document.getElementById("potm-text").textContent="By "+P.member+". "+P.details;});
-</script>
 </main>
 <footer class="site-foot"><div class="wrap">
   <div class="cols">
@@ -75,12 +72,12 @@ document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoO
       <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="links.html">Astronomy links</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="links.html">Astronomy links</a></li><li><a href="gallery.html">Members' photo gallery</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society · Test site</span></div>
 </div></footer>
-<script src="assets/js/config.js?v=f9f9216a"></script>
+<script src="assets/js/config.js?v=4609a078"></script>
 <script src="assets/js/sample-events.js?v=159a94a6"></script>
 <script src="assets/js/core.js?v=c6c4f905"></script>
 <script src="assets/vendor/astronomy.browser.min.js?v=c5e4e5d5"></script>
@@ -90,6 +87,7 @@ document.addEventListener("DOMContentLoaded",function(){var P=BSAS_CONFIG.photoO
 <script src="assets/js/sky.js?v=94e45351"></script>
 <script src="assets/js/occult.js?v=b2f57faa"></script>
 <script src="assets/js/skyfeed.js?v=9b37a2ec"></script>
-<script src="assets/js/home.js?v=1625a9a8"></script>
+<script src="assets/js/photos.js?v=ffd06312"></script>
+<script src="assets/js/home.js?v=b666f78e"></script>
 </body>
 </html>

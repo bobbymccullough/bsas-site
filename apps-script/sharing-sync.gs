@@ -27,7 +27,7 @@ var SHARING = {
   leadershipSheet: "1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU",      // Website: Leadership
   linksSheet: "14oCqjqZr3F5k2dtPpG8neqJ4O3dboFkuwD2-xzJ3eOY",           // Website: Links
   faqSheet: "1nWrR16w4JPU-PeDQ1klXb7j_-5c0lybES4j7ixMW9HY",             // Website: FAQ
-  photoFolder: "",                                                      // Photo of the month folder (coming later)
+  photoFolder: "",                                                      // not needed: setupPhotos puts the photo folder and Sheet in the Settings tab
   calendarId: "51bed3853e38a6b5c2a0240b04ed735a3450069217dfe33cad52593610aa6f32@group.calendar.google.com", // events calendar
   MAX_REMOVALS: 5,
   LOG_TAB: "Sharing log",
@@ -144,7 +144,8 @@ function things_() {
     { key: "sheet:leadership", kind: "file", name: "Website: Leadership", id: SHARING.leadershipSheet, jobs: ["leadership"] },
     { key: "sheet:links", kind: "file", name: "Website: Links", id: SHARING.linksSheet, jobs: ["links"] },
     { key: "sheet:faq", kind: "file", name: "Website: FAQ", id: SHARING.faqSheet, jobs: ["faq"] },
-    { key: "folder:photos", kind: "folder", name: "Photo of the month folder", id: SHARING.photoFolder, jobs: ["photos"] }
+    { key: "folder:photos", kind: "folder", name: "Photo gallery folder", id: folderId_(s["photo folder"]) || SHARING.photoFolder, jobs: ["photos"] },
+    { key: "sheet:photos", kind: "file", name: "Website: Photos", id: fileId_(s["photo sheet"]), jobs: ["photos"] }
   ];
 }
 

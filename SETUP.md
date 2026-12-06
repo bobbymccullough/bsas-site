@@ -306,6 +306,89 @@ The sign-in web app doesn't need a new deployment for this.
 - **People you shared by hand before** keep that access. To let the script look after them, remove them from
   the file's **Share** menu once, then click **Update sharing now**: it shares again only what their Role says.
 
+## Photo gallery and Photo of the month (about 15 minutes)
+
+Members share their astrophotos on the website; the photo officer (anyone with `photos` in their Role,
+or `admin`) picks the Photo of the month, which then fills the homepage banner. Everything runs in the
+Members Sheet's script, so there's no new web app and the website address of the script stays the same.
+
+How it works, in short:
+- **Share a photo** ([share-photo.html](https://bobbymccullough.github.io/bsas-site/share-photo.html)) is for signed-in
+  members. They pick a file up to 50 MB, and give a title, who to credit, a description, equipment, and a link to the
+  full-size version (AstroBin and so on). The website shrinks the photo **in their own browser** before sending it:
+  a large copy 3200 pixels across (sharp on the homepage banner, even on big screens) and a small one for the grid.
+  So a 50 MB file is saved as about 2-4 MB. Hidden camera details such as GPS location are dropped.
+- **Gallery** ([gallery.html](https://bobbymccullough.github.io/bsas-site/gallery.html)) is public. Clicking a photo
+  shows it big, with its details and a **Full size** button to the photographer's link.
+- **Photo officer tools:** signed in, the Gallery page shows buttons on every photo: **Make Photo of the month**,
+  **Keep**, **Hide**, **Mirror on homepage** and **Remove**, plus a bar showing how full the space is. To share a photo
+  for someone else, use Share a photo and put their name in **Who to credit**. Words can also be fixed in the Photos Sheet.
+- **Space:** the gallery may use 3 GB to start (about 1,000 photos). When it's over, the oldest photos are removed
+  automatically, **never** ones marked **Keep** and never a past Photo of the month (choosing one ticks Keep for good).
+  Removed photos go to the Google Drive trash for 30 days, their details move to the **Removed** tab, and the photo
+  officers get an email listing them. Change the limit in the Members Sheet's **Settings** tab, **Photo space (GB)**.
+  Your whole Google account has 15 GB free, shared with Gmail and Google Photos.
+- **New photos** in the Settings tab is **show** (members' photos appear straight away; the photo officer can hide one).
+  Change it to **wait** if you'd rather the photo officer shows each one first.
+
+### A. Update the script (3 files)
+
+1. Open the Members Sheet:
+   [https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)
+   and click **Extensions → Apps Script**.
+2. **The sign-in code.** Open [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs)
+   and click **Copy raw file** (two overlapping squares, top right of the code). In Apps Script, click the first file
+   on the left (the sign-in code, usually **Code.gs**), select everything (Ctrl+A), delete it, paste (Ctrl+V), and click **Save** (the disk icon).
+3. **The sharing code.** Open [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs),
+   click **Copy raw file**, then in Apps Script click **sharing-sync.gs**, select everything, delete, paste and **Save**.
+   (This lets the hourly sharing give photo officers the Photos Sheet and folder.)
+4. **The new gallery code.** On the left, next to **Files**, click the **+** and choose **Script**. Type the name
+   **photos** and press Enter. Open [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/photos.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/photos.gs),
+   click **Copy raw file**, and in the new **photos.gs** select everything, delete, paste and **Save**.
+   Leave the backup file (if you have it) as it is.
+
+### B. Make the gallery's folder and Sheet
+
+1. In the function menu at the top (next to **Debug**), pick **setupPhotos** and click **Run**.
+2. If Google asks for permission, click **Review permissions**, choose your account, then
+   **Advanced → Go to BSAS members sign-in (unsafe) → Allow**.
+3. The log at the bottom shows two links: a **Photo gallery** folder and a **Website: Photos** Sheet, both made inside
+   your BSAS Website folder. They're also written into the Members Sheet's **Settings** tab
+   (**Photo folder**, **Photo sheet**), with **Photo space (GB)** = 3 and **New photos** = show.
+   You don't need to send Claude anything.
+
+### C. Put the new version online
+
+1. Click the blue **Deploy** button → **Manage deployments**.
+2. Click the pencil icon, set **Version** to **New version**, and click **Deploy**.
+   The web address stays the same, so the website doesn't change.
+
+### D. Try it
+
+1. Open [https://bobbymccullough.github.io/bsas-site/share-photo.html](https://bobbymccullough.github.io/bsas-site/share-photo.html)
+   (sign in first if it asks), pick a photo, fill in the form, tick the box, and click **Share the photo**.
+2. Click **See it in the gallery**. As the photo officer (your Role is admin) you see the tools on each photo.
+   Click **Make Photo of the month** on it.
+3. Open the homepage: [https://bobbymccullough.github.io/bsas-site/?layout=showcase](https://bobbymccullough.github.io/bsas-site/?layout=showcase).
+   Within a few minutes the banner and the Photo of the month section show it. (Your own browser may hold on to the
+   old one for up to 10 minutes.)
+4. Optional: in the Members Sheet, pick **BSAS website → Update sharing now**, so photo officers get the Photos Sheet
+   and folder straight away instead of within the hour.
+
+### Day to day (photo officer)
+
+- **Each month:** sign in, open the [Gallery](https://bobbymccullough.github.io/bsas-site/gallery.html), click
+  **Make Photo of the month** on the chosen photo. If it's under 2400 pixels across, the site warns it may look soft
+  on the banner. **Mirror on homepage** flips it behind the headline only (handy when the subject is on the left).
+- **Sharing a photo for someone:** [Share a photo](https://bobbymccullough.github.io/bsas-site/share-photo.html), with
+  their name in **Who to credit**.
+- **Keep** protects a photo from the automatic clean-up. **Hide** takes it off the public gallery without deleting it.
+  **Remove** deletes it (Drive trash for 30 days, details kept on the **Removed** tab).
+- **Fix a typo:** the **Photos Sheet** button on the Gallery page opens the Sheet. Change the words in the row; leave the
+  **ID**, **Large file** and **Small file** columns alone.
+- **Getting full:** the bar on the Gallery page turns yellow at 80%. You'll get an email whenever photos are removed,
+  or if everything is marked Keep and nothing could be removed.
+
 ## Links page Sheet (about 10 minutes)
 
 The Links page (links.html) lists other clubs, observing places, forums, space images and planning tools.
@@ -433,3 +516,6 @@ About 20 minutes, signed in to the club's Google account:
 10. **Automatic sharing:** still signed in as the club account, in that Apps Script project run **installSharingTrigger**
     once, and in Bobby's account delete his hourly **updateSharing** trigger (Triggers, the clock icon). If any file's
     link changed in the move, put the new ID at the top of `apps-script/sharing-sync.gs` (or send it to Claude).
+11. **Photo gallery:** the Photo gallery folder and Website: Photos Sheet move with the BSAS Website folder. If the club
+    account's copy of the script can't open them, check the **Photo folder** and **Photo sheet** links in the Settings tab.
+    The photos stay viewable by link after the transfer.
