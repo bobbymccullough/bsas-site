@@ -109,7 +109,7 @@ window.BSAS_CONFIG = {
      Short answer, Full answer). Publish it to the web as CSV like the Links Sheet and paste the
      link here. Leave it "" to show the built-in questions.                                 */
   faq: {
-    sheetCsvUrl: ""
+    sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSOwqSClTc6vukU15PiTGw0B8RGyDXn1eVf-bRCfJim09piVa9Lgm0LiMQU9bfqLhHdQ0ZdQBEx2Wne/pub?gid=1252248591&single=true&output=csv"
   },
 
   /* ---------------- Members area (members.html) ----------------
@@ -132,7 +132,7 @@ window.BSAS_CONFIG = {
     permitFolder: "https://drive.google.com/drive/folders/1TuWAI4PGv6CIke3NvUUxykyqG9iyR5aY",     // the Drive folder holding the Natchez Trace permit
     leadershipSheet: "https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
     linksSheet: "https://docs.google.com/spreadsheets/d/14oCqjqZr3F5k2dtPpG8neqJ4O3dboFkuwD2-xzJ3eOY/edit",       // the "Website: Links" Google Sheet (the normal edit link, not the published one)
-    faqSheet: "",         // the "Website: FAQ" Google Sheet (the normal edit link, not the published one)
+    faqSheet: "https://docs.google.com/spreadsheets/d/1nWrR16w4JPU-PeDQ1klXb7j_-5c0lybES4j7ixMW9HY/edit",         // the "Website: FAQ" Google Sheet (the normal edit link, not the published one)
     photoFolder: ""       // the Photo of the month folder (coming later)
   },
 
