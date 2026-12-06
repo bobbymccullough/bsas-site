@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the calendar sync still works
-        run: node tests/nsn-sync.test.js && node tests/sky-sync.test.js && node tests/leadership.test.js && node tests/links.test.js && node tests/faq.test.js && node tests/members-signin.test.js && node tests/sharing-sync.test.js && node tests/photos.test.js
+        run: node tests/nsn-sync.test.js && node tests/sky-sync.test.js && node tests/leadership.test.js && node tests/links.test.js && node tests/faq.test.js && node tests/members-signin.test.js && node tests/sharing-sync.test.js && node tests/backup.test.js && node tests/photos.test.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
