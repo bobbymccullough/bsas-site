@@ -16,7 +16,8 @@
  *   Members   Email | Name | Role
  *             Role is left blank for members. Officers get one or more jobs, separated
  *             by commas: calendar, membership, loaners, permit, leadership, links, faq, photos.
- *             "admin" means every job. Jobs decide which cards the For officers page shows.
+ *             "admin" means every job. Jobs decide which cards the Site Admin page shows,
+ *             and (with sharing-sync.gs) which Google files are shared with them.
  *   Settings  Setting | Value    (see SETTING_NAMES below)
  *
  * The loaner list can live in its own Sheet (Settings "Loaner sheet"), so the loan coordinator
