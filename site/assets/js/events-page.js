@@ -11,6 +11,15 @@
   }
   document.addEventListener("DOMContentLoaded", function () {
     var root = document.getElementById("events-all");
+    // Members: a way in, then straight back here
+    if ((window.BSAS_CONFIG.members || {}).scriptUrl) {
+      var note = document.createElement("p");
+      note.className = "small muted";
+      note.style.margin = "0 0 14px";
+      note.innerHTML = B.isMember() ? "Signed in: member-only events are included in this list."
+        : 'Members: <a href="members.html?next=events.html">sign in</a> to see member-only events.';
+      root.parentNode.insertBefore(note, root);
+    }
     B.loadEvents().then(function (res) {
       document.getElementById("events-src").textContent = res.note;
       function draw(f) {
