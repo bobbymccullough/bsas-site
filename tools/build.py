@@ -169,7 +169,7 @@ events = pagehead("Events","Star parties, meetings and more","Public star partie
     <button type="button" data-f="all" aria-pressed="true">All</button>
     <button type="button" data-f="observing">Star parties</button>
     <button type="button" data-f="meeting">Meetings</button>
-    <button type="button" data-f="members">Members</button>
+    <button type="button" data-f="members">Member only</button>
   </div>
   <div id="events-all"><p class="loading">Loading the calendar…</p></div>
   <p class="src" id="events-src" style="margin-top:16px"></p>
