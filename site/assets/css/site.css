@@ -493,3 +493,7 @@ html.search-open{overflow:hidden}
 /* the spot a search result pointed to lights up for a moment */
 .found-here{animation:found 2.4s ease-out;scroll-margin-top:84px;border-radius:8px}
 @keyframes found{0%,35%{background:rgba(226,195,122,.2);box-shadow:0 0 0 6px rgba(226,195,122,.2)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.lead-msg p{line-height:1.7}
+.lead-old{border-bottom:1px solid #1d2133;padding:12px 0}
+.lead-old summary{cursor:pointer;font-weight:600}
+.lead-old p{color:#c9cfe2}
