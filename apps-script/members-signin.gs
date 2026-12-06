@@ -27,6 +27,8 @@
  * The permit can be one file ("Permit file") or a Drive folder ("Permit folder"): with a folder,
  * the newest file in it is the permit, so whoever looks after it just drops in each year's copy.
  *
+ * The photo gallery lives in photos.gs, in this same project (see "Photo gallery" in SETUP.md).
+ *
  * To set up, see "Members sign-in" in SETUP.md. Nothing in this file needs changing.
  */
 
@@ -65,7 +67,10 @@ function doPost(e) {
       case "verifyCode":  return json_(verifyCode_(req.email, req.code));
       case "content":     return json_(content_(req.token));
       case "permit":      return json_(permit_(req.token));
-      default:            return json_({ ok: false, error: "bad-request" });
+      default:
+        // The photo gallery (photos.gs, if it's been added to this project) handles its own actions.
+        var photos = typeof handlePhotos_ === "function" ? handlePhotos_(req) : null;
+        return json_(photos || { ok: false, error: "bad-request" });
     }
   } catch (err) {
     console.error(err);

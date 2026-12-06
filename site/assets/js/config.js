@@ -65,8 +65,21 @@ window.BSAS_CONFIG = {
     joinUrl: "join.html"
   },
 
-  // Photo of the month. Swap the image file and these words once a month
-  // (or let the nightly job copy them from the shared Drive folder).
+  /* ---------------- Members' photo gallery (gallery.html, share-photo.html) ----------------
+     Members add photos on the Share a photo page; the photo officer picks the Photo of the month on
+     the Gallery page. The list comes from the members sign-in script (apps-script/photos.gs, set up as
+     in SETUP.md "Photo gallery"), and the pictures are kept in the club's Google Drive.            */
+  photos: {
+    maxFileMB: 50,        // biggest file a member can pick. It's shrunk in their browser before sending.
+    largeSize: 3200,      // longest side of the copy the site keeps, in pixels (homepage banner and big view)
+    smallSize: 800,       // longest side of the gallery thumbnails
+    bannerMinSize: 2400,  // photos narrower than this get a "may look soft on the banner" note
+    // How the site asks Google Drive for a picture. If Google ever changes these, only this list needs fixing.
+    imageUrls: ["https://lh3.googleusercontent.com/d/{id}=w{w}", "https://drive.google.com/thumbnail?id={id}&sz=w{w}"]
+  },
+
+  // Photo of the month: the photo officer picks it on the Gallery page. The photo below is only
+  // used until the gallery is set up, or if it can't be reached.
   photoOfTheMonth: {
     image: "assets/img/photo-of-the-month.jpg?v=2026-12a",   // change the letters after v= whenever you swap the photo
     imageSmall: "assets/img/photo-of-the-month-small.jpg?v=2026-12a",
@@ -133,7 +146,7 @@ window.BSAS_CONFIG = {
     leadershipSheet: "https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit",  // the "Website: Leadership" Google Sheet (the normal edit link, not the published one)
     linksSheet: "https://docs.google.com/spreadsheets/d/14oCqjqZr3F5k2dtPpG8neqJ4O3dboFkuwD2-xzJ3eOY/edit",       // the "Website: Links" Google Sheet (the normal edit link, not the published one)
     faqSheet: "https://docs.google.com/spreadsheets/d/1nWrR16w4JPU-PeDQ1klXb7j_-5c0lybES4j7ixMW9HY/edit",         // the "Website: FAQ" Google Sheet (the normal edit link, not the published one)
-    photoFolder: ""       // the Photo of the month folder (coming later)
+    photoFolder: ""       // not needed: photo officers get the gallery's Sheet and folder links on the Gallery page
   },
 
   /* ---------------- Live meeting stream (live.html) ----------------

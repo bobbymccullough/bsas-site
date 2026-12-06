@@ -94,6 +94,9 @@
         busy(f, false);
         if (!r.ok) { msg(r.message || "That code didn't work.", "bad"); return; }
         savePass({ token: r.token, expires: r.expires, name: r.name, role: r.role, jobs: r.jobs || [], email: email.toLowerCase() });
+        // Came here from another members page (e.g. Share a photo)? Go back there.
+        var next = new URLSearchParams(location.search).get("next");
+        if (next && /^[\w-]+\.html(#[\w=-]*)?$/.test(next)) { location.href = next; return; }
         loadHub();
       }).catch(function () { busy(f, false); msg("Couldn't reach the sign-in service. Please try again in a minute.", "bad"); });
     });
@@ -106,7 +109,7 @@
     show('<p class="loading">Loading the members area…</p>');
     call({ action: "content", token: pass.token }).then(function (r) {
       if (!r.ok) { signOut(); emailStep(pass.email); msg(r.message || "Please sign in again.", "bad"); return; }
-      pass.role = r.role; pass.name = r.name; savePass(pass);
+      pass.role = r.role; pass.name = r.name; pass.jobs = r.jobs || []; savePass(pass);
       hub(r, pass);
     }).catch(function () {
       show('<p class="stub">Couldn\'t reach the members area just now. Please try again in a minute.</p>');
@@ -120,6 +123,7 @@
       '<div class="cards">' +
       ' <a class="card m-card" href="#loaners"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Telescopes, binoculars and more you can borrow from the club.</p></a>' +
       ' <a class="card m-card" href="#permit"><span class="k">Observe</span><h3>Natchez Trace permit</h3><p class="muted">The club permit for darker spots along the Trace after hours.</p></a>' +
+      ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add your astrophoto to the members\' gallery. It could be the next Photo of the month.</p></a>' +
       (admin ? ' <a class="card m-card" href="admin.html"><span class="k">Manage</span><h3>Site Admin</h3><p class="muted">Manage the website pages you look after: calendar, members, loaners, permit, leadership, links, FAQ and photos.</p></a>' : "") +
       '</div>' + loanersHtml(r.loaners) + permitHtml(r.permit);
     show(html);
