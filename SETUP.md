@@ -255,7 +255,9 @@ within the hour, and clearing it takes the sharing away again. `admin` gets ever
 BSAS Website folder. The table in "Officer jobs" above shows which file goes with which job.
 
 Good to know:
-- Each person needs a Google account for the email in their row (Gmail, or any email registered with Google).
+- Each person needs a Google account for the email in their row. It doesn't have to be Gmail: anyone can make a free
+  Google account with the email they already have at [accounts.google.com/signup](https://accounts.google.com/signup)
+  (choose **Use your existing email**). Ordinary members don't need one; this is only for people with jobs.
   If Google refuses an email, the **Sharing log** tab says so once.
 - It only takes away sharing it added itself. Anyone you shared a file with by hand keeps their access,
   and you (the owner) are never touched.
