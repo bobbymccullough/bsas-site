@@ -154,7 +154,10 @@ change. You can safely edit the description and the status word at the start of 
 
 **Two places to add an event yourself:**
 - **Public event run by another group** (a state park, for example): add it to the club's public calendar. It
-  shows a **NON-BSAS** tag.
+  shows a **NON-BSAS** tag automatically.
+- **Public event BSAS hosts itself** (not on NSN): add it to the public calendar and type `BSAS EVENT` in the title
+  or description. The website hides those words and gives it the **BSAS** tag, "Status by 3 pm" and the BSAS
+  "what to expect / bring" text.
 - **Members-only event** (a private farm, an address you don't want public): add it to the separate **BSAS Member
   Events** calendar. It shows a **MEMBER ONLY** tag, only to signed-in members. Never put a members-only event
   in the public calendar: anyone can read that one.

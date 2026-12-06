@@ -39,7 +39,8 @@ HANDBOOK.md           Plain-language guide for the board and officers: everyday 
   Change their name, time or place on NSN, not in the calendar; the next night's copy would undo it.
   The description and the status word at the start of the title are safe to edit in the calendar.
 - Anything you add by hand to the **public** calendar shows a **NON-BSAS** tag (run by another group, such as a
-  state park) and is never touched by the copy job.
+  state park) and is never touched by the copy job. If BSAS hosts it itself, type `BSAS EVENT` in the title or
+  description (hidden on the site): it then gets the **BSAS** tag, "Status by 3 pm" and the BSAS "what to expect / bring" text.
 - **Members-only events** go in the separate private calendar "BSAS Member Events" (SETUP.md "Member-only events").
   The website shows them, tagged **MEMBER ONLY**, only to signed-in members: the sign-in script reads that calendar
   and hands the events over after sign-in, so their addresses never sit in a public calendar.
