@@ -35,9 +35,17 @@ HANDBOOK.md           Plain-language guide for the board and officers: everyday 
 
 - Put the status at the start of the event title: `ON: `, `WEATHER CHECK: ` or `CANCELLED: `.
   The website turns it into a coloured badge. The nightly NSN copy keeps whatever word you set.
-- Events copied from NSN say "From NSN" in the description and show an NSN tag on the site.
+- Events copied from NSN say "From NSN" in the description and show a **BSAS** tag on the site.
   Change their name, time or place on NSN, not in the calendar; the next night's copy would undo it.
-- Anything you add by hand shows as a club event and is never touched by the copy job.
+  The description and the status word at the start of the title are safe to edit in the calendar.
+- Anything you add by hand shows a **NON-BSAS** tag (run by another group, such as a state park) and is never
+  touched by the copy job. Write "Members only" in its title or description to give it the **MEMBER** tag instead.
+- Hand-added events always get "Status by 3 pm" (they are all weather dependent) and no standard "no registration"
+  line: put who may come and how to sign up in the description.
+- The map comes from the Location field. To pin the exact spot, put coordinates in the Location
+  (`36.1661, -86.7249`) or a line `Map: 36.1661, -86.7249` in the description.
+- The "Sky that night" box is worked out for the event's own location, with a guessed sky darkness. To say it
+  better, write `Bortle 3` (any 1 to 9) in the description.
 
 ## Changing the pages
 

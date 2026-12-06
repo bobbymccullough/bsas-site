@@ -36,7 +36,7 @@ Google files that officers already know how to use:
 | What visitors see | Where it really comes from |
 |---|---|
 | Events, star parties, meetings, and the ON / WEATHER CHECK / CANCELLED badge | The club's Google Calendar |
-| Events listed on NASA Night Sky Network (NSN) | Copied from NSN into the club calendar every night |
+| Events listed on NASA Night Sky Network (NSN), tagged BSAS | Copied from NSN into the club calendar every night |
 | Comets and asteroids in view (Sky this month page) | A second calendar, filled every night from COBS and NASA JPL |
 | Tonight's sky, planets, Moon, ISS passes, eclipses, Jupiter's moons | Worked out by the visitor's own browser. Nobody maintains it. |
 | Officers and directors (About page) | The **Website: Leadership** Google Sheet |
@@ -148,9 +148,17 @@ and click the button on your job's card.
    - `CANCELLED: `
 3. Click **Save**. The website shows a coloured badge. Change the word as often as you need.
 
-**Events that came from NSN** say "From NSN" in their description. Change their name, time or
-place **on Night Sky Network**, not in the calendar, or the next night's copy will undo your change.
-The status word at the start of the title is the one thing you can change in the calendar; the copy keeps it.
+**Events that came from NSN** say "From NSN" in their description and show a **BSAS** tag. Change their
+name, time or place **on Night Sky Network**, not in the calendar, or the next night's copy will undo your
+change. You can safely edit the description and the status word at the start of the title; the copy keeps both.
+
+**Events you add yourself** show a **NON-BSAS** tag (run by another group, such as a state park). To make one
+a **MEMBER** event (BSAS members only), write "Members only" in its title or description. Every event you add
+by hand is treated as weather dependent, so it shows "Status by 3 pm" until you put `ON: ` or `CANCELLED: ` in
+the title. Put who may come, cost and how to sign up in the description.
+For the map, type the full street address in Location (or coordinates like `36.1661, -86.7249`). For the
+"Sky that night" box, you can add a line `Bortle 3` (1 = darkest, 9 = city) to the description if you know
+how dark the site is.
 
 ### Membership (job: `membership`)
 

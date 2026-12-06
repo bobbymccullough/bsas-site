@@ -38,7 +38,7 @@
       (cancelled ? '<p class="cancel-note">This event is cancelled. Please don\'t make the trip.</p>' : "") +
       '<dl class="meta"><dt>When</dt><dd>' + esc(B.longDate(ev.start)) + " · " + esc(B.timeRange(ev)) + "</dd>" +
       "<dt>Where</dt><dd>" + esc(ev.location || "To be announced") + "</dd>" +
-      (ev.kind === "observing" && !ev.membersOnly ? "<dt>Cost</dt><dd>Free, all ages, no registration</dd>" : "") +
+      (ev.kind === "observing" && !ev.membersOnly && ev.source === "BSAS" ? "<dt>Cost</dt><dd>Free, all ages, no registration</dd>" : "") +
       (ev.online ? "<dt>Online</dt><dd>Also on Zoom; link in the event details</dd>" : "") +
       (ev.kind === "meeting" && B.streamOn && !cancelled ? '<dt>Watch</dt><dd>Streamed live on YouTube, <a href="live.html">right here on our website</a></dd>' : "") +
       "</dl>" +
