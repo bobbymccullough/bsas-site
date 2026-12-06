@@ -131,7 +131,7 @@
     return {
       id: id, title: title, status: status, description: cleanDesc, location: raw.location || "",
       start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : memberOnly ? "MEMBER ONLY" : "NON-BSAS",
-      kind: kind, weatherDependent: kind === "observing" || kind === "outreach" || !fromNSN, membersOnly: membersOnly && !memberOnly,
+      kind: kind, weatherDependent: memberOnly || (fromNSN && (kind === "observing" || kind === "outreach")), membersOnly: membersOnly && !memberOnly,
       online: /zoom/i.test(cleanDesc)
     };
   };
@@ -278,6 +278,7 @@
     if (ev.status === "ON") return '<span class="status go">' + (long ? "ON · from the club calendar" : "ON") + "</span>";
     if (ev.status === "WEATHER CHECK") return '<span class="status watch">WEATHER CHECK' + (long ? " · decision by 3 pm" : "") + "</span>";
     if (ev.status === "CANCELLED") return '<span class="status off">CANCELLED</span>';
+    if (ev.source === "NON-BSAS" && long) return '<span class="status pending">Hosted by another group. Check with the organizer for details.</span>';
     if (ev.weatherDependent) return '<span class="status pending">' + (long ? "Status posted by 3 pm on the day" : "Status by 3 pm") + "</span>";
     return "";
   };

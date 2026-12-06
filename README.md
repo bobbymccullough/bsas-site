@@ -43,8 +43,9 @@ HANDBOOK.md           Plain-language guide for the board and officers: everyday 
 - **Members-only events** go in the separate private calendar "BSAS Member Events" (SETUP.md "Member-only events").
   The website shows them, tagged **MEMBER ONLY**, only to signed-in members: the sign-in script reads that calendar
   and hands the events over after sign-in, so their addresses never sit in a public calendar.
-- Hand-added events always get "Status by 3 pm" (they are all weather dependent) and no standard "no registration"
-  line: put who may come and how to sign up in the description.
+- MEMBER ONLY events show "Status by 3 pm" (weather dependent). NON-BSAS events show "Hosted by another group.
+  Check with the organizer for details." and none of the BSAS "what to expect / bring" text, unless an officer puts
+  `ON: ` or `CANCELLED: ` in the title. Put who may come and how to sign up in the description.
 - The map comes from the Location field. To pin the exact spot, put coordinates in the Location
   (`36.1661, -86.7249`) or a line `Map: 36.1661, -86.7249` in the description.
 - The "Sky that night" box is worked out for the event's own location, with a guessed sky darkness. To say it
