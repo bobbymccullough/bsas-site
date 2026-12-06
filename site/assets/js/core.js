@@ -103,8 +103,11 @@
     var fromNSN = /\bfrom nsn\b|\bnsn event\b|nightsky\.jpl\.nasa\.gov/i.test(desc);
     // A "NON-BSAS" label typed into an event is for the website only: hide it
 
+    // "NO STATUS" (a label for the website only) = BSAS can't say if it's on, so no "Status by 3 pm"
+    var noStatus = /\bno[- ]status\b/i.test(desc + " " + title);
+    title = title.replace(/\s*\bno[- ]status\b\s*[:\-–—|]?\s*/i, " ").trim() || title;
     title = title.replace(/\s*\bnon[- ]?bsas\b\s*[:\-–—|]?\s*/i, " ").trim() || title;
-    var cleanDesc = desc.replace(/\bnon[- ]?bsas\b[ \t]*[.:;,-]?/gi, "").split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); })
+    var cleanDesc = desc.replace(/\b(?:non[- ]?bsas|no[- ]status)\b[ \t]*[.:;,-]?/gi, "").split("\n").filter(function (l) { return !/^\s*from nsn\s*$/i.test(l); })
       .map(function (l) { return l.replace(/[ \t]+$/, ""); }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 
     var allDay = !!(raw.start && raw.start.date && !raw.start.dateTime);
@@ -131,7 +134,7 @@
     return {
       id: id, title: title, status: status, description: cleanDesc, location: raw.location || "",
       start: start, end: end, allDay: allDay, source: fromNSN ? "BSAS" : memberOnly ? "MEMBER ONLY" : "NON-BSAS",
-      kind: kind, weatherDependent: kind === "observing" || kind === "outreach" || !fromNSN, membersOnly: membersOnly && !memberOnly,
+      kind: kind, weatherDependent: fromNSN ? (kind === "observing" || kind === "outreach") : !noStatus, noStatus: noStatus, membersOnly: membersOnly && !memberOnly,
       online: /zoom/i.test(cleanDesc)
     };
   };
@@ -278,6 +281,7 @@
     if (ev.status === "ON") return '<span class="status go">' + (long ? "ON · from the club calendar" : "ON") + "</span>";
     if (ev.status === "WEATHER CHECK") return '<span class="status watch">WEATHER CHECK' + (long ? " · decision by 3 pm" : "") + "</span>";
     if (ev.status === "CANCELLED") return '<span class="status off">CANCELLED</span>';
+    if (ev.noStatus && ev.source === "NON-BSAS" && long) return '<span class="status pending">Hosted by another group. Check with the organizer for details.</span>';
     if (ev.weatherDependent) return '<span class="status pending">' + (long ? "Status posted by 3 pm on the day" : "Status by 3 pm") + "</span>";
     return "";
   };

@@ -159,9 +159,11 @@ change. You can safely edit the description and the status word at the start of 
   Events** calendar. It shows a **MEMBER ONLY** tag, only to signed-in members. Never put a members-only event
   in the public calendar: anyone can read that one.
 
-Every event you add
-by hand is treated as weather dependent, so it shows "Status by 3 pm" until you put `ON: ` or `CANCELLED: ` in
-the title. Put who may come, cost and how to sign up in the description.
+**Status:** every event you add shows "Status by 3 pm" until you put `ON: ` or `CANCELLED: ` in the title.
+If the club can't know the status (another group runs it and BSAS provides nothing), type `NO STATUS` anywhere in
+the description. The website then leaves the status line and the BSAS "what to expect / bring" text off, hides
+those words, and for a NON-BSAS event says "Hosted by another group. Check with the organizer for details."
+Put who may come, cost and how to sign up in the description of every event you add.
 For the map, type the full street address in Location (or coordinates like `36.1661, -86.7249`). For the
 "Sky that night" box, you can add a line `Bortle 3` (1 = darkest, 9 = city) to the description if you know
 how dark the site is.
