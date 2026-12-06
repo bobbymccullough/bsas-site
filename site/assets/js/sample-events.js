@@ -42,7 +42,7 @@ window.BSAS_SAMPLE_EVENTS = [
     id: "members-dark-sky-night-2027-01-23",
     summary: "WEATHER CHECK: Members' dark-sky night",
     location: "Club dark-sky site (members get directions by email)",
-    description: "Members only. Status set in the calendar by 3 pm on the day.",
+    description: "Members only. Status set in the calendar a few hours before the start.",
     start: { dateTime: "2027-01-23T18:00:00-06:00" },
     end:   { dateTime: "2027-01-23T23:00:00-06:00" }
   },

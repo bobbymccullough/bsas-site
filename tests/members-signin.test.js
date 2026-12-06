@@ -196,4 +196,13 @@ assert.strictEqual(t2.call({ action: "dance" }).error, "bad-request");
   assert.deepStrictEqual(t5.call({ action: "events", token: v5.token }), { ok: true, items: [] });
 }
 
+// Public status-deadline setting: anyone may read it, no sign-in; default 3 hours.
+{
+  const base = { "Members": [["Email", "Name", "Role"], ["a@example.com", "A", ""]], "Loaner equipment": [["Item"], ["x"]] };
+  assert.deepStrictEqual(setup(Object.assign({ "Settings": [["Setting", "Value"]] }, base)).call({ action: "settings" }), { ok: true, statusHours: 3 });
+  assert.strictEqual(setup(Object.assign({ "Settings": [["Setting", "Value"], ["Status hours before start", "4"]] }, base)).call({ action: "settings" }).statusHours, 4);
+  assert.strictEqual(setup(Object.assign({ "Settings": [["Setting", "Value"], ["Status hours before start", "2.5 hours"]] }, base)).call({ action: "settings" }).statusHours, 2.5);
+  assert.strictEqual(setup(Object.assign({ "Settings": [["Setting", "Value"], ["Status hours before start", "banana"]] }, base)).call({ action: "settings" }).statusHours, 3);
+}
+
 console.log("members sign-in: all checks passed");

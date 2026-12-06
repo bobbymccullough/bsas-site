@@ -213,7 +213,10 @@ members only. They show up on the Events page, the homepage and search with a **
 
 - **Public events from other groups:** add them to the club's public calendar. They show a **NON-BSAS** tag automatically.
 - **A public event BSAS hosts itself** (not copied from NSN): add it to the public calendar and type `BSAS EVENT` in the
-  title or description. It gets the **BSAS** tag, "Status by 3 pm" and the BSAS "what to expect / bring" text; the words are hidden.
+  title or description. It gets the **BSAS** tag, "Status by" time (see below) and the BSAS "what to expect / bring" text; the words are hidden.
+- **Status deadline:** the "Status by" time is each event's start minus the hours in the Members Sheet's **Settings** tab.
+  Add a row with **Status hours before start** in column A and a number (for example `3`) in column B. Blank or missing means 3.
+  This needs the latest `members-signin.gs` pasted into Apps Script and a new deployment version (Deploy > Manage deployments > New version).
 - **Members-only events:** add them to **BSAS Member Events**. Never put them in the public calendar.
 - Events already in the public calendar stay public. To make one members-only, copy it into **BSAS Member Events** and delete the public one.
 - **Moving to the club account:** make the same calendar there, and paste its ID into the **Member calendar** row.
