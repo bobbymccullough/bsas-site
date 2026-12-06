@@ -7,7 +7,6 @@
 
   var CATS = [["all", "All"], ["moon", "Moon and planets"], ["meteors", "Meteor showers"], ["eclipses", "Eclipses and transits"],
     ["occultations", "Occultations"], ["jupiter", "Jupiter"]];
-  var TAGS = { moon: "SKY", meteors: "METEORS", eclipses: "ECLIPSE", occultations: "OCCULTATION", jupiter: "JUPITER", notes: "CLUB NOTE" };
 
   function catOf(e) {
     if (e.cat) return e.cat;
@@ -28,7 +27,7 @@
     var label = B.monthShort(e.date) + " " + (e.span || B.dayNum(e.date));
     var when = e.fromFeed && !e.allDay ? B.time(e.date) + " · " : "";
     return '<li data-cat="' + c + '" class="' + (k < todayKey ? "past" : k === todayKey ? "today" : "") + '"><span class="d">' + esc(label) + "</span><div>" +
-      '<span class="t">' + esc(e.title) + '</span><span class="tag-sky">' + (/transit of/i.test(e.title) ? "TRANSIT" : TAGS[c]) + "</span>" +
+      '<span class="t">' + esc(e.title) + '</span><span class="tag-sky">' + esc(S.tagFor(e)) + "</span>" + S.gearHTML(e.gear, e.gearNote) +
       "<small>" + esc(when + (e.note || "")) + "</small></div></li>";
   }
 
@@ -64,8 +63,8 @@
     box.innerHTML = '<ul class="inview">' + v.objects.map(function (o) {
       var d = S.describeObject(o, v.date);
       var trend = o.trend === "bright" ? ", getting brighter" : o.trend === "fade" ? ", fading" : "";
-      return "<li><b>" + esc(o.name) + '</b> <span class="tag-sky">' + (o.kind === "comet" ? "COMET" : "ASTEROID") + "</span>" +
-        '<span class="small">Magnitude ' + esc(o.mag.toFixed(1)) + esc(trend) + " · " + esc(d.gear) + " · in " + esc(d.con) + ", " + esc(d.where) + "</span></li>";
+      return "<li><b>" + esc(o.name) + '</b> <span class="tag-sky">' + (o.kind === "comet" ? "COMET" : "ASTEROID") + "</span>" + S.gearHTML(d.gear, d.gearNote) +
+        '<span class="small">Magnitude ' + esc(o.mag.toFixed(1)) + esc(trend) + " · in " + esc(d.con) + ", " + esc(d.where) + "</span></li>";
     }).join("") + "</ul>";
   }
 
@@ -119,8 +118,8 @@
         $("jup-body").innerHTML = jupiterHTML(j, mStart);
         $("jup-grs").textContent = Math.round(S.grsLongitude(mStart)) + "°";
         j.doubleShadows.forEach(function (d) {
-          events.push({ date: d.from, title: "Two moon shadows on Jupiter", cat: "jupiter",
-            note: d.moons.join(" and ") + " cast shadows on Jupiter at the same time, " + B.time(d.from) + " to " + B.time(d.to) + ". Needs a telescope." });
+          events.push({ date: d.from, title: "Two moon shadows on Jupiter", cat: "jupiter", gear: "scope",
+            note: d.moons.join(" and ") + " cast shadows on Jupiter at the same time, " + B.time(d.from) + " to " + B.time(d.to) + "." });
         });
         if (j.doubleShadows.length) { events.sort(function (a, b) { return a.date - b.date; }); drawList(events, todayKey, filter); }
       } catch (e) { console.error(e); $("jup-body").innerHTML = '<p class="muted">Jupiter\'s moons could not be worked out in this browser.</p>'; }

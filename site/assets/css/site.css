@@ -260,7 +260,6 @@ dl.meta dd{margin:0;color:#fff}
 .proto .k{font-size:11px}
 @media print{.proto,.site-head,.menu-btn{display:none}}
 
-.tsky .gear{color:#e2c37a}
 
 /* ---------- Content pages ---------- */
 .paypal-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 8px;padding:16px 18px;background:#0e1222;border:1px solid var(--line2);border-radius:12px}
@@ -426,3 +425,22 @@ a.m-card:hover,a.m-card:focus{border-color:var(--gold)}
 @media (max-width:520px){.sp-preview{grid-template-columns:1fr}.lb-row{grid-template-columns:1fr 1fr}.lb-row .lb-text{grid-column:1/-1;grid-row:1}}
 .share-form{max-width:640px}
 .share-form input[type=file]{padding:8px}
+
+/* What you need to see it: naked eye / binoculars / telescope icons, with one shared balloon */
+.gear-icons{display:inline-flex;gap:3px;align-items:center;vertical-align:middle;margin-left:8px;padding:3px 5px;min-height:28px;
+  background:none;border:1px solid #3a3360;border-radius:6px;color:var(--gold);cursor:help;font:inherit;line-height:1}
+.gear-icons:hover,.gear-icons[aria-expanded="true"]{background:#24163f;border-color:var(--gold)}
+.gear-icons svg{display:block}
+.gear-extra{font-size:13px;color:var(--muted2);margin-left:5px;vertical-align:middle}
+.tsky .planet .gear-icons{margin-left:2px}
+.gear-tip{position:absolute;z-index:60;width:290px;max-width:calc(100vw - 16px);background:#14172a;border:1px solid var(--gold);border-radius:10px;
+  padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.55);font-size:14px;line-height:1.35;color:var(--muted)}
+.gear-tip[hidden]{display:none}
+.gear-tip .gt-h{display:block;color:#fff;font-size:14px;margin-bottom:6px}
+.gear-tip .gt-row{display:flex;gap:9px;align-items:flex-start;padding:4px 6px;border-radius:6px;color:var(--muted2)}
+.gear-tip .gt-row svg{flex:none;margin-top:1px;color:#8d86b8}
+.gear-tip .gt-row b{color:#ddd;font-weight:600}
+.gear-tip .gt-row.on{background:#24163f;color:var(--muted)}
+.gear-tip .gt-row.on svg{color:var(--gold)}
+.gear-tip .gt-row.on b{color:#fff}
+.gear-tip .gt-foot{margin-top:6px;font-size:12px;color:var(--dim)}

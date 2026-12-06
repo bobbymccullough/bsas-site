@@ -19,6 +19,94 @@
   }
   S.horiz = horiz;
 
+  /* ---------- What you need to see it: three small icons ----------
+     gear is "eye", "bino", "scope", or two of them ("bino scope" = either works).
+     Hover (computer) or tap (phone) any icon for a balloon that explains all three. */
+  var GEAR = {
+    eye: { name: "Naked eye", tip: "Just your eyes, no equipment needed.",
+      svg: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' },
+    bino: { name: "Binoculars", tip: "Ordinary binoculars (7x50 or 10x50) show it well.",
+      svg: '<circle cx="6.5" cy="15" r="4"/><circle cx="17.5" cy="15" r="4"/><path d="M9 11.5 8 5h-3L3.2 12M15 11.5 16 5h3l1.8 7M10.5 15h3M9.5 7.5h5"/>' },
+    scope: { name: "Telescope", tip: "Needs a telescope; a small one is enough.",
+      svg: '<path d="M3 11.5 17 6l1.6 4L4.6 15.5z"/><path d="M18.6 5.2l2.6-1 1.6 4-2.6 1M11 13.5 7 21M11 13.5l4 7.5M11 13.5V21"/>' }
+  };
+  function gearSVG(k) {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GEAR[k].svg + "</svg>";
+  }
+  S.gearHTML = function (gear, extra) {
+    var keys = String(gear || "").split(/\s+/).filter(function (k) { return GEAR[k]; });
+    if (!keys.length) return "";
+    var words = keys.map(function (k) { return GEAR[k].name.toLowerCase(); }).join(" or ") + (extra ? ", " + extra : "");
+    return '<button type="button" class="gear-icons" data-gear="' + keys.join(" ") + '" aria-label="See it with: ' + B.esc(words) + '. What the icons mean"' + ">" +
+      keys.map(gearSVG).join("") + "</button>" + (extra ? '<span class="gear-extra">' + B.esc(extra) + "</span>" : "");
+  };
+
+  // One shared balloon for the whole page.
+  (function () {
+    var tip = null, owner = null, shownAt = 0, lastPointer = "mouse", hideTimer = null;
+    function build() {
+      tip = document.createElement("div");
+      tip.className = "gear-tip"; tip.id = "gear-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+      document.body.appendChild(tip);
+      tip.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+      tip.addEventListener("mouseleave", function () { if (lastPointer === "mouse") hide(); });
+    }
+    function show(btn) {
+      if (!tip) build();
+      clearTimeout(hideTimer);
+      var on = (btn.getAttribute("data-gear") || "").split(" ");
+      tip.innerHTML = '<b class="gt-h">What you need to see it</b>' + ["eye", "bino", "scope"].map(function (k) {
+        return '<div class="gt-row' + (on.indexOf(k) >= 0 ? " on" : "") + '">' + gearSVG(k) + "<span><b>" + GEAR[k].name + "</b> " + GEAR[k].tip + "</span></div>";
+      }).join("") + '<div class="gt-foot">Highlighted: what this one needs. Two icons mean either works.</div>';
+      tip.hidden = false;
+      owner = btn; shownAt = Date.now();
+      btn.setAttribute("aria-describedby", "gear-tip"); btn.setAttribute("aria-expanded", "true");
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
+      var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, vw - w - 8));
+      var below = r.bottom + 8 + h < window.innerHeight || r.top - h - 8 < 0;
+      tip.style.left = (left + window.scrollX) + "px";
+      tip.style.top = ((below ? r.bottom + 8 : r.top - h - 8) + window.scrollY) + "px";
+    }
+    function hide() {
+      if (!tip || tip.hidden) return;
+      tip.hidden = true;
+      if (owner) { owner.removeAttribute("aria-describedby"); owner.setAttribute("aria-expanded", "false"); }
+      owner = null;
+    }
+    function gearBtn(e) { return e.target && e.target.closest ? e.target.closest(".gear-icons") : null; }
+    document.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; if (!gearBtn(e) && !(tip && tip.contains(e.target))) hide(); }, true);
+    document.addEventListener("mouseover", function (e) { var b = gearBtn(e); if (b && lastPointer === "mouse") show(b); });
+    document.addEventListener("mouseout", function (e) {
+      var b = gearBtn(e); if (!b || lastPointer !== "mouse") return;
+      if (e.relatedTarget && (b.contains(e.relatedTarget) || (tip && tip.contains(e.relatedTarget)))) return;
+      hideTimer = setTimeout(hide, 150);
+    });
+    document.addEventListener("click", function (e) {
+      var b = gearBtn(e); if (!b) return;
+      e.preventDefault();
+      // A tap toggles; a click with the mouse just keeps it open.
+      if (owner === b && lastPointer !== "mouse" && Date.now() - shownAt > 300) hide(); else show(b);
+    });
+    document.addEventListener("focusin", function (e) { var b = gearBtn(e); if (b) show(b); });
+    document.addEventListener("focusout", function (e) { if (gearBtn(e) && lastPointer === "mouse") hide(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+    window.addEventListener("resize", hide);
+  })();
+
+  /* ---------- Label for a sky event: what it's about ----------
+     MOON, MARS, METEORS, ECLIPSE...; general events like a solstice stay SKY. */
+  S.tagFor = function (e) {
+    if (e.tag) return e.tag;
+    if (/transit of/i.test(e.title)) return "TRANSIT";
+    if (/eclipse/i.test(e.title)) return "ECLIPSE";
+    if (/meteor/i.test(e.title)) return "METEORS";
+    if (e.cat === "occultations") return "OCCULTATION";
+    if (e.cat === "jupiter") return "JUPITER";
+    if (e.fromFeed) return "CLUB NOTE";
+    if (e.obj) return e.obj.toUpperCase();
+    return "SKY";
+  };
+
   function moonPhaseName(deg) {
     if (deg < 6 || deg > 354) return "New moon";
     if (deg < 84) return "Waxing crescent";
@@ -176,10 +264,10 @@
     for (var i = 0; i < 8 && q.time.date < mEnd; i++) {
       var d = q.time.date;
       if (inMonth(d)) {
-        if (q.quarter === 0) add(d, "New moon", "Darkest skies of the month");
-        if (q.quarter === 2) add(d, "Full moon", "Rises around sunset");
-        if (q.quarter === 1) add(d, "First quarter moon", "Best night for craters along the terminator", { minor: true });
-        if (q.quarter === 3) add(d, "Last quarter moon", "Rises around midnight", { minor: true });
+        if (q.quarter === 0) add(d, "New moon", "Darkest skies of the month", { obj: "Moon" });
+        if (q.quarter === 2) add(d, "Full moon", "Rises around sunset", { obj: "Moon", gear: "eye" });
+        if (q.quarter === 1) add(d, "First quarter moon", "Best night for craters along the terminator", { minor: true, obj: "Moon", gear: "bino" });
+        if (q.quarter === 3) add(d, "Last quarter moon", "Rises around midnight", { minor: true, obj: "Moon", gear: "eye" });
       }
       q = A.NextMoonQuarter(q);
     }
@@ -196,12 +284,12 @@
     if (le && inMonth(le.peak.date)) {
       var up = horiz("Moon", le.peak.date).altitude > 0;
       add(le.peak.date, le.kind.charAt(0).toUpperCase() + le.kind.slice(1) + " lunar eclipse",
-        up ? "Visible from Nashville; peak " + B.time(le.peak.date) : "Not visible from Nashville");
+        up ? "Visible from Nashville; peak " + B.time(le.peak.date) : "Not visible from Nashville", { obj: "Moon", gear: up ? "eye" : "" });
     }
     var se = A.SearchLocalSolarEclipse(new Date(mStart.getTime() - 864e5), obs);
     if (se && inMonth(se.peak.time.date)) {
       add(se.peak.time.date, se.kind.charAt(0).toUpperCase() + se.kind.slice(1) + " solar eclipse",
-        "Seen from Nashville; peak " + B.time(se.peak.time.date) + ". Never look at the sun without a proper solar filter");
+        "Seen from Nashville; peak " + B.time(se.peak.time.date) + ". Never look at the sun without a proper solar filter", { obj: "Sun", gear: "eye", gearNote: "eclipse glasses" });
     }
     // Transits of Mercury and Venus across the sun (rare: next Mercury one is 2032)
     ["Mercury", "Venus"].forEach(function (body) {
@@ -209,19 +297,20 @@
       if (tr && inMonth(tr.peak.date)) {
         var seen = [tr.start.date, tr.peak.date, tr.finish.date].some(function (x) { return horiz("Sun", x).altitude > 0; });
         add(tr.peak.date, "Transit of " + body + " across the sun",
-          seen ? "Visible from Nashville with a properly filtered telescope; " + B.time(tr.start.date) + " to " + B.time(tr.finish.date) +
-            ". Never look at the sun without a proper solar filter" : "Not visible from Nashville (the sun is down)", { kind: "transit" });
+          seen ? "Visible from Nashville, " + B.time(tr.start.date) + " to " + B.time(tr.finish.date) +
+            ". Never look at the sun without a proper solar filter" : "Not visible from Nashville (the sun is down)",
+          { kind: "transit", obj: body, gear: seen ? "scope" : "", gearNote: seen ? "solar filter" : "" });
       }
     });
     // Planet oppositions and greatest elongations
     ["Mars", "Jupiter", "Saturn"].forEach(function (body) {
       var r = A.SearchRelativeLongitude(body, 0, mStart);
-      if (r && inMonth(r.date)) add(r.date, body + " at opposition", "Biggest and brightest of the year; up all night");
+      if (r && inMonth(r.date)) add(r.date, body + " at opposition", "Biggest and brightest of the year; up all night", { obj: body, gear: "eye" });
     });
     ["Mercury", "Venus"].forEach(function (body) {
       var e = A.SearchMaxElongation(body, new Date(mStart.getTime() - 864e5));
       if (e && inMonth(e.time.date)) add(e.time.date, body + " at greatest " + (e.visibility === "evening" ? "evening" : "morning") + " elongation",
-        "Easiest to see, low in the " + (e.visibility === "evening" ? "west after sunset" : "east before sunrise"));
+        "Easiest to see, low in the " + (e.visibility === "evening" ? "west after sunset" : "east before sunrise"), { obj: body, gear: "eye" });
     });
     // Moon near bright planets (checked each evening at 7 pm)
     for (var day = 1; day <= 31; day++) {
@@ -233,7 +322,7 @@
         if (sep < 4) {
           var already = out.some(function (e) { return e.pair === body && Math.abs(e.date - eve) < 2.5 * 864e5; });
           var hz = horiz(body, eve);
-          if (!already) add(eve, "Moon near " + body, (hz.altitude > 5 ? "Look " + dir(hz.azimuth) + " in the evening" : "Best seen later in the night"), { pair: body, minor: true });
+          if (!already) add(eve, "Moon near " + body, (hz.altitude > 5 ? "Look " + dir(hz.azimuth) + " in the evening" : "Best seen later in the night"), { pair: body, minor: true, obj: "Moon", gear: "eye" });
         }
       });
     }
@@ -243,7 +332,7 @@
       var peakNight = B.zonedToDate(p.y, sh.m, sh.d, 23, 0);
       var lit = A.Illumination("Moon", peakNight).phase_fraction;
       var mnote = lit < 0.3 ? "little moonlight" : lit > 0.7 ? "bright moon washes out fainter meteors" : "moon " + Math.round(lit * 100) + "% lit";
-      add(B.zonedToDate(p.y, sh.m, sh.d, 12, 0), sh.name, sh.note + "; " + mnote, { span: sh.span });
+      add(B.zonedToDate(p.y, sh.m, sh.d, 12, 0), sh.name, sh.note + "; " + mnote, { span: sh.span, gear: "eye" });
     });
 
     out.sort(function (a, b) { return a.date - b.date; });
@@ -292,10 +381,9 @@
     return Math.acos(Math.max(-1, Math.min(1, c))) / r;
   }
   function gear(o) {
-    if (o[5] <= 4.5) return "Naked eye";
-    if (o[5] <= 7 || (o[2] === "open" && o[5] <= 7.5)) return "Binoculars";
-    if (o[2] === "galaxy" && o[5] > 9) return "Small scope, dark site";
-    return "Small scope";
+    if (o[5] <= 4.5) return "eye";
+    if (o[5] <= 7 || (o[2] === "open" && o[5] <= 7.5)) return "bino";
+    return "scope";
   }
   // Best targets about an hour after full dark. `night` comes from S.night().
   S.deepSky = function (night, count) {
@@ -316,7 +404,7 @@
         if (sep(o[3], o[4], meq.ra * 15, meq.dec) < 25) eff += 2;
       }
       if (h.altitude < 35) eff += (35 - h.altitude) / 8;
-      scored.push({ id: o[0], name: o[1], con: A.Constellation(o[3] / 15, o[4]).name, type: o[2], label: DSO_LABEL[o[2]], mag: o[5], gear: gear(o),
+      scored.push({ id: o[0], name: o[1], con: A.Constellation(o[3] / 15, o[4]).name, type: o[2], label: DSO_LABEL[o[2]], mag: o[5], gear: gear(o), gearNote: o[2] === "galaxy" && o[5] > 9 ? "dark site" : "",
         alt: h.altitude, az: h.azimuth, where: (h.altitude > 60 ? "high " : h.altitude < 35 ? "low " : "") + "in the " + dir(h.azimuth), score: eff });
     });
     scored.sort(function (a, b) { return a.score - b.score; });
@@ -334,7 +422,7 @@
     if (!res.picks.length) return "Nothing well placed tonight";
     return res.picks.map(function (p) {
       return '<span class="planet"><b>' + esc(p.id) + (p.name ? " · " + esc(p.name) : "") + "</b> " + esc(p.label) + " in " + esc(p.con) +
-        ' · <span class="gear">' + esc(p.gear.toLowerCase()) + "</span> · " + esc(p.where) + "</span>";
+        " " + S.gearHTML(p.gear, p.gearNote) + " · " + esc(p.where) + "</span>";
     }).join("") + (res.brightMoon ? '<span class="small" style="color:#8d86b8">Bright moon tonight, so clusters lead the list.</span>' : "");
   };
 
