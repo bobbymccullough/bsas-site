@@ -89,8 +89,8 @@ section{scroll-margin-top:80px}
 .status.pending{background:rgba(150,160,200,.12);color:#b9c0d8;font-weight:600}
 .tag-bsas,.tag-member,.tag-nonbsas,.tag-sky,.tag-kind{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;padding:2px 7px;border-radius:5px;vertical-align:middle;margin-left:8px;white-space:nowrap}
 .tag-bsas{background:#13254a;color:#9ec2ff;border:1px solid #2c4b86}
-.tag-nonbsas{background:#0f2a24;color:#8fe0c0;border:1px solid #2a6a58}
-.tag-member{background:#2a2412;color:var(--gold);border:1px solid #5a4a20}
+.tag-nonbsas{background:#33200c;color:#ffb866;border:1px solid #9a6420}
+.tag-member{background:#3a1120;color:#ff9fb4;border:1px solid #b03a5c}
 .tag-sky{background:#24163f;color:var(--sky);border:1px solid #4a2f7a}
 .tag-kind{margin-left:0;color:#b9c0d8;border:1px solid var(--line2);font-family:var(--body);font-size:13px;letter-spacing:0}
 
@@ -123,7 +123,6 @@ a.tile:hover{border-color:#3b4370;color:#cdd3e8}
 .next-card h1{font-size:clamp(28px,3.6vw,40px);margin:10px 0 14px}
 .next-card .badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
 .next-card .badges .tag-bsas,.next-card .badges .tag-nonbsas,.next-card .badges .tag-member{margin-left:0}
-.tag-member{margin-left:0}
 .cancel-note{color:var(--off);font-weight:600;margin:10px 0 0}
 dl.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0 20px;font-size:17px}
 dl.meta dt{color:var(--muted2)}
