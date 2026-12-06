@@ -12,7 +12,7 @@ ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
 NAV = [("events.html","Events"),"SKY",("gallery.html","Gallery"),("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
-       ("volunteer.html","Volunteer"),("outreach.html","Request a talk"),("members.html","Members"),("contact.html","Contact")]
+       ("volunteer.html","Volunteer"),("outreach.html","Request an event"),("members.html","Members"),("contact.html","Contact")]
 # "The Sky" menu item opens a small chooser with these three pages.
 SKY_MENU = [("index.html#tonight","Tonight's sky","What's up from Nashville tonight"),
             ("sky.html","Sky this month","Moon phases, planets, meteor showers and more"),
@@ -73,7 +73,7 @@ FOOT = f'''</main>
       <a class="btn btn-gold" data-paypal-donate href="donate.html">Donate to BSAS</a>
     </div>
     <div><span class="k">Visit and join</span>
-      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="outreach.html">Request a star party or talk</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="links.html">Astronomy links</a></li><li><a href="gallery.html">Members' photo gallery</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="foot-links"><li><a href="about.html">About BSAS</a></li><li><a href="events.html">Events calendar</a></li><li><a href="live.html">Watch meetings live</a></li><li><a href="faq.html">FAQ for newcomers</a></li><li><a href="join.html">Join BSAS</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="outreach.html">Request an event</a></li><li><a href="clearsky.html">Clear Sky Chart</a></li><li><a href="links.html">Astronomy links</a></li><li><a href="gallery.html">Members' photo gallery</a></li><li><a href="loaners.html">Loaner equipment</a></li><li><a href="members.html">Members sign-in</a></li><li><a href="hatch.html">90th anniversary poster</a></li><li><a href="contact.html">Contact</a></li></ul>
     </div>
   </div>
   <div class="foot-base"><span>info@bsasnashville.com · P.O. Box 150713, Nashville, TN 37215-0713</span><span>&copy; <span id="year">2026</span> Barnard-Seyfert Astronomical Society{STAMP}</span></div>
@@ -247,7 +247,7 @@ page("volunteer.html","Volunteer · BSAS","volunteer.html",vol)
 
 
 # ---------------- Outreach request (public form; the script saves it to a Sheet and emails the outreach officer) ----------------
-outreach = pagehead("Outreach","Request a star party or talk","Schools, scouts, libraries, churches, neighborhoods and clubs: tell us what you have in mind and a BSAS member will get back to you. Our outreach is free and run by volunteers.") + '''<div class="content"><div class="wrap"><div class="prose">
+outreach = pagehead("Outreach","Request an event","Schools, scouts, libraries, churches, neighborhoods and clubs: tell us what you have in mind and a BSAS member will get back to you. Our outreach is free and run by volunteers.") + '''<div class="content"><div class="wrap"><div class="prose">
 <div id="outreach-app">
 <form id="outreach-form" class="offer-form" novalidate>
   <div class="row2">
@@ -285,7 +285,7 @@ outreach = pagehead("Outreach","Request a star party or talk","Schools, scouts, 
 </div></div></div>
 <noscript><div class="wrap"><p class="stub">The form needs JavaScript. Please <a href="mailto:info@bsasnashville.com">email us</a> instead.</p></div></noscript>
 '''
-page("outreach.html","Request a star party or talk · BSAS","outreach.html",outreach,scripts=["assets/js/outreach.js"])
+page("outreach.html","Request an event · BSAS","outreach.html",outreach,scripts=["assets/js/outreach.js"])
 
 # ---------------- Loaners (public description; the list and requests are behind members sign-in) ----------------
 loan = pagehead("For members","Loaner equipment","Try a telescope at home before you buy one. BSAS members can borrow club telescopes, binoculars and other gear.") + '''<div class="content"><div class="wrap"><div class="prose">
@@ -396,7 +396,7 @@ contact = pagehead("Contact","Get in touch","Questions about star parties, joini
  <div class="card"><h3>Membership</h3><p><a href="mailto:membership@bsasnashville.com">membership@bsasnashville.com</a></p><p class="muted" style="margin:0">Joining, renewing, and member benefits.</p></div>
  <div class="card"><h3>Website</h3><p><a href="mailto:webmaster@bsasnashville.com">webmaster@bsasnashville.com</a></p><p class="muted" style="margin:0">Spotted a problem on this site? Let us know.</p></div>
  <div class="card"><h3>Mail</h3><p style="margin:0">Barnard-Seyfert Astronomical Society<br>P.O. Box 150713<br>Nashville, TN 37215-0713</p></div>
- <div class="card"><h3>Star party or talk</h3><p class="muted" style="margin:0 0 8px">Schools, scouts, libraries and clubs: ask us to bring telescopes or a talk.</p><p style="margin:0"><a href="outreach.html">Request a star party or talk</a></p></div>
+ <div class="card"><h3>Request an event</h3><p class="muted" style="margin:0 0 8px">Schools, scouts, libraries and clubs: ask us to bring telescopes or give a talk.</p><p style="margin:0"><a href="outreach.html">Request an event</a></p></div>
  <div class="card"><h3>Meet us</h3><p class="muted" style="margin:0">The easiest way to meet the club is a monthly meeting or public star party. See the <a href="events.html">events page</a>.</p></div>
 </div></div></div>
 '''
@@ -610,7 +610,7 @@ admin = pagehead("Site Admin","Manage the website","Where you manage certain web
  <div class="card" data-job="leadership"><span class="k">Leadership</span><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title. The "Message" tab holds the message from the leadership (page linked from About): add a row with Date, From, Heading and Message, and the newest one shows first.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
  <div class="card" data-job="links"><span class="k">Links</span><h3>Astronomy links page</h3><p>The public Links page. One row per link: Category, Name, Link, Description. New categories appear on their own; leave Link blank to hide a row.</p><p><a data-admin="linksSheet" href="#">Links Sheet</a></p></div>
  <div class="card" data-job="faq"><span class="k">FAQ</span><h3>Questions newcomers ask</h3><p>The FAQ page. One row per question: Group, Question, Short answer, Full answer. Plain text; <b>[words](events.html)</b> makes a link.</p><p><a data-admin="faqSheet" href="#">FAQ Sheet</a></p></div>
- <div class="card" data-job="outreach"><span class="k">Outreach</span><h3>Star party and talk requests</h3><p>Requests from the public form land here, one row each, with Status <b>New</b>. Set Status to <b>Accepted</b> to put the event on the members-only calendar (within 15 minutes; its description carries the group's contact details and notes for members), or <b>Declined</b>. You also get an email for each new request.</p><p><a data-admin="outreachSheet" href="#">Outreach requests</a></p></div>
+ <div class="card" data-job="outreach"><span class="k">Outreach</span><h3>Event requests</h3><p>Requests from the public form land here, one row each, with Status <b>New</b>. Set Status to <b>Accepted</b> to put the event on the members-only calendar (within 15 minutes; its description carries the group's contact details and notes for members), or <b>Declined</b>. You also get an email for each new request.</p><p><a data-admin="outreachSheet" href="#">Outreach requests</a></p></div>
  <div class="card" data-job="photos"><span class="k">Photos</span><h3>Gallery and Photo of the month</h3><p>On the Gallery page (signed in) you get buttons on each photo: <b>Make Photo of the month</b>, <b>Keep</b>, <b>Hide</b> and <b>Remove</b>. Add photos for anyone, with their credit, on Share a photo.</p><p><a href="gallery.html">Manage the gallery</a> · <a href="share-photo.html">Share a photo</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>

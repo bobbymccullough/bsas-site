@@ -1,5 +1,5 @@
 /**
- * BSAS: outreach requests ("Request a star party or talk" on the website).
+ * BSAS: outreach requests ("Request an event" on the website).
  *
  * Lives in the same Apps Script project as members-signin.gs (the Members Sheet's script).
  *
