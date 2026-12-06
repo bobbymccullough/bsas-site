@@ -108,6 +108,14 @@ window.BSAS_CONFIG = {
     sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQE9YVj1Ne5KqyH6nTLmmAl-O3fh-DMppDafdeGlZrMrn5MLfLqPsdmDj1fuLgOLeiqgmjqPsHWyZrz/pub?gid=1965430682&single=true&output=csv"
   },
 
+  /* ---------------- Message from the leadership (leadership-message.html) ----------------
+     Comes from the "Message" tab of the same "Website: Leadership" Google Sheet (columns Date, From,
+     Heading, Message, and optional Show). Publish that tab to the web as CSV like the officers
+     tab and paste its link here. Leave it "" and the page says there is no message right now.  */
+  leadershipMessage: {
+    sheetCsvUrl: ""
+  },
+
   /* ---------------- Astronomy links page (links.html) ----------------
      The list comes from the club's "Website: Links" Google Sheet (columns Category, Name, Link,
      Description), so anyone with the "links" job can add or fix links without touching the website.

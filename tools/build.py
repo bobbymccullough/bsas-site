@@ -369,11 +369,13 @@ about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-vo
 <p>Members or guest speakers talk about some part of astronomy or observing, from how the universe formed to how to build your own telescope. Meetings are informal, with time to chat. <b>You don't have to be a member to come.</b></p>
 <h2>Star parties and outreach</h2>
 <p>BSAS runs free public star parties at parks around Nashville, often timed to a special sky event such as a lunar eclipse or a meteor shower. Members also lead star parties at area state parks, sharing their telescopes with campers and visitors under darker skies. Watch the <a href="events.html">events calendar</a> for the next one. We celebrate Astronomy Day, and members visit schools to set up telescopes for children and their parents. Members also meet up for their own observing nights when the weather allows.</p>
+<p><b>Want a star party for your own event?</b> Members can lead a small star party for a birthday party, an office function, a school or scout group, a neighborhood gathering and similar events. We can't promise to take every request, since it depends on which members are free and on the weather, but we'd love to hear about yours. <a href="mailto:info@bsasnashville.com?subject=Star%20party%20request&amp;body=Tell%20us%20about%20your%20event%3A%20what%20kind%20of%20event%2C%20the%20date%20and%20time%2C%20where%20it%20is%2C%20and%20about%20how%20many%20people.">Email the club about a star party</a> with the date, place and roughly how many people.</p>
 <h2>Leadership</h2>
 <div class="cards" id="leadership">
  <div class="card"><span class="k">Officers</span><ul class="plain">''' + "".join(f"<li><b>{n}</b> · {r}</li>" for r,n in OFFICERS) + '''</ul></div>
  <div class="card"><span class="k">Directors at large</span><ul class="plain">''' + "".join(f"<li>{n}</li>" for n in DIRECTORS) + '''</ul></div>
 </div>
+<p><a href="leadership-message.html">Read the latest message from the leadership &rarr;</a></p>
 <p class="small muted">Board elections are held each December at the member meeting.</p>
 <h2 id="donate">Support BSAS</h2>
 <p>BSAS is a 501(c)(3) charitable organization and entirely volunteer-run, so donations go straight to education and outreach: the telescope loan program, teaching materials, and this website. You can give money, equipment, or even a dark place to observe. <a href="donate.html">See ways to donate</a>.</p>
@@ -383,6 +385,14 @@ about = pagehead("About BSAS","Nashville's astronomy club since 1928","An all-vo
 </div></div></div>
 '''
 page("about.html","About · BSAS","about.html",about,scripts=["assets/js/leadership.js"])
+
+# Message from the leadership: read from the "Message" tab of the Leadership Sheet (config.js leadershipMessage.sheetCsvUrl).
+lmsg = pagehead("About BSAS","A message from the leadership","The latest word from the club's officers and board.") + '''<div class="content"><div class="wrap"><div class="prose">
+<div id="leadership-message"><p class="muted">Loading the message&hellip;</p></div>
+<p><a href="about.html#leadership">&larr; Back to About BSAS</a></p>
+</div></div></div>
+'''
+page("leadership-message.html","Message from the leadership · BSAS","about.html",lmsg,scripts=["assets/js/leadership-message.js"])
 
 # ---------------- Links ----------------
 # Built-in copy of the list (tools/links_data.py). The live list comes from the "Website: Links"
@@ -553,7 +563,7 @@ admin = pagehead("Site Admin","Manage the website","Where you manage certain web
  <div class="card" data-job="membership"><span class="k">Membership</span><h3>Members and sign-in</h3><p>Who can sign in to the Members area, and each person's jobs in the Role column (blank for members). Remove someone's row and they're signed out at once.</p><p><a data-admin="membersSheet" href="#">Members Sheet</a></p></div>
  <div class="card" data-job="loaners"><span class="k">Loaners</span><h3>Loaner equipment</h3><p>The list members see, one row per item. Set the Status column to <b>Available</b> or <b>On loan</b> as things go out and come back.</p><p><a data-admin="loanerSheet" href="#">Loaner equipment Sheet</a></p></div>
  <div class="card" data-job="permit"><span class="k">Permit</span><h3>Natchez Trace permit</h3><p>Members download the newest file in this folder. When the new permit arrives each year, drop it in; you can delete the old one.</p><p><a data-admin="permitFolder" href="#">Permit folder</a></p></div>
- <div class="card" data-job="leadership"><span class="k">Leadership</span><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
+ <div class="card" data-job="leadership"><span class="k">Leadership</span><h3>Officers and directors</h3><p>The list on the About page. After each election, change the names in the Sheet. Columns: Section, Name, Title. The "Message" tab holds the message from the leadership (page linked from About): add a row with Date, From, Heading and Message, and the newest one shows first.</p><p><a data-admin="leadershipSheet" href="#">Leadership Sheet</a></p></div>
  <div class="card" data-job="links"><span class="k">Links</span><h3>Astronomy links page</h3><p>The public Links page. One row per link: Category, Name, Link, Description. New categories appear on their own; leave Link blank to hide a row.</p><p><a data-admin="linksSheet" href="#">Links Sheet</a></p></div>
  <div class="card" data-job="faq"><span class="k">FAQ</span><h3>Questions newcomers ask</h3><p>The FAQ page. One row per question: Group, Question, Short answer, Full answer. Plain text; <b>[words](events.html)</b> makes a link.</p><p><a data-admin="faqSheet" href="#">FAQ Sheet</a></p></div>
  <div class="card" data-job="photos"><span class="k">Photos</span><h3>Gallery and Photo of the month</h3><p>On the Gallery page (signed in) you get buttons on each photo: <b>Make Photo of the month</b>, <b>Keep</b>, <b>Hide</b> and <b>Remove</b>. Add photos for anyone, with their credit, on Share a photo.</p><p><a href="gallery.html">Manage the gallery</a> · <a href="share-photo.html">Share a photo</a></p></div>

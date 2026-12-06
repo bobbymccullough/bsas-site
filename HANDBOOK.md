@@ -195,6 +195,13 @@ After each election, open the
 [Leadership Sheet](https://docs.google.com/spreadsheets/d/1cvnfSK3IksApOoFuJvLUzKUoDoWQ_qqNYMm5oevuLZU/edit)
 and change the names. Columns are **Section**, **Name**, **Title**. The About page updates within a few minutes.
 
+**Message from the leadership.** The same Sheet has a tab called **Message**. To post a message (or to post one
+for an officer), add a new row at the bottom: **Date** (for example 12/6/2026), **From** (for example
+"Steve Hughes, President"), **Heading** (optional) and **Message**. In the Message cell, press **Alt+Enter**
+(Option+Enter on a Mac) twice to start a new paragraph. The newest date shows on the
+[message page](https://bobbymccullough.github.io/bsas-site/leadership-message.html), and older messages are listed
+below it. To keep a draft off the site, type **no** in the **Show** column. Plain text only; web addresses become links.
+
 ### Links page (job: `links`)
 
 Open the [Links Sheet](https://docs.google.com/spreadsheets/d/14oCqjqZr3F5k2dtPpG8neqJ4O3dboFkuwD2-xzJ3eOY/edit).
