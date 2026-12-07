@@ -498,3 +498,8 @@ html.search-open{overflow:hidden}
 .lead-old{border-bottom:1px solid #1d2133;padding:12px 0}
 .lead-old summary{cursor:pointer;font-weight:600}
 .lead-old p{color:#c9cfe2}
+.sub-h{font-size:15px;margin:18px 0 6px;color:#aab3d6;font-weight:600}
+.sub-h .small{margin-left:8px;font-weight:400}
+.hero-event.feature{border:1px solid var(--line2);border-radius:16px;margin-bottom:8px;padding:18px 0}
+.hero-event.feature>.wrap{max-width:none;padding:0 18px}
+.bsas-hl{border:1px solid #2b4a8a;background:#0f1730;border-radius:14px;padding:14px 18px;margin-bottom:22px}

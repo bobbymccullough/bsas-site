@@ -31,9 +31,11 @@
         });
         if (!list.length) { root.innerHTML = '<p class="muted">No events of this kind on the calendar yet.</p>'; return; }
         var html = "", month = "";
+        var club = f === "all" ? list.filter(function (e) { return e.source === "BSAS" && e.status !== "CANCELLED"; }).slice(0, 3) : [];
+        if (club.length) html += '<div class="bsas-hl"><h2 class="month-h" style="margin-top:0">Next BSAS events</h2><ul class="ev-list">' + club.map(rowHTML).join("") + '</ul></div><h2 class="month-h">All upcoming events</h2>';
         list.forEach(function (e) {
           var m = B.monthYear(e.start);
-          if (m !== month) { html += (month ? "</ul>" : "") + '<h2 class="month-h">' + esc(m) + '</h2><ul class="ev-list">'; month = m; }
+          if (m !== month) { html += (month ? "</ul>" : "") + '<h3 class="sub-h">' + esc(m) + '</h3><ul class="ev-list">'; month = m; }
           html += rowHTML(e);
         });
         root.innerHTML = html + "</ul>";
