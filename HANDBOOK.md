@@ -174,7 +174,7 @@ those words, and for a NON-BSAS event says "Hosted by another group. Check with 
 Put who may come, cost and how to sign up in the description of every event you add.
 
 **Star party or event?** The Events page puts an event under "Star parties" when "star party" appears in its title or
-description (or it is a club/NSN observing event). Everything else, including `NO STATUS` events, goes under "Other events".
+description, or it shows a weather status (or it is a club/NSN observing event). Everything else, including `NO STATUS` events, goes under "Other events".
 For the map, type the full street address in Location (or coordinates like `36.1661, -86.7249`). For the
 "Sky that night" box, you can add a line `Bortle 3` (1 = darkest, 9 = city) to the description if you know
 how dark the site is.

@@ -310,10 +310,11 @@
     return "";
   };
   // "Star party" = a non-meeting, non-member-only event that is an NSN/BSAS observing event, or has "star party"
-  // in its title or description. Everything else (NO STATUS events, imported talks, etc.) is an "event".
+  // in its title or description, or shows a weather status. Everything else (NO STATUS events without that text, etc.) is an "event".
   B.isStarParty = function (ev) {
     if (ev.source === "MEMBER ONLY" || ev.membersOnly || ev.kind === "meeting") return false;
     if (ev.source === "BSAS" && ev.kind === "observing") return true;
+    if (ev.weatherDependent && !ev.noStatus) return true;
     return /star[- ]?part(y|ies)/i.test((ev.title || "") + " " + (ev.description || ""));
   };
   B.sourceTag = function (ev) {
