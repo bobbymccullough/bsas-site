@@ -530,3 +530,4 @@ html.search-open{overflow:hidden}
 .eq-card:hover,.eq-card:focus-visible{border-color:var(--gold)}
 .eq-go{display:inline-block;margin-top:8px;color:var(--gold);font-weight:600}
 .eq-note{padding:10px 14px;border-left:3px solid var(--gold);background:#10162a;border-radius:0 8px 8px 0}
+.pf-label{grid-column:1/-1}
