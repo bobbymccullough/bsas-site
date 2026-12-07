@@ -12,6 +12,8 @@
   }
   function kindLabel(ev) {
     if (ev.membersOnly) return "Members' night";
+    if (ev.source === "MEMBER ONLY") return "Members-only event";
+    if (ev.source === "NON-BSAS") return B.isStarParty(ev) ? "Star party · run by another group" : "Event · run by another group";
     if (ev.kind === "meeting") return "Member meeting · public welcome";
     if (B.isStarParty(ev)) return (/star party/i.test(ev.title) ? "Public star party" : "Public observing") + " · free, all ages";
     if (ev.kind === "outreach") return "Outreach event";
