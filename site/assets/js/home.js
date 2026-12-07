@@ -22,7 +22,7 @@
 
   /* ---------- Smart switching ---------- */
   function pickLayout(events, now) {
-    // The hero never changes. An event within smartSwitchDays is featured in the Coming up section instead.
+    // A BSAS event within smartSwitchDays takes over the hero. Any other near event is highlighted atop Coming up; the hero stays.
     var forced = B.params.get("layout");
     var cand = events.filter(function (e) { return e.kind !== "other" && e.end >= now; });
     var near = cand.filter(function (e) { return B.daysBetween(now, e.start) <= CFG.smartSwitchDays; });
@@ -33,13 +33,14 @@
       var same = near.filter(function (e) { return B.daysBetween(now, e.start) === day; });
       feat = same.filter(function (e) { return e.source === "BSAS"; })[0] || same[0]; // BSAS wins a same-day clash
     }
-    return { mode: "showcase", ev: cand.filter(function (e) { return e.source === "BSAS"; })[0], // tile: BSAS events only
+    var swap = !!(feat && feat.source === "BSAS" && forced !== "showcase");
+    return { mode: swap ? "event" : "showcase", swap: swap, ev: cand.filter(function (e) { return e.source === "BSAS"; })[0], // tile: BSAS events only
        feat: forced === "showcase" ? null : feat, forced: !!forced };
   }
 
-  function renderEventHero(ev, now, why) {
+  function renderEventHero(ev, now, why, asHero) {
     var cancelled = ev.status === "CANCELLED";
-    var html = '<section class="hero-event feature" aria-labelledby="next-title"><div class="wrap"><div class="grid">' +
+    var html = '<section class="hero-event' + (asHero ? "" : " feature") + '" aria-labelledby="next-title"><div class="wrap"><div class="grid">' +
       '<div class="next-card' + (cancelled ? " is-cancelled" : "") + '">' +
       '<div class="eyebrow">' + esc(relDay(ev, now)) + " · " + esc(kindLabel(ev)) + "</div>" +
       '<h2 id="next-title">' + esc(ev.title) + "</h2>" +
@@ -126,7 +127,11 @@
       '<div class="btns"><a class="btn btn-gold" href="faq.html">Start here: your first night out</a>' +
       '<a class="btn btn-ghost" href="events.html">See upcoming events</a></div></div>' +
       '<a class="credit" href="#photo" hidden></a></section>';
-    html += '<div class="wrap"><div class="tiles">' +
+    return html + renderTiles(next);
+  }
+
+  function renderTiles(next) {
+    var html = '<div class="wrap"><div class="tiles">' +
       '<a class="tile" href="#tonight"><span class="k">Tonight\'s sky</span><b id="tile-sky">Working it out…</b><span id="tile-sky-sub"></span><span class="tag-sky">SKY</span></a>';
     if (next) {
       html += '<a class="tile" href="' + esc(B.eventUrl(next)) + '"><span class="k">Next ' + (next.kind === "meeting" ? "meeting" : B.isStarParty(next) ? "star party" : "event") + "</span><b>" +
@@ -292,10 +297,10 @@
     B.loadEvents().then(function (res) {
       var layout = pickLayout(res.events, now);
       document.body.setAttribute("data-layout", layout.mode);
-      heroSlot.innerHTML = renderShowcaseHero(layout.ev, now);
+      heroSlot.innerHTML = layout.swap ? renderEventHero(layout.feat, now, "", true) + renderTiles(layout.ev) : renderShowcaseHero(layout.ev, now);
       if (potm) applyPotm(potm); else potmReady.then(applyPotm);
       $("coming-src").textContent = res.note;
-      $("coming-list").innerHTML = (layout.feat ? renderEventHero(layout.feat, now, "") : "") + renderComingUp(res.events, layout.feat);
+      $("coming-list").innerHTML = (layout.feat && !layout.swap ? renderEventHero(layout.feat, now, "") : "") + renderComingUp(res.events, layout.feat);
       try { renderTonight(now); renderISS(now); } catch (e) { console.error(e); $("tsky-body").innerHTML = "<p>Tonight's sky could not be worked out in this browser.</p>"; }
       renderProto(layout);
     });
