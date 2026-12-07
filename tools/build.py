@@ -163,7 +163,7 @@ page("sky.html","Sky this month · BSAS","sky.html",sky,["assets/vendor/astronom
      desc="What's in the night sky over Nashville this month: moon phases, planets, meteor showers, eclipses, occultations, comets, asteroids and Jupiter's moons.")
 
 # ---------------- Events list ----------------
-events = pagehead("Events","Star parties, meetings and more","Public star parties and monthly meetings are free and open to everyone. Weather-dependent events get an ON, WEATHER CHECK or CANCELLED word by 3 pm on the day.") + '''
+events = pagehead("Events","Star parties, meetings and more","Public star parties and monthly meetings are free and open to everyone. Weather-dependent events get an ON, WEATHER CHECK or CANCELLED word by <span id=\"status-lead\">3 hours</span> before they start.") + '''
 <div class="content"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter events">
     <button type="button" data-f="all" aria-pressed="true">All</button>

@@ -22,6 +22,7 @@
     }
     B.loadEvents().then(function (res) {
       document.getElementById("events-src").textContent = res.note;
+      var lead = document.getElementById("status-lead"); if (lead) lead.textContent = B.statusLead();
       function draw(f) {
         var list = res.events.filter(function (e) {
           if (f === "all") return true;

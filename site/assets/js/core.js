@@ -294,6 +294,7 @@
   // Hours before an event's start by which officers post its status. The Members Sheet's Settings tab
   // ("Status hours before start") sets it; the sign-in script hands it over, and 3 is used until then.
   B.statusHours = (function () { var v = 0; try { v = +localStorage.getItem("bsas.statusHours"); } catch (e) {} return v > 0 ? v : 3; })();
+  B.statusLead = function () { return B.statusHours + (B.statusHours === 1 ? " hour" : " hours"); };
   B.statusDeadline = function (ev) {
     if (!ev || ev.allDay || !ev.start) return null;
     var d = new Date(+ev.start - B.statusHours * 36e5);
