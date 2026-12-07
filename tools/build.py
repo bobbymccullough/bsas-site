@@ -11,23 +11,30 @@ TEST_SITE = True
 ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
-NAV = [("events.html","Events"),"SKY",("gallery.html","Gallery"),("about.html","About"),("faq.html","FAQ"),("links.html","Links"),
-       ("volunteer.html","Volunteer"),("outreach.html","Request an event"),("members.html","Members"),("contact.html","Contact")]
+NAV = [("events.html","Events"),"SKY",("gallery.html","Gallery"),("about.html","About"),"RESOURCES","INVOLVED",
+       ("members.html","Members"),("contact.html","Contact")]
 # "The Sky" menu item opens a small chooser with these three pages.
 SKY_MENU = [("index.html#tonight","Tonight's sky","What's up from Nashville tonight"),
             ("sky.html","Sky this month","Moon phases, planets, meteor showers and more"),
             ("clearsky.html","Clear Sky","Will it be clear enough to observe?")]
 
-def sky_menu(active):
-    cur = any(h==active for h,_,_ in SKY_MENU)
-    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==active else ""}><b>{t}</b><span>{d}</span></a>' for h,t,d in SKY_MENU)
-    return (f'<details class="nav-drop"><summary{" class=\"current\"" if cur else ""}>The Sky</summary>'
+RESOURCES_MENU = [("faq.html","FAQ","Answers for new visitors and beginners"),
+                  ("links.html","Links","Handy astronomy tools, simulators and sites")]
+INVOLVED_MENU = [("volunteer.html","Volunteer","Offer your time and skills to the club"),
+                 ("outreach.html","Request an event","Ask BSAS to bring a telescope or a speaker to your group")]
+
+def drop_menu(label, menu, active):
+    cur = any(h==active for h,_,_ in menu)
+    items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h==active else ""}><b>{t}</b><span>{d}</span></a>' for h,t,d in menu)
+    return (f'<details class="nav-drop"><summary{" class=\"current\"" if cur else ""}>{label}</summary>'
             f'<div class="drop-panel">{items}</div></details>')
+
+DROPS = {"SKY":("The Sky",SKY_MENU),"RESOURCES":("Resources",RESOURCES_MENU),"INVOLVED":("Get involved",INVOLVED_MENU)}
 
 LOGO = '<img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt="">'
 
 def head(title, active, desc="Barnard-Seyfert Astronomical Society: Nashville's amateur astronomy club since 1928. Free public star parties, monthly meetings, and help with your first telescope."):
-    links = "".join(sky_menu(active) if n=="SKY" else f'<a href="{n[0]}"{" aria-current=\"page\"" if n[0]==active else ""}>{n[1]}</a>' for n in NAV)
+    links = "".join(drop_menu(*DROPS[n][:1],DROPS[n][1],active) if n in DROPS else f'<a href="{n[0]}"{" aria-current=\"page\"" if n[0]==active else ""}>{n[1]}</a>' for n in NAV)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
