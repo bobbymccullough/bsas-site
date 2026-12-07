@@ -27,8 +27,10 @@
         var list = res.events.filter(function (e) {
           if (f === "all") return true;
           if (f === "members") return e.membersOnly || e.source === "MEMBER ONLY";
-          if (f === "other") return e.kind !== "observing" && e.kind !== "meeting" && !e.membersOnly && e.source !== "MEMBER ONLY";
-          return e.kind === f && !e.membersOnly;
+          if (e.membersOnly || e.source === "MEMBER ONLY") return false;
+          if (f === "observing") return B.isStarParty(e);
+          if (f === "other") return e.kind !== "meeting" && !B.isStarParty(e);
+          return e.kind === f;
         });
         if (!list.length) { root.innerHTML = '<p class="muted">No events of this kind on the calendar yet.</p>'; return; }
         var html = "", month = "";
