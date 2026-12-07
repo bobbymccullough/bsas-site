@@ -260,7 +260,7 @@ outreach = pagehead("Outreach","Request an event","Schools, scouts, libraries, c
   </div>
   <fieldset><legend>What would you like?</legend>
     <label class="check"><input type="radio" name="type" value="star party" checked> A star party (we bring telescopes; you bring the sky and the people)</label>
-    <label class="check"><input type="radio" name="type" value="talk"> A talk (we come and speak)</label>
+    <label class="check"><input type="radio" name="type" value="talk"> A speaker (we can present and/or discuss)</label>
     <label class="check"><input type="radio" name="type" value="other"> Something else (tell us below)</label>
   </fieldset>
   <div class="row2">
@@ -307,7 +307,7 @@ members = pagehead("Members","Members area","Borrow club equipment, get the Natc
 page("members.html","Members · BSAS","members.html",members,scripts=["assets/js/members.js"])
 
 # ---------------- Gallery (photos come from the club's Google script; see apps-script/photos.gs) ----------------
-gallery = pagehead("Members' gallery","Photo gallery","Astrophotos by BSAS members, from backyards, dark-sky sites and star parties around Middle Tennessee. Click a photo to see it big.") + '''<div class="content"><div class="wrap">
+gallery = pagehead("Members' gallery","Photo gallery","Photos from BSAS members and the club: astrophotos from backyards, dark-sky sites and star parties, plus pictures of club events. Click a photo to see it big.") + '''<div class="content"><div class="wrap">
 <p class="btns"><a class="btn btn-gold" href="share-photo.html">Members: share your photo</a> <a class="btn btn-ghost" href="index.html#photo">This month's Photo of the month</a></p>
 <div id="gallery-app"><noscript><p>Turn on JavaScript to see the gallery.</p></noscript><p class="loading">Loading the gallery…</p></div>
 <dialog id="gal-box" class="lightbox" aria-label="Photo">
@@ -319,7 +319,7 @@ gallery = pagehead("Members' gallery","Photo gallery","Astrophotos by BSAS membe
 '''
 page("gallery.html","Photo gallery · BSAS","gallery.html",gallery,scripts=["assets/js/members.js","assets/js/photos.js","assets/js/gallery.js"])
 
-share = pagehead("Members' gallery","Share a photo","Add your astrophoto to the gallery. The photo officer picks each month's Photo of the month from here.") + '''<div class="content"><div class="wrap">
+share = pagehead("Members' gallery","Share a photo","Add an astrophoto or a photo from a club event to the gallery. The Photo Admin picks each month's Photo of the month from here.") + '''<div class="content"><div class="wrap">
 <div id="share-app"><noscript><p>Turn on JavaScript to share a photo.</p></noscript><p class="loading">Loading…</p></div>
 </div></div>
 '''
@@ -396,7 +396,7 @@ contact = pagehead("Contact","Get in touch","Questions about star parties, joini
  <div class="card"><h3>Membership</h3><p><a href="mailto:membership@bsasnashville.com">membership@bsasnashville.com</a></p><p class="muted" style="margin:0">Joining, renewing, and member benefits.</p></div>
  <div class="card"><h3>Website</h3><p><a href="mailto:webmaster@bsasnashville.com">webmaster@bsasnashville.com</a></p><p class="muted" style="margin:0">Spotted a problem on this site? Let us know.</p></div>
  <div class="card"><h3>Mail</h3><p style="margin:0">Barnard-Seyfert Astronomical Society<br>P.O. Box 150713<br>Nashville, TN 37215-0713</p></div>
- <div class="card"><h3>Request an event</h3><p class="muted" style="margin:0 0 8px">Schools, scouts, libraries and clubs: ask us to bring telescopes or give a talk.</p><p style="margin:0"><a href="outreach.html">Request an event</a></p></div>
+ <div class="card"><h3>Request an event</h3><p class="muted" style="margin:0 0 8px">Schools, scouts, libraries and clubs: ask us to bring telescopes or send a speaker.</p><p style="margin:0"><a href="outreach.html">Request an event</a></p></div>
  <div class="card"><h3>Meet us</h3><p class="muted" style="margin:0">The easiest way to meet the club is a monthly meeting or public star party. See the <a href="events.html">events page</a>.</p></div>
 </div></div></div>
 '''

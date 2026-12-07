@@ -12,7 +12,7 @@
  *   "Photo gallery" folder in the BSAS Website folder: two files per photo, a large copy
  *       (longest side 3200 pixels, good for the homepage banner on big screens) and a small
  *       one for the gallery grid. Both can be seen by anyone with the link, so the site can show them.
- *   "Website: Photos" Sheet: one row per photo. The photo officer can fix words here too.
+ *   "Website: Photos" Sheet: one row per photo. The Photo Admin can fix words here too.
  *       Tab "Photos" is the gallery. Tab "Removed" keeps the details of photos that were removed.
  *
  * The website shrinks every photo in the member's browser before sending it, so a 50 MB file
@@ -48,7 +48,7 @@ var PHOTO_SETTINGS = {
   sheet: "photo sheet",
   folder: "photo folder",
   space: "photo space (gb)",
-  newPhotos: "new photos"      // "show" (default) or "wait" (the photo officer shows each one)
+  newPhotos: "new photos"      // "show" (default) or "wait" (the Photo Admin shows each one)
 };
 
 /* ---------------- Web app actions (called from doPost in members-signin.gs) ---------------- */
@@ -79,7 +79,7 @@ function photoUpload_(req) {
   var who = checkPass_(req.token);
   if (!who) return signedOut_();
   var where = photoPlaces_();
-  if (!where) return { ok: false, error: "not-set-up", message: "The gallery isn't set up yet. Ask the photo officer." };
+  if (!where) return { ok: false, error: "not-set-up", message: "The gallery isn't set up yet. Ask the Photo Admin." };
   var f = req.photo || {};
   var title = text_(f.title, 120), credit = text_(f.credit, 120);
   if (!title || !credit) return { ok: false, error: "missing", message: "Please give the photo a title and say who to credit." };
@@ -120,7 +120,7 @@ function photoUpload_(req) {
     forgetGallery_();
     var space = makeSpace_(where, id);
     return { ok: true, id: id, shown: show, space: space.summary,
-             message: show ? "Thanks! Your photo is in the gallery." : "Thanks! The photo officer will add it to the gallery soon." };
+             message: show ? "Thanks! Your photo is in the gallery." : "Thanks! The Photo Admin will add it to the gallery soon." };
   } finally { lock.releaseLock(); }
 }
 
@@ -346,7 +346,7 @@ function publicPhoto_(p) {
 function photoOfficer_(token) {
   var who = checkPass_(token);
   if (!who) return signedOut_();
-  if (who.jobs.indexOf("photos") < 0) return { ok: false, error: "not-allowed", message: "Only the photo officer can do that." };
+  if (who.jobs.indexOf("photos") < 0) return { ok: false, error: "not-allowed", message: "Only the Photo Admin can do that." };
   return who;
 }
 

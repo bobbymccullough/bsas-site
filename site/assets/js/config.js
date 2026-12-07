@@ -66,7 +66,7 @@ window.BSAS_CONFIG = {
   },
 
   /* ---------------- Members' photo gallery (gallery.html, share-photo.html) ----------------
-     Members add photos on the Share a photo page; the photo officer picks the Photo of the month on
+     Members add photos on the Share a photo page; the Photo Admin picks the Photo of the month on
      the Gallery page. The list comes from the members sign-in script (apps-script/photos.gs, set up as
      in SETUP.md "Photo gallery"), and the pictures are kept in the club's Google Drive.            */
   photos: {
@@ -78,7 +78,7 @@ window.BSAS_CONFIG = {
     imageUrls: ["https://lh3.googleusercontent.com/d/{id}=w{w}", "https://drive.google.com/thumbnail?id={id}&sz=w{w}"]
   },
 
-  // Photo of the month: the photo officer picks it on the Gallery page. The photo below is only
+  // Photo of the month: the Photo Admin picks it on the Gallery page. The photo below is only
   // used until the gallery is set up, or if it can't be reached.
   photoOfTheMonth: {
     image: "assets/img/photo-of-the-month.jpg?v=2026-12a",   // change the letters after v= whenever you swap the photo
@@ -155,7 +155,7 @@ window.BSAS_CONFIG = {
     linksSheet: "https://docs.google.com/spreadsheets/d/14oCqjqZr3F5k2dtPpG8neqJ4O3dboFkuwD2-xzJ3eOY/edit",       // the "Website: Links" Google Sheet (the normal edit link, not the published one)
     faqSheet: "https://docs.google.com/spreadsheets/d/1nWrR16w4JPU-PeDQ1klXb7j_-5c0lybES4j7ixMW9HY/edit",         // the "Website: FAQ" Google Sheet (the normal edit link, not the published one)
     outreachSheet: "https://docs.google.com/spreadsheets/d/11YedrifsaA_lutmTBl3io7oDP_P6o97S9sUdk-OlgdI/edit",    // the Outreach requests Google Sheet (the normal edit link). Same link as the "Outreach sheet" row in the Members Sheet's Settings tab
-    photoFolder: ""       // not needed: photo officers get the gallery's Sheet and folder links on the Gallery page
+    photoFolder: ""       // not needed: Photo Admins get the gallery's Sheet and folder links on the Gallery page
   },
 
   /* ---------------- Live meeting stream (live.html) ----------------

@@ -480,7 +480,7 @@ Don't replace the live Sheet with the backup: the website is wired to the live S
 
 ## Photo gallery and Photo of the month (about 15 minutes)
 
-Members share their astrophotos on the website; the photo officer (anyone with `photos` in their Role,
+members share their photos on the website; the Photo Admin (anyone with `photos` in their Role,
 or `admin`) picks the Photo of the month, which then fills the homepage banner. Everything runs in the
 Members Sheet's script, so there's no new web app and the website address of the script stays the same.
 
@@ -492,7 +492,7 @@ How it works, in short:
   So a 50 MB file is saved as about 2-4 MB. Hidden camera details such as GPS location are dropped.
 - **Gallery** ([gallery.html](https://bobbymccullough.github.io/bsas-site/gallery.html)) is public. Clicking a photo
   shows it big, with its details and a **Full size** button to the photographer's link.
-- **Photo officer tools:** signed in, the Gallery page shows buttons on every photo: **Make Photo of the month**,
+- **Photo Admin tools:** signed in, the Gallery page shows buttons on every photo: **Make Photo of the month**,
   **Keep**, **Hide**, **Mirror on homepage** and **Remove**, plus a bar showing how full the space is. To share a photo
   for someone else, use Share a photo and put their name in **Who to credit**. Words can also be fixed in the Photos Sheet.
 - **Space:** the gallery may use 3 GB to start (about 1,000 photos). When it's over, the oldest photos are removed
@@ -500,8 +500,8 @@ How it works, in short:
   Removed photos go to the Google Drive trash for 30 days, their details move to the **Removed** tab, and the photo
   officers get an email listing them. Change the limit in the Members Sheet's **Settings** tab, **Photo space (GB)**.
   Your whole Google account has 15 GB free, shared with Gmail and Google Photos.
-- **New photos** in the Settings tab is **show** (members' photos appear straight away; the photo officer can hide one).
-  Change it to **wait** if you'd rather the photo officer shows each one first.
+- **New photos** in the Settings tab is **show** (members' photos appear straight away; the Photo Admin can hide one).
+  Change it to **wait** if you'd rather the Photo Admin shows each one first.
 
 ### A. Update the script (3 files)
 
@@ -513,7 +513,7 @@ How it works, in short:
    on the left (the sign-in code, usually **Code.gs**), select everything (Ctrl+A), delete it, paste (Ctrl+V), and click **Save** (the disk icon).
 3. **The sharing code.** Open [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs),
    click **Copy raw file**, then in Apps Script click **sharing-sync.gs**, select everything, delete, paste and **Save**.
-   (This lets the hourly sharing give photo officers the Photos Sheet and folder.)
+   (This lets the hourly sharing give Photo Admins the Photos Sheet and folder.)
 4. **The new gallery code.** On the left, next to **Files**, click the **+** and choose **Script**. Type the name
    **photos** and press Enter. Open [https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/photos.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/photos.gs),
    click **Copy raw file**, and in the new **photos.gs** select everything, delete, paste and **Save**.
@@ -539,15 +539,15 @@ How it works, in short:
 
 1. Open [https://bobbymccullough.github.io/bsas-site/share-photo.html](https://bobbymccullough.github.io/bsas-site/share-photo.html)
    (sign in first if it asks), pick a photo, fill in the form, tick the box, and click **Share the photo**.
-2. Click **See it in the gallery**. As the photo officer (your Role is admin) you see the tools on each photo.
+2. Click **See it in the gallery**. As the Photo Admin (your Role is admin) you see the tools on each photo.
    Click **Make Photo of the month** on it.
 3. Open the homepage: [https://bobbymccullough.github.io/bsas-site/?layout=showcase](https://bobbymccullough.github.io/bsas-site/?layout=showcase).
    Within a few minutes the banner and the Photo of the month section show it. (Your own browser may hold on to the
    old one for up to 10 minutes.)
-4. Optional: in the Members Sheet, pick **BSAS website → Update sharing now**, so photo officers get the Photos Sheet
+4. Optional: in the Members Sheet, pick **BSAS website → Update sharing now**, so Photo Admins get the Photos Sheet
    and folder straight away instead of within the hour.
 
-### Day to day (photo officer)
+### Day to day (Photo Admin)
 
 - **Each month:** sign in, open the [Gallery](https://bobbymccullough.github.io/bsas-site/gallery.html), click
   **Make Photo of the month** on the chosen photo. If it's under 2400 pixels across, the site warns it may look soft
