@@ -27,11 +27,12 @@
 
   function linkRow(l) {
     l = l || {};
+    var other = l.label && SITES.indexOf(l.label) < 0, shown = other ? "Other" : l.label;
     return '<div class="pf-link"><select name="lsite" aria-label="Which site">' +
-      SITES.map(function (s) { return "<option" + (l.label === s ? " selected" : "") + ">" + s + "</option>"; }).join("") +
-      (l.label && SITES.indexOf(l.label) < 0 ? "<option selected>" + esc(l.label) + "</option>" : "") +
-      '</select><input name="lurl" type="text" inputmode="url" aria-label="Link or username page" placeholder="https://…" value="' + esc(l.url || "") + '">' +
-      '<button type="button" class="btn btn-ghost pf-x" aria-label="Remove this link">&times;</button></div>';
+      SITES.concat(["Other"]).map(function (s) { return "<option" + (shown === s ? " selected" : "") + ">" + s + "</option>"; }).join("") +
+      '</select><input name="lurl" type="text" inputmode="url" aria-label="Link" placeholder="https://…" value="' + esc(l.url || "") + '">' +
+      '<button type="button" class="btn btn-ghost pf-x" aria-label="Remove this link">&times;</button>' +
+      '<input name="llabel" type="text" maxlength="40" class="pf-label" aria-label="Name for this link" placeholder="What is this link? (for example: my blog)"' + (other ? ' value="' + esc(l.label) + '"' : " hidden") + "></div>";
   }
 
   function form(r, pass) {
@@ -67,6 +68,11 @@
     f.file.addEventListener("change", function () { pick(f); });
     document.getElementById("pf-nopic").addEventListener("click", function () { photo = ""; f.file.value = ""; refreshPic(); });
     document.getElementById("pf-addlink").addEventListener("click", function () { addLink(); });
+    document.getElementById("pf-links").addEventListener("change", function (e) {
+      if (e.target.name !== "lsite") return;
+      var lab = e.target.parentNode.querySelector("[name=llabel]"); lab.hidden = e.target.value !== "Other";
+      if (!lab.hidden) lab.focus();
+    });
     document.getElementById("pf-links").addEventListener("click", function (e) { var x = e.target.closest(".pf-x"); if (x) { x.parentNode.remove(); links(); } });
     if (!(p.links && p.links.length)) addLink();
     links();
@@ -118,7 +124,9 @@
     var ls = [];
     document.querySelectorAll("#pf-links .pf-link").forEach(function (row) {
       var url = row.querySelector("[name=lurl]").value.trim();
-      if (url) ls.push({ label: row.querySelector("[name=lsite]").value, url: url });
+      var site = row.querySelector("[name=lsite]").value;
+      if (site === "Other") site = row.querySelector("[name=llabel]").value.trim() || "Other";
+      if (url) ls.push({ label: site, url: url });
     });
     var checked = f.querySelector("[name=interest]:checked");
     var profile = {
