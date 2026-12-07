@@ -470,4 +470,9 @@
     var onScroll = function () { top.classList.toggle("show", window.scrollY > window.innerHeight * 0.8); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   });
+  // Copy address / Open in Gmail buttons beside every mailto: link
+  (function () {
+    var cs = document.currentScript, src = cs && cs.src ? cs.src.replace(/core\.js(\?.*)?$/, "mailtools.js$1") : "assets/js/mailtools.js";
+    var s = document.createElement("script"); s.src = src; s.defer = true; document.head.appendChild(s);
+  })();
 })();
