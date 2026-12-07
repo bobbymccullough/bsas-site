@@ -525,3 +525,8 @@ html.search-open{overflow:hidden}
 .pf-dialog{padding:22px;max-width:560px;width:calc(100% - 24px)}
 .pf-head{display:flex;gap:16px;align-items:center;margin:0 0 12px}
 .pf-bio{white-space:pre-wrap}
+.eq-sec{margin:26px 0 0}.eq-sec h2{margin:0 0 10px}
+.eq-card{text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+.eq-card:hover,.eq-card:focus-visible{border-color:var(--gold)}
+.eq-go{display:inline-block;margin-top:8px;color:var(--gold);font-weight:600}
+.eq-note{padding:10px 14px;border-left:3px solid var(--gold);background:#10162a;border-radius:0 8px 8px 0}
