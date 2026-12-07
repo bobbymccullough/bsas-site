@@ -20,20 +20,26 @@
 
   /* ---------- Smart switching ---------- */
   function pickLayout(events, now) {
+    // The hero never changes. An event within smartSwitchDays is featured in the Coming up section instead.
     var forced = B.params.get("layout");
-    var next = events.filter(function (e) { return e.kind !== "other"; })[0];
-    var near = next && B.daysBetween(now, next.start) <= CFG.smartSwitchDays && next.end >= now;
-    if (forced === "event") return { mode: "event", ev: next || events[0], forced: true };
-    if (forced === "showcase") return { mode: "showcase", ev: next, forced: true };
-    return near ? { mode: "event", ev: next } : { mode: "showcase", ev: next };
+    var cand = events.filter(function (e) { return e.kind !== "other" && e.end >= now; });
+    var near = cand.filter(function (e) { return B.daysBetween(now, e.start) <= CFG.smartSwitchDays; });
+    if (forced === "event") near = cand;
+    var feat = null;
+    if (near.length) {
+      var day = B.daysBetween(now, near[0].start);
+      var same = near.filter(function (e) { return B.daysBetween(now, e.start) === day; });
+      feat = same.filter(function (e) { return e.source === "BSAS"; })[0] || same[0]; // BSAS wins a same-day clash
+    }
+    return { mode: "showcase", ev: cand[0], feat: forced === "showcase" ? null : feat, forced: !!forced };
   }
 
   function renderEventHero(ev, now, why) {
     var cancelled = ev.status === "CANCELLED";
-    var html = '<section class="hero-event" aria-labelledby="next-title"><div class="wrap"><div class="grid">' +
+    var html = '<section class="hero-event feature" aria-labelledby="next-title"><div class="wrap"><div class="grid">' +
       '<div class="next-card' + (cancelled ? " is-cancelled" : "") + '">' +
       '<div class="eyebrow">' + esc(relDay(ev, now)) + " · " + esc(kindLabel(ev)) + "</div>" +
-      '<h1 id="next-title">' + esc(ev.title) + "</h1>" +
+      '<h2 id="next-title">' + esc(ev.title) + "</h2>" +
       '<div class="badges">' + B.statusBadge(ev, true) + B.sourceTag(ev) + "</div>" +
       (cancelled ? '<p class="cancel-note">This event is cancelled. Please don\'t make the trip.</p>' : "") +
       '<dl class="meta"><dt>When</dt><dd>' + esc(B.longDate(ev.start)) + " · " + esc(B.timeRange(ev)) + "</dd>" +
@@ -128,10 +134,10 @@
     return html;
   }
 
-  function renderComingUp(events, note) {
-    var list = events.slice(0, 5);
-    if (!list.length) return '<p class="muted">No upcoming events on the calendar yet.</p>';
-    return '<ul class="ev-list">' + list.map(B.eventRow).join("") + "</ul>";
+  function renderComingUp(events, feat) {
+    var rest = events.filter(function (e) { return e !== feat; });
+    if (!rest.length && !feat) return '<p class="muted">No upcoming events on the calendar yet.</p>';
+    return '<ul class="ev-list">' + rest.slice(0, 5).map(B.eventRow).join("") + "</ul>";
   }
 
   B.eventRow = function (ev) {
@@ -264,7 +270,7 @@
     box.innerHTML = "<details><summary>Test preview</summary><div class=\"body\">" +
       "<p style=\"margin:0 0 8px\">Showing the <b style=\"color:#fff\">" + (layout.mode === "event" ? "next event" : "dark-sky showcase") + "</b> layout" +
       (layout.forced ? " (chosen here)" : " (picked automatically from the calendar)") + ".</p>" +
-      '<span class="k">Homepage layout</span><div class="opts">' + link("layout", "", "Automatic") + link("layout", "event", "Next event") + link("layout", "showcase", "Showcase") + "</div>" +
+      '<span class="k">Event highlight</span><div class="opts">' + link("layout", "", "Automatic") + link("layout", "event", "Feature next event") + link("layout", "showcase", "No highlight") + "</div>" +
       '<span class="k">Pretend today is</span><div class="opts">' + link("date", "", "Real today") +
       link("date", "2026-12-11", "Dec 11 · star party tomorrow") + link("date", "2027-01-08", "Jan 8 · cancelled event") +
       link("date", "2027-01-23", "Jan 23 · weather check") + "</div>" +
@@ -282,14 +288,10 @@
     B.loadEvents().then(function (res) {
       var layout = pickLayout(res.events, now);
       document.body.setAttribute("data-layout", layout.mode);
-      if (layout.mode === "event" && layout.ev) {
-        heroSlot.innerHTML = renderEventHero(layout.ev, now, layout.forced ? "" : "");
-      } else {
-        heroSlot.innerHTML = renderShowcaseHero(layout.ev, now);
-        if (potm) applyPotm(potm); else potmReady.then(applyPotm);
-      }
+      heroSlot.innerHTML = renderShowcaseHero(layout.ev, now);
+      if (potm) applyPotm(potm); else potmReady.then(applyPotm);
       $("coming-src").textContent = res.note;
-      $("coming-list").innerHTML = renderComingUp(res.events);
+      $("coming-list").innerHTML = (layout.feat ? renderEventHero(layout.feat, now, "") : "") + renderComingUp(res.events, layout.feat);
       try { renderTonight(now); renderISS(now); } catch (e) { console.error(e); $("tsky-body").innerHTML = "<p>Tonight's sky could not be worked out in this browser.</p>"; }
       renderProto(layout);
     });
