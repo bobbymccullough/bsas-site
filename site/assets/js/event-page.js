@@ -25,7 +25,7 @@
       if (ev.source !== "BSAS") std = { expect: std.expect.filter(function (x) { return !/registration/i.test(x); }), bring: std.bring };
       var cancelled = ev.status === "CANCELLED";
       var streamed = B.streamOn && ev.kind === "meeting" && !cancelled && ev.end >= B.now();
-      var eyebrow = ev.source === "MEMBER ONLY" ? "Members only" : ev.membersOnly ? "Members' night" : ev.source === "NON-BSAS" ? "Event run by another group" : ev.kind === "meeting" ? "Member meeting · public welcome" :  ev.kind === "observing" ? "Public star party · free, all ages" : "Club event";
+      var eyebrow = ev.source === "MEMBER ONLY" ? "Members only" : ev.membersOnly ? "Members' night" : ev.source === "NON-BSAS" ? (B.isStarParty(ev) ? "Star party run by another group" : "Event run by another group") : ev.kind === "meeting" ? "Member meeting · public welcome" :  B.isStarParty(ev) ? "Public star party · free, all ages" : "Club event";
       var map = ev.membersOnly ? "" : B.mapEmbed(ev);
 
       var html = '<p class="small"><a href="events.html">&larr; All events</a></p><div class="evpage"><div>' +
