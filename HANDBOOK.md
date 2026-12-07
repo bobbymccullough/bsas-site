@@ -245,6 +245,13 @@ Groups ask for a star party or talk on the [Request an event page](https://bobby
 - **Where it shows:** on the Events page for signed-in members only, tagged MEMBER ONLY. If you want the public to know about it, add it to the public calendar by hand.
 - **Who gets the emails:** the **Outreach email** row on the Members Sheet's Settings tab (the membership officer changes it).
 
+### Volunteer offers
+
+People offer to help on the [volunteer form](https://bobbymccullough.github.io/bsas-site/volunteer-form.html) (the button on the Volunteer page).
+
+- **New offer:** an email goes to the address in the **Volunteer email** row of the Members Sheet's Settings tab (its Reply button answers the person), and a row appears in the **Volunteer offers** tab with Status **New**.
+- **Keep track:** change Status to **Contacted**, **Placed** or **Not now**. Nothing else happens automatically.
+
 ### Photos (job: `photos`)
 
 Everything is done on the website itself, signed in.
