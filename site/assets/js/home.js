@@ -262,31 +262,6 @@
     }, 60);
   }
 
-  /* ---------- Test preview panel ----------
-     Hidden unless the address ends in ?preview (or a ?date= / ?layout= is given),
-     so visitors never see it but testers can still try other days and layouts. */
-  function renderProto(layout) {
-    if (!(B.params.has("preview") || B.params.get("date") || B.params.get("layout"))) return;
-    var cur = { layout: B.params.get("layout") || "", date: B.params.get("date") || "" };
-    function link(k, v, label) {
-      var p = new URLSearchParams(location.search);
-      if (v) p.set(k, v); else p.delete(k);
-      var q = p.toString();
-      return '<a href="index.html' + (q ? "?" + q : "") + '"' + (cur[k] === v ? ' aria-current="true"' : "") + ">" + label + "</a>";
-    }
-    var box = document.createElement("div");
-    box.className = "proto";
-    box.innerHTML = "<details><summary>Test preview</summary><div class=\"body\">" +
-      "<p style=\"margin:0 0 8px\">Showing the <b style=\"color:#fff\">" + (layout.mode === "event" ? "next event" : "dark-sky showcase") + "</b> layout" +
-      (layout.forced ? " (chosen here)" : " (picked automatically from the calendar)") + ".</p>" +
-      '<span class="k">Event highlight</span><div class="opts">' + link("layout", "", "Automatic") + link("layout", "event", "Feature next event") + link("layout", "showcase", "No highlight") + "</div>" +
-      '<span class="k">Pretend today is</span><div class="opts">' + link("date", "", "Real today") +
-      link("date", "2026-12-11", "Dec 11 · star party tomorrow") + link("date", "2027-01-08", "Jan 8 · cancelled event") +
-      link("date", "2027-01-23", "Jan 23 · weather check") + "</div>" +
-      '<p class="small" style="margin:0">Only shown on addresses ending in ?preview. Sample dates only make sense with sample events.</p></div></details>';
-    document.body.appendChild(box);
-  }
-
   /* ---------- Go ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     var now = B.now();
@@ -302,7 +277,6 @@
       $("coming-src").textContent = res.note;
       $("coming-list").innerHTML = (layout.feat && !layout.swap ? renderEventHero(layout.feat, now, "") : "") + renderComingUp(res.events, layout.feat);
       try { renderTonight(now); renderISS(now); } catch (e) { console.error(e); $("tsky-body").innerHTML = "<p>Tonight's sky could not be worked out in this browser.</p>"; }
-      renderProto(layout);
     });
   });
 })();
