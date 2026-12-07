@@ -52,7 +52,9 @@ var SETTING_NAMES = {
   statusHours: "status hours before start", // public: hours before an event's start that its status is posted (default 3)
   memberCalendar: "member calendar", // ID of the private "BSAS Member Events" calendar (members-only events)
   outreachEmail: "outreach email",  // who is emailed about new event requests (star party, talk, etc.) (outreach.gs); never put it in the website
-  outreachSheet: "outreach sheet"   // optional link to a separate Sheet for the requests (blank = a tab in this Sheet)
+  outreachSheet: "outreach sheet",  // optional link to a separate Sheet for the requests (blank = a tab in this Sheet)
+  volunteerEmail: "volunteer email", // who is emailed about new volunteer offers (volunteer.gs); never put it in the website
+  volunteerSheet: "volunteer sheet"  // optional link to a separate Sheet for the offers (blank = a tab in this Sheet)
 };
 
 /* ---------------- Web app entry points ---------------- */
@@ -76,6 +78,9 @@ function doPost(e) {
       // The public "Request an event" form (outreach.gs, if it's been added to this project).
       case "outreach":
         return json_(typeof handleOutreach_ === "function" ? handleOutreach_(req) : { ok: false, error: "not-set-up", message: "The request form isn't switched on yet. Please email us instead." });
+      // The public volunteer form (volunteer.gs, if it's been added to this project).
+      case "volunteer":
+        return json_(typeof handleVolunteer_ === "function" ? handleVolunteer_(req) : { ok: false, error: "not-set-up", message: "The volunteer form isn't switched on yet. Please email us instead." });
       default:
         // The photo gallery (photos.gs, if it's been added to this project) handles its own actions.
         var photos = typeof handlePhotos_ === "function" ? handlePhotos_(req) : null;

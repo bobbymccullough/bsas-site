@@ -239,11 +239,49 @@ vol = pagehead("Volunteer","Lend a hand","A few hours here and there keeps star 
  <div class="card"><h3>Calendar backup</h3><p class="muted">Set the ON / WEATHER CHECK / CANCELLED word in the club calendar when the calendar admin is away. Takes a minute.</p></div>
  <div class="card"><h3>Outreach helper</h3><p class="muted">Bring a telescope (or just yourself) to school, library and scout events around Nashville.</p></div>
 </div>
-<p><a class="btn btn-primary" href="contact.html">Tell us you'd like to help</a></p>
-<div class="stub"><b>Draft:</b> roles are examples from the proposal. The sign-up method (email or a Google Form) is still to be decided.</div>
+<p><a class="btn btn-primary" href="volunteer-form.html">Tell us you'd like to help</a></p>
+<div class="stub"><b>Draft:</b> roles are examples from the proposal.</div>
 </div></div>
 '''
 page("volunteer.html","Volunteer · BSAS","volunteer.html",vol)
+
+# ---------------- Volunteer form (public; the script saves it to a Sheet and emails the Volunteer email address) ----------------
+volform = pagehead("Volunteer","Tell us you'd like to help","Star parties, outreach, the calendar, the website: there is room for everyone. Tell us a little about you and how you'd like to help, and a BSAS member will get back to you.") + '''<div class="content"><div class="wrap"><div class="prose">
+<div id="volunteer-app">
+<form id="volunteer-form" class="offer-form" novalidate>
+  <div class="row2">
+    <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+  </div>
+  <div class="row2">
+    <label><span>Phone <span class="muted">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <fieldset><legend>Are you a BSAS member?</legend>
+      <label class="check"><input type="radio" name="member" value="yes"> Yes</label>
+      <label class="check"><input type="radio" name="member" value="no"> Not yet</label>
+    </fieldset>
+  </div>
+  <fieldset><legend>How would you like to help? <span class="muted">(pick any)</span></legend>
+    <label class="check"><input type="checkbox" name="ways" value="greeter"> Star party greeter</label>
+    <label class="check"><input type="checkbox" name="ways" value="calendar"> Calendar backup</label>
+    <label class="check"><input type="checkbox" name="ways" value="outreach"> Outreach helper (schools, libraries, scouts)</label>
+    <label class="check"><input type="checkbox" name="ways" value="setup"> Setup and teardown at events</label>
+    <label class="check"><input type="checkbox" name="ways" value="website"> Website or photos</label>
+    <label class="check"><input type="checkbox" name="ways" value="meetings"> Meetings (hosting, snacks, video)</label>
+    <label class="check"><input type="checkbox" name="ways" value="other"> Something else (tell us below)</label>
+  </fieldset>
+  <label><span>When are you usually free? <span class="muted">(optional)</span></span><input name="availability" maxlength="300" placeholder="For example, weekend evenings, or one Saturday a month"></label>
+  <label><span>Skills or gear you could bring <span class="muted">(optional)</span></span><textarea name="skills" rows="3" maxlength="600" placeholder="A telescope, a truck, photography, teaching, web skills, anything"></textarea></label>
+  <label><span>Anything else we should know? <span class="muted">(optional)</span></span><textarea name="notes" rows="4" maxlength="1500"></textarea></label>
+  <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn btn-gold" type="submit">Send</button>
+  <p class="m-msg" id="volunteer-msg" role="status" aria-live="polite"></p>
+  <p class="small muted">No experience is needed, and you don't have to be a member to help. A BSAS member will reply by email. We only use what you send to answer you.</p>
+</form>
+</div>
+</div></div></div>
+<noscript><div class="wrap"><p class="stub">The form needs JavaScript. Please <a href="mailto:info@bsasnashville.com">email us</a> instead.</p></div></noscript>
+'''
+page("volunteer-form.html","Tell us you'd like to help · BSAS","volunteer-form.html",volform,scripts=["assets/js/volunteer-form.js"])
 
 
 # ---------------- Outreach request (public form; the script saves it to a Sheet and emails the outreach officer) ----------------

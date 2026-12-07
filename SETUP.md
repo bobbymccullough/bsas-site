@@ -287,6 +287,43 @@ Do the steps in order. Set the email address and links **in the Sheet, never in 
 
 ---
 
+## Volunteer offers: "Tell us you'd like to help" (about 10 minutes)
+
+The [Volunteer page](https://bobbymccullough.github.io/bsas-site/volunteer.html) has a button that opens
+[the volunteer form](https://bobbymccullough.github.io/bsas-site/volunteer-form.html). Each offer becomes a row in a Google Sheet
+and an email goes to the address you choose. Do these steps only after the change is merged (the links below point to the merged files).
+
+### A. Tell the script (the Settings tab)
+
+1. Open the Members Sheet ([Website: Members](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)) and click the **Settings** tab.
+2. On a new row, type **Volunteer email** in column A and **the address that should receive offers** in column B. Type it yourself;
+   it lives only in this Sheet.
+3. Optional: on another new row, type **Volunteer sheet** in column A and paste the link to a separate Google Sheet in column B.
+   Leave this row out and the offers go into a **Volunteer offers** tab of the Members Sheet.
+
+### B. Add the scripts
+
+1. In the Members Sheet click **Extensions → Apps Script**.
+2. Open **members-signin.gs**, select all (Ctrl+A) and delete. Open
+   [members-signin.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs),
+   click **Copy raw file**, and paste it in. Click **Save**.
+3. Click **+** next to **Files → Script**, name it **volunteer**, then paste in
+   [volunteer.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/volunteer.gs) the same way. Click **Save**.
+4. Pick **checkVolunteerSetup** in the function menu and click **Run**. If Google asks for permission, click **Review permissions → Allow**.
+   The log must say the volunteer email is set.
+5. Click **Deploy → Manage deployments →** the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
+
+### C. Try it
+
+1. Open [the form](https://bobbymccullough.github.io/bsas-site/volunteer-form.html) and send a test offer.
+2. Within a minute an email arrives at the volunteer address, and a row appears in the **Volunteer offers** tab with Status **New**. Delete the test row.
+
+### Day to day
+
+- **Status:** `New`, `Contacted`, `Placed`, `Not now`. It is only for keeping track; nothing else is automatic.
+- **Who gets the emails:** the **Volunteer email** row on the Settings tab. Replying to the email answers the person directly.
+- **Spam:** robots are stopped by a hidden field and a minimum fill-in time; one email can send 3 offers an hour and the form 30 an hour.
+
 ## Officer jobs: who can update what (about 20 minutes)
 
 Each officer job gets its own Google file, so each person can only open the files for their job.
