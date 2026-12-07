@@ -729,6 +729,30 @@ Sky &amp; Telescope's [Transit Times of Jupiter's Great Red Spot](https://skyand
 page, and put the longitude and date it gives into `skyEvents.greatRedSpot` in `site/assets/js/config.js`
 (or send them to Claude).
 
+## Events from other groups: Dyer Observatory and Astronomy on Tap (about 10 minutes)
+
+A second script next to the NSN copy adds events run by other groups to the club calendar, so the site is a
+one-stop shop. They show with the orange NON-BSAS tag as plain "events" (no weather status). Sources:
+[Vanderbilt Dyer Observatory](https://dyer.vanderbilt.edu/event-calendar-ticketing/) (anything mentioning
+Barnard-Seyfert is skipped, because those are ours) and the Nashville chapter of
+[Astronomy on Tap](https://astronomyontap.org/locations/nashville-tn/) (Nashville only). Each event's description
+links back to its source. It's polite to send both groups a short note that the club lists their events.
+
+1. Open [script.google.com](https://script.google.com/) and click your **BSAS NSN sync** project.
+2. Next to **Files** click **+**, choose **Script**, and name it `other-events-sync`.
+3. Open [apps-script/other-events-sync.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/other-events-sync.gs),
+   click **Copy raw file** (top right of the code), paste it over everything in the new file, and click **Save**.
+4. In the function menu pick **testOtherEvents** and click **Run**. Allow permission if asked. The log should list
+   the Dyer events and the Astronomy on Tap Nashville events. If it shows an error, send the log to Claude.
+5. Near the top of the file change `DRY_RUN: false` to `DRY_RUN: true`, **Save**, pick **syncOtherEvents** and **Run**.
+   The log lists what it *would* add. Nothing changes.
+6. Set `DRY_RUN` back to `false`, **Save**, and **Run** syncOtherEvents again. The events appear in the calendar.
+7. Pick **installOtherEventsTrigger** and **Run**. It now runs every night around 4 am.
+
+Safety: if a source can't be read or looks different, nothing from it is changed and Google emails you the error;
+if more than 4 events would disappear from one source in one night, it stops. It never touches events added by
+hand or copied from NSN.
+
 ## Moving to the club account (before launch)
 
 Google doesn't let a personal calendar change owner, so the club account makes its own copy.
