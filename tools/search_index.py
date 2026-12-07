@@ -11,9 +11,9 @@ import html, json, re
 from html.parser import HTMLParser
 
 SKIP = {"admin.html", "share-photo.html", "profile.html", "directory.html", "equipment.html", "stop-scope-creep.html", "event.html"}
-# Bits of a page that aren't real content: scripts, the test preview panel, "Loading..." notes.
+# Bits of a page that aren't real content: scripts, "Loading..." notes.
 SKIP_TAGS = {"script", "style", "noscript", "svg", "template", "iframe", "button", "select"}
-SKIP_CLASSES = {"proto", "toc", "loading", "sr-only", "eyebrow"}
+SKIP_CLASSES = {"toc", "loading", "sr-only", "eyebrow"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 def _clean(s):
