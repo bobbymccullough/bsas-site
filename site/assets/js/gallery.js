@@ -1,4 +1,4 @@
-/* Gallery page: members' astrophotos, and (for the photo officer) the tools to look after them.
+/* Gallery page: members' and club photos, and (for the Photo Admin) the tools to look after them.
    Visitors see the photos the Google script lists. Clicking one opens it big, with its details and
    the link to the full-size original (AstroBin and so on) if the photographer gave one.
    People with the "photos" job (or admin), signed in through the Members area, also get:
@@ -114,11 +114,11 @@
     box.addEventListener("close", function () { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
   }
 
-  /* ---------- Photo officer tools ---------- */
+  /* ---------- Photo Admin tools ---------- */
   function officerBar() {
     var s = (info && info.space) || {};
     var pct = Math.min(100, s.percent || 0);
-    return '<div class="card gal-admin"><span class="k">Photo officer</span>' +
+    return '<div class="card gal-admin"><span class="k">Photo Admin</span>' +
       "<p style=\"margin:4px 0 10px\">You can pick the Photo of the month, mark photos to <b>Keep</b>, hide or remove them. " +
       "When the gallery's space fills up, the oldest photos are removed automatically, except ones marked Keep and past Photos of the month.</p>" +
       '<div class="meter" role="img" aria-label="' + esc(s.text || "") + '"><span style="width:' + pct + '%"' + (pct >= 80 ? ' class="hi"' : "") + "></span></div>" +

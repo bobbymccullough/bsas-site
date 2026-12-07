@@ -26,7 +26,7 @@ var OUTREACH = {
   COLUMNS: ["Received", "Status", "Group", "Contact name", "Email", "Phone", "Type", "Date", "Start time", "Hours",
             "Location", "Attendance", "Notes", "Event ID", "Calendar note"],
   STATUSES: ["New", "Accepted", "Declined"],
-  TYPES: { "star party": "Star party", "talk": "Talk", "other": "Other" },
+  TYPES: { "star party": "Star party", "talk": "Speaker", "other": "Other" },
   DEFAULT_HOURS: 2,
   MIN_FILL_SECONDS: 4,       // a person can't fill in this form faster; robots can
   PER_EMAIL_PER_HOUR: 3,
@@ -81,7 +81,7 @@ function outreachClean_(f) {
   if (!v.group) return { error: "Please tell us the name of your group." };
   if (!v.contact) return { error: "Please tell us who we should contact." };
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return { error: "That email address doesn't look right." };
-  if (!v.type) return { error: "Please choose what you'd like: a star party, a talk, or something else." };
+  if (!v.type) return { error: "Please choose what you'd like: a star party, a speaker, or something else." };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v.date)) return { error: "Please pick a date (a rough one is fine; we'll work out the details together)." };
   var d = new Date(v.date + "T12:00:00");
   if (isNaN(d.getTime()) || Utilities.formatDate(d, "America/Chicago", "yyyy-MM-dd") !== v.date) return { error: "That date doesn't look right." };

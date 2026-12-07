@@ -66,7 +66,7 @@
   }
 
   /* ---------- Photo of the month ----------
-     Comes from the members' photo gallery (the photo officer picks it on the Gallery page).
+     Comes from the members' photo gallery (the Photo Admin picks it on the Gallery page).
      If the gallery isn't set up or can't be reached, the built-in photo in config.js is used. */
   var PH = window.BSAS_PHOTOS, potm = null;
   function potmFromConfig() {
