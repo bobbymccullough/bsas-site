@@ -331,7 +331,7 @@ loan = pagehead("For members","Loaner equipment","Try a telescope at home before
 <p>The club keeps a small collection of equipment for members to use at home: telescopes for beginners and for more experienced observers, binoculars, and accessories. It's a good way to find out what suits you before spending money, or to try something new.</p>
 <h2>How it works</h2>
 <ol><li>Sign in to the members area to see the current list and what's available.</li><li>Request the item you'd like from there.</li><li>Pick it up, enjoy it for the loan period, and bring it back with all its parts.</li></ol>
-<p><a class="btn btn-gold" href="members.html#loaners">Members: sign in to see the list</a></p>
+<p><a class="btn btn-gold" href="equipment.html">Members: sign in to see and reserve equipment</a></p>
 <p class="muted">Not a member yet? Membership starts at $15 a year. <a href="join.html">Join BSAS</a></p>
 </div></div></div>
 '''
@@ -375,6 +375,13 @@ directory = pagehead("Members","Member directory","Meet your fellow BSAS members
 </div></div>
 '''
 page("directory.html","Member directory · BSAS","members.html",directory,scripts=["assets/js/members.js","assets/js/directory.js"])
+
+# ---------------- Equipment page and reservations (members only; see apps-script/equipment.gs) ----------------
+equip = pagehead("Members","Loaner equipment","Borrow club telescopes, binoculars and other gear. Choose an item to reserve it.") + '''<div class="content"><div class="wrap">
+<div id="equipment-app"><noscript><p>Turn on JavaScript to see the equipment.</p></noscript><p class="loading">Loading…</p></div>
+</div></div>
+'''
+page("equipment.html","Loaner equipment · BSAS","members.html",equip,scripts=["assets/js/members.js","assets/js/equipment.js"])
 
 # ---------------- Clear Sky Chart (public) ----------------
 clearsky = pagehead("Will it be clear?","Clear Sky Chart","The astronomer's forecast for Nashville: cloud cover, transparency and seeing, hour by hour for the next two days.") + '''<div class="content"><div class="wrap">

@@ -83,6 +83,9 @@ function doPost(e) {
       case "volunteer":
         return json_(typeof handleVolunteer_ === "function" ? handleVolunteer_(req) : { ok: false, error: "not-set-up", message: "The volunteer form isn't switched on yet. Please email us instead." });
       default:
+        // Loaner equipment page and reservations (equipment.gs, if it's been added to this project).
+        var equipment = typeof handleEquipment_ === "function" ? handleEquipment_(req) : null;
+        if (equipment) return json_(equipment);
         // Member profiles and the directory (profiles.gs, if it's been added to this project).
         var profiles = typeof handleProfiles_ === "function" ? handleProfiles_(req) : null;
         if (profiles) return json_(profiles);

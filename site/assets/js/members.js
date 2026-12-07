@@ -121,7 +121,7 @@
     var html = '<div class="m-who"><span>Signed in as <b>' + esc(r.name || r.email) + '</b>' + (admin ? ' <span class="status go">Site Admin</span>' : "") + '</span>' +
       '<button class="btn btn-ghost" id="m-out" type="button">Sign out</button></div>' +
       '<div class="cards">' +
-      ' <a class="card m-card" href="#loaners"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Telescopes, binoculars and more you can borrow from the club.</p></a>' +
+      ' <a class="card m-card" href="equipment.html"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Browse club telescopes, binoculars and more by type, and reserve what you would like to borrow.</p></a>' +
       ' <a class="card m-card" href="#permit"><span class="k">Observe</span><h3>Natchez Trace permit</h3><p class="muted">The club permit for darker spots along the Trace after hours.</p></a>' +
       ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add an astrophoto or a club event photo to the members\' gallery. It could be the next Photo of the month.</p></a>' +
       ' <a class="card m-card" href="directory.html"><span class="k">Meet</span><h3>Member directory</h3><p class="muted">Find fellow members: what they observe or photograph, and how to reach them if they\'ve chosen to share.</p></a>' +
@@ -137,23 +137,8 @@
 
   function loanersHtml(L) {
     L = L || {};
-    var cols = L.columns || [], rows = L.rows || [];
-    var si = cols.map(function (c) { return c.toLowerCase(); }).indexOf("status");
-    var items = rows.map(function (row) {
-      var status = si >= 0 ? row[si] : "";
-      var cls = /avail|in\b|ready|yes/i.test(status) ? "go" : /loan|out|repair|no\b|away/i.test(status) ? "watch" : "pending";
-      var rest = cols.map(function (c, i) {
-        if (i === 0 || i === si || !String(row[i] || "").trim()) return "";
-        return '<li><span class="muted">' + esc(c) + ':</span> ' + esc(row[i]) + "</li>";
-      }).join("");
-      return '<div class="card"><h3>' + esc(row[0]) + "</h3>" + (status ? '<p style="margin:0 0 8px"><span class="status ' + cls + '">' + esc(status) + "</span></p>" : "") +
-        (rest ? '<ul class="plain small">' + rest + "</ul>" : "") + "</div>";
-    }).join("");
-    var how = L.contact
-      ? '<p>To borrow something, email <a href="mailto:' + esc(L.contact) + '?subject=' + encodeURIComponent("Loaner request") + '">' + esc(L.contact) + "</a> with the item and when you can pick it up.</p>"
-      : "";
-    return '<section class="m-sec" id="loaners"><h2>Loaner equipment</h2>' + (L.note ? "<p>" + esc(L.note) + "</p>" : "") + how +
-      (items ? '<div class="cards">' + items + "</div>" : '<p class="muted">The equipment list hasn\'t been filled in yet.</p>') + "</section>";
+    return '<section class="m-sec" id="loaners"><h2>Loaner equipment</h2>' + (L.note ? "<p>" + esc(L.note) + "</p>" : "") +
+      '<p><a class="btn btn-gold" href="equipment.html">See the equipment and reserve something</a></p></section>';
   }
 
   function permitHtml(P) {
