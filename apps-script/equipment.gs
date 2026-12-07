@@ -4,7 +4,7 @@
  * Lives in the same Apps Script project as members-signin.gs and uses its helpers. It adds two actions:
  *   equipment  a signed-in member: the loaner list grouped by type, plus their own name, email and phone to pre-fill the form
  *   reserve    a signed-in member: reserve one item. The reservation is saved on a "Reservations" tab
- *              and emailed to everyone whose Role on the Members tab includes "loaners" (admins too).
+ *              and emailed to the "Loan contact" in the Settings tab and to everyone whose Role includes "loaners" (admins too).
  *
  * The list is the same loaner Sheet as before (Settings "Loaner sheet"). Its first column is the item name.
  * Optional columns: "Type" (also "Equipment type" or "Category": the page groups items by it),
@@ -99,22 +99,23 @@ function equipmentReserve_(req) {
            (notified ? " The loaner team will contact you soon." : " The loaner team has it on their list and will be in touch.") };
 }
 
-// Everyone whose Role on the Members tab includes "loaners" (admins included). Falls back to the "loan contact" setting.
-function equipmentRecipients_(settings) {
+// The "Loan contact" setting plus everyone whose Role on the Members tab includes "loaners" (admins included).
+function equipmentRecipients_(settings, L) {
   var t = readTab_("Members"), cols = t.columns.map(function (c) { return c.toLowerCase(); });
   var ei = cols.indexOf("email"), ri = cols.indexOf("role"), out = [];
   if (ei >= 0 && ri >= 0) t.rows.forEach(function (r) {
     var e = String(r[ei] || "").trim();
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && jobsFrom_(r[ri]).indexOf("loaners") >= 0 && out.indexOf(e) < 0) out.push(e);
   });
-  var fallback = String(settings[SETTING_NAMES.loanContact] || "").trim();
-  if (!out.length && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fallback)) out.push(fallback);
+  // The "Loan contact" setting (the loaner Sheet's own Settings tab, else the Members Sheet's) is always emailed too.
+  var contact = String((L && L.contact) || settings[SETTING_NAMES.loanContact] || "").trim();
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact) && out.indexOf(contact) < 0) out.push(contact);
   return out;
 }
 
 function equipmentNotify_(v, item, L, settings) {
   if (MailApp.getRemainingDailyQuota() < 2) return false;
-  var to = equipmentRecipients_(settings), sent = false;
+  var to = equipmentRecipients_(settings, L), sent = false;
   var details = item.details.map(function (d) { return d.label + ": " + d.value; }).join("\n");
   if (to.length) {
     try {
@@ -170,7 +171,7 @@ function checkEquipmentSetup() {
   if (items.length && !items.some(function (it) { return it.type; })) Logger.log('Tip: add a "Type" column to the loaner list to group items into sections.');
   var sh = equipmentSheet_(L); equipmentColumns_(sh);
   Logger.log("Reservations tab is ready in " + sh.getParent().getName() + ".");
-  var to = equipmentRecipients_(s);
+  var to = equipmentRecipients_(s, L);
   Logger.log(to.length ? "Reservations will be emailed to: " + to.join(", ") : 'Nobody has the "loaners" Role, and Settings "Loan contact" is blank: reservations are saved but nobody is emailed.');
   Logger.log("Emails left today: " + MailApp.getRemainingDailyQuota());
 }

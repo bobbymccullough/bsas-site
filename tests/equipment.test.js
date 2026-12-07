@@ -4,7 +4,7 @@ const fs = require("fs"), vm = require("vm"), path = require("path"), assert = r
 const read = f => fs.readFileSync(path.join(__dirname, "../apps-script", f), "utf8");
 const tabs = {
   Members: [["Email", "Name", "Role", "Phone"], ["ann@example.com", "Ann Lee", "", "615-555-0100"], ["bob@example.com", "Bob Ray", "loaners", ""], ["cy@example.com", "Cy Poe", "admin", ""], ["di@example.com", "Di Fox", "calendar", ""]],
-  Settings: [["Setting", "Value"], ["Loan note", "Return it clean."]],
+  Settings: [["Setting", "Value"], ["Loan note", "Return it clean."], ["Loan contact", "loans@example.com"]],
   "Loaner equipment": [["Item", "Type", "Status", "Notes"], ["6in Dob", "Telescope", "Available", "Needs collimation"], ["10x50", "Binoculars", "On loan", ""], ["Star atlas", "", "Available", ""]]
 };
 const mails = [], props = {};
@@ -51,7 +51,7 @@ assert.strictEqual(tabs.Reservations.length, 2);
 const row = tabs.Reservations[1];
 assert.strictEqual(row[2], "6in Dob"); assert.strictEqual(row[5], "ann.other@example.com"); assert.strictEqual(row[9], "ann@example.com"); assert.strictEqual(row[8], "'=SUM(1)");
 // loaner team = loaners role + admin, not calendar-only
-assert.strictEqual(mails[0].to, "bob@example.com,cy@example.com");
+assert.strictEqual(mails[0].to, "bob@example.com,cy@example.com,loans@example.com");
 assert.strictEqual(mails[0].replyTo, "ann.other@example.com");
 assert.strictEqual(mails[1].to, "ann.other@example.com");
 console.log("equipment tests passed");
