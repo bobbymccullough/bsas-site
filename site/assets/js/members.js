@@ -121,7 +121,7 @@
     var html = '<div class="m-who"><span>Signed in as <b>' + esc(r.name || r.email) + '</b>' + (admin ? ' <span class="status go">Site Admin</span>' : "") + '</span>' +
       '<button class="btn btn-ghost" id="m-out" type="button">Sign out</button></div>' +
       '<div class="cards">' +
-      ' <a class="card m-card" href="equipment.html"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Browse club telescopes, binoculars and more by type, and reserve what you'd like to borrow.</p></a>' +
+      ' <a class="card m-card" href="equipment.html"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Browse club telescopes, binoculars and more by type, and reserve what you would like to borrow.</p></a>' +
       ' <a class="card m-card" href="#permit"><span class="k">Observe</span><h3>Natchez Trace permit</h3><p class="muted">The club permit for darker spots along the Trace after hours.</p></a>' +
       ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add an astrophoto or a club event photo to the members\' gallery. It could be the next Photo of the month.</p></a>' +
       ' <a class="card m-card" href="directory.html"><span class="k">Meet</span><h3>Member directory</h3><p class="muted">Find fellow members: what they observe or photograph, and how to reach them if they\'ve chosen to share.</p></a>' +
