@@ -226,7 +226,7 @@ function fetchAotEvents_() {
       var start = Utilities.parseDate(e.start_date, S.TIME_ZONE, "yyyy-MM-dd HH:mm:ss");
       var end = e.end_date ? Utilities.parseDate(e.end_date, S.TIME_ZONE, "yyyy-MM-dd HH:mm:ss") : new Date(start.getTime() + 2 * 3600 * 1000);
       if (end <= start) end = new Date(start.getTime() + 2 * 3600 * 1000);
-      var place = [v.venue, v.address, v.city, v.stateprovince || v.state].filter(function (x) { return x; }).join(", ");
+      var place = [v.venue, v.address, v.city, v.stateprovince || v.state].filter(function (x) { return x; }).map(stripTags_).join(", ");
       out.push({
         id: "aot:" + e.id, title: stripTags_(e.title || "Astronomy on Tap Nashville"),
         start: start, end: end, location: place,
@@ -255,10 +255,21 @@ function descriptionOther_(n) {
 }
 
 function stripTags_(s) {
-  return String(s || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
-    .replace(/&#8217;|&rsquo;/g, "'").replace(/&#8211;|&ndash;/g, "-").replace(/&#038;/g, "&")
-    .replace(/&quot;|&#8220;|&#8221;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-    .replace(/[ \t]+/g, " ").replace(/ ?\n ?/g, "\n").trim();
+  s = String(s || "").replace(/<[^>]+>/g, " ");
+  // Sites sometimes encode twice ("&amp;#8216;"), so decode until nothing changes.
+  for (var i = 0; i < 4; i++) {
+    var d = decodeEntities_(s);
+    if (d === s) break;
+    s = d;
+  }
+  return s.replace(/[ \t\u00a0]+/g, " ").replace(/ ?\n ?/g, "\n").trim();
+}
+function decodeEntities_(s) {
+  var named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "\u2019", lsquo: "\u2018",
+                rdquo: "\u201d", ldquo: "\u201c", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026" };
+  return s.replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(parseInt(n, 10)); })
+    .replace(/&#x([0-9a-f]+);/gi, function (m, n) { return String.fromCharCode(parseInt(n, 16)); })
+    .replace(/&([a-z]+);/gi, function (m, n) { return named.hasOwnProperty(n.toLowerCase()) ? named[n.toLowerCase()] : m; });
 }
 function slugOther_(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 function pad_(n) { n = String(n); return n.length < 2 ? "0" + n : n; }
