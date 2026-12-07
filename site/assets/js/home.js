@@ -31,7 +31,8 @@
       var same = near.filter(function (e) { return B.daysBetween(now, e.start) === day; });
       feat = same.filter(function (e) { return e.source === "BSAS"; })[0] || same[0]; // BSAS wins a same-day clash
     }
-    return { mode: "showcase", ev: cand[0], feat: forced === "showcase" ? null : feat, forced: !!forced };
+    return { mode: "showcase", ev: cand.filter(function (e) { return e.source === "BSAS"; })[0], // tile: BSAS events only
+       feat: forced === "showcase" ? null : feat, forced: !!forced };
   }
 
   function renderEventHero(ev, now, why) {
@@ -130,6 +131,7 @@
         esc(B.shortDate(next.start)) + "</b>" + esc(B.placeName(next)) + " · " + esc(B.time(next.start)) + " " + B.sourceTag(next) +
         (next.status ? '<div style="margin-top:8px">' + B.statusBadge(next) + "</div>" : "") + "</a>";
     }
+    else html += '<a class="tile" href="events.html"><span class="k">Next BSAS event</span><b>See all events</b>Nothing from BSAS on the calendar yet</a>';
     html += '<a class="tile" href="hatch.html"><span class="k">90th anniversary</span><b>Hatch Show poster</b>Limited run of 100 prints, $20 at meetings</a></div></div>';
     return html;
   }
