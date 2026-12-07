@@ -13,7 +13,7 @@
   function kindLabel(ev) {
     if (ev.membersOnly) return "Members' night";
     if (ev.kind === "meeting") return "Member meeting · public welcome";
-    if (ev.kind === "observing") return (/star party/i.test(ev.title) ? "Public star party" : "Public observing") + " · free, all ages";
+    if (B.isStarParty(ev)) return (/star party/i.test(ev.title) ? "Public star party" : "Public observing") + " · free, all ages";
     if (ev.kind === "outreach") return "Outreach event";
     return "Club event";
   }
@@ -126,7 +126,7 @@
     html += '<div class="wrap"><div class="tiles">' +
       '<a class="tile" href="#tonight"><span class="k">Tonight\'s sky</span><b id="tile-sky">Working it out…</b><span id="tile-sky-sub"></span><span class="tag-sky">SKY</span></a>';
     if (next) {
-      html += '<a class="tile" href="' + esc(B.eventUrl(next)) + '"><span class="k">Next ' + (next.kind === "meeting" ? "meeting" : next.kind === "observing" ? "star party" : "event") + "</span><b>" +
+      html += '<a class="tile" href="' + esc(B.eventUrl(next)) + '"><span class="k">Next ' + (next.kind === "meeting" ? "meeting" : B.isStarParty(next) ? "star party" : "event") + "</span><b>" +
         esc(B.shortDate(next.start)) + "</b>" + esc(B.placeName(next)) + " · " + esc(B.time(next.start)) + " " + B.sourceTag(next) +
         (next.status ? '<div style="margin-top:8px">' + B.statusBadge(next) + "</div>" : "") + "</a>";
     }

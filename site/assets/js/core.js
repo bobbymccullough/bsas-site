@@ -308,6 +308,12 @@
     if (ev.weatherDependent) return '<span class="status pending">' + (B.statusDeadline(ev) ? (long ? "Status posted by " : "Status by ") + B.statusDeadline(ev) : "Status posted on the day") + "</span>";
     return "";
   };
+  // "Star party" = any non-meeting event that carries a weather status (NSN star parties, and public-calendar
+  // events without NO STATUS). Member-calendar events and NO STATUS events are just "events".
+  B.isStarParty = function (ev) {
+    if (ev.source === "MEMBER ONLY" || ev.membersOnly || ev.kind === "meeting" || ev.noStatus) return false;
+    return ev.source === "BSAS" ? ev.kind === "observing" : !!ev.weatherDependent;
+  };
   B.sourceTag = function (ev) {
     return ev.source === "BSAS" ? '<span class="tag-bsas" title="Official BSAS event, also listed on NASA Night Sky Network">BSAS</span>'
       : ev.source === "MEMBER ONLY" ? '<span class="tag-member" title="Only visible to signed-in members">MEMBER ONLY</span>'
