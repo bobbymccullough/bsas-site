@@ -309,11 +309,13 @@
     if (ev.weatherDependent) return '<span class="status pending">' + (B.statusDeadline(ev) ? (long ? "Status posted by " : "Status by ") + B.statusDeadline(ev) : "Status posted on the day") + "</span>";
     return "";
   };
-  // "Star party" = any non-meeting event that carries a weather status (NSN star parties, and public-calendar
-  // events without NO STATUS). Member-calendar events and NO STATUS events are just "events".
+  // "Star party" = a non-meeting, non-member-only event that is an NSN/BSAS observing event, or has "star party"
+  // in its title or description, or shows a weather status. Everything else (NO STATUS events without that text, etc.) is an "event".
   B.isStarParty = function (ev) {
-    if (ev.source === "MEMBER ONLY" || ev.membersOnly || ev.kind === "meeting" || ev.noStatus) return false;
-    return ev.source === "BSAS" ? ev.kind === "observing" : !!ev.weatherDependent;
+    if (ev.source === "MEMBER ONLY" || ev.membersOnly || ev.kind === "meeting") return false;
+    if (ev.source === "BSAS" && ev.kind === "observing") return true;
+    if (ev.weatherDependent && !ev.noStatus) return true;
+    return /star[- ]?part(y|ies)/i.test((ev.title || "") + " " + (ev.description || ""));
   };
   B.sourceTag = function (ev) {
     return ev.source === "BSAS" ? '<span class="tag-bsas" title="Official BSAS event, also listed on NASA Night Sky Network">BSAS</span>'
