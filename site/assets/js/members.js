@@ -120,14 +120,19 @@
     var admin = (r.jobs && r.jobs.length > 0) || r.role === "admin";
     var html = '<div class="m-who"><span>Signed in as <b>' + esc(r.name || r.email) + '</b>' + (admin ? ' <span class="status go">Site Admin</span>' : "") + '</span>' +
       '<button class="btn btn-ghost" id="m-out" type="button">Sign out</button></div>' +
+      '<section class="m-sec" id="observe"><h2>Observe and Image</h2>' + (r.loaners && r.loaners.note ? "<p>" + esc(r.loaners.note) + "</p>" : "") +
       '<div class="cards">' +
       ' <a class="card m-card" href="equipment.html"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Browse club telescopes, binoculars and more by type, and reserve what you would like to borrow.</p></a>' +
-      ' <a class="card m-card" href="#permit"><span class="k">Observe</span><h3>Natchez Trace permit</h3><p class="muted">The club permit for darker spots along the Trace after hours.</p></a>' +
-      ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add an astrophoto or a club event photo to the members\' gallery. It could be the next Photo of the month.</p></a>' +
+      permitCard(r.permit) +
+      '</div></section>' +
+      '<section class="m-sec" id="community"><h2>Community</h2><div class="cards">' +
       ' <a class="card m-card" href="directory.html"><span class="k">Meet</span><h3>Member directory</h3><p class="muted">Find fellow members: what they observe or photograph, and how to reach them if they\'ve chosen to share.</p></a>' +
+      ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add an astrophoto or a club event photo to the members\' gallery. It could be the next Photo of the month.</p></a>' +
       ' <a class="card m-card" href="profile.html"><span class="k">You</span><h3>My profile</h3><p class="muted">Add a photo, a short bio and links, and choose what other members can see. Or keep it private.</p></a>' +
-      (admin ? ' <a class="card m-card" href="admin.html"><span class="k">Manage</span><h3>Site Admin</h3><p class="muted">Manage the website pages you look after: calendar, members, loaners, permit, leadership, links, FAQ and photos.</p></a>' : "") +
-      '</div>' + loanersHtml(r.loaners) + permitHtml(r.permit);
+      '</div></section>' +
+      (admin ? '<section class="m-sec" id="admin"><h2>Admin</h2><div class="cards">' +
+        ' <a class="card m-card" href="admin.html"><span class="k">Manage</span><h3>Site Admin</h3><p class="muted">Manage the website pages you look after: calendar, members, loaners, permit, leadership, links, FAQ and photos.</p></a>' +
+        '</div></section>' : "");
     show(html);
     document.getElementById("m-out").addEventListener("click", function () { signOut(); emailStep(); });
     var pb = document.getElementById("m-permit-btn");
@@ -135,18 +140,12 @@
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
 
-  function loanersHtml(L) {
-    L = L || {};
-    return '<section class="m-sec" id="loaners"><h2>Loaner equipment</h2>' + (L.note ? "<p>" + esc(L.note) + "</p>" : "") +
-      '<p><a class="btn btn-gold" href="equipment.html">See the equipment and reserve something</a></p></section>';
-  }
-
-  function permitHtml(P) {
+  function permitCard(P) {
     P = P || {};
-    return '<section class="m-sec" id="permit"><h2>Natchez Trace permit</h2>' +
-      (P.note ? "<p>" + esc(P.note) + "</p>" : "<p>Carry a copy of the club permit when you observe from the Trace's pull-offs after hours.</p>") +
+    return '<div class="card m-card" id="permit"><span class="k">Observe</span><h3>Natchez Trace permit</h3>' +
+      '<p class="muted">' + (P.note ? esc(P.note) : "The club permit for darker spots along the Trace after hours. Carry a copy when you observe from the pull-offs.") + '</p>' +
       (P.available ? '<p><button class="btn btn-gold" id="m-permit-btn" type="button">Download the permit</button></p><p class="m-msg" id="m-permit-msg" role="status" aria-live="polite"></p>'
-                   : '<p class="muted">The permit hasn\'t been added yet. Ask an officer.</p>') + "</section>";
+                   : '<p class="muted">The permit hasn\'t been added yet. Ask an officer.</p>') + '</div>';
   }
 
   function getPermit(btn, pass) {
