@@ -324,6 +324,38 @@ and an email goes to the address you choose. Do these steps only after the chang
 - **Who gets the emails:** the **Volunteer email** row on the Settings tab. Replying to the email answers the person directly.
 - **Spam:** robots are stopped by a hidden field and a minimum fill-in time; one email can send 3 offers an hour and the form 30 an hour.
 
+## Member profiles and the member directory (about 10 minutes)
+
+Signed-in members can make their own [profile](https://bobbymccullough.github.io/bsas-site/profile.html) (photo, short bio,
+observer or astrophotographer, links like Instagram and AstroBin, and optional phone and address) and browse the
+[member directory](https://bobbymccullough.github.io/bsas-site/directory.html). Do these steps only after the change is merged
+(the links below point to the merged files).
+
+### A. Add the scripts
+
+1. Open the Members Sheet ([Website: Members](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)) and click **Extensions → Apps Script**.
+2. Open **members-signin.gs**, select all (Ctrl+A) and delete. Open
+   [members-signin.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs),
+   click **Copy raw file**, and paste it in. Click **Save**.
+3. Click **+** next to **Files → Script**, name it **profiles**, then paste in
+   [profiles.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/profiles.gs) the same way. Click **Save**.
+4. Pick **checkProfilesSetup** in the function menu and click **Run**. If Google asks for permission, click **Review permissions → Allow**.
+   A **Member profiles** tab appears in the Sheet.
+5. Click **Deploy → Manage deployments →** the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
+
+### B. Try it
+
+1. Open [the members page](https://bobbymccullough.github.io/bsas-site/members.html), sign in, and open **My profile**. Name and email are filled in from the Members tab.
+2. Save a profile, then open the **Member directory** and click your card. Sign in as a second member to check what they see.
+
+### How privacy works
+
+- **Keep my profile private** hides the whole profile from the directory. A profile is only listed after its owner saves it.
+- Email, phone and address each have their own "show" box, off until ticked. Hidden details are never sent to other members' browsers.
+- Members can only change their own profile. Name and email always come from the Members tab; remove someone from it and they leave the directory at once.
+- The **Member profiles** tab holds phone numbers and addresses, so it is seen by anyone the Members Sheet is shared with (the `membership` job and admins).
+- Photos are shrunk to 240 pixels in the member's browser and kept inside the Sheet row, never as a public link.
+
 ## Officer jobs: who can update what (about 20 minutes)
 
 Each officer job gets its own Google file, so each person can only open the files for their job.

@@ -27,6 +27,7 @@
  * The permit can be one file ("Permit file") or a Drive folder ("Permit folder"): with a folder,
  * the newest file in it is the permit, so whoever looks after it just drops in each year's copy.
  *
+ * Member profiles and the directory live in profiles.gs, in this same project (see "Member profiles" in SETUP.md).
  * The photo gallery lives in photos.gs, in this same project (see "Photo gallery" in SETUP.md).
  *
  * To set up, see "Members sign-in" in SETUP.md. Nothing in this file needs changing.
@@ -82,6 +83,9 @@ function doPost(e) {
       case "volunteer":
         return json_(typeof handleVolunteer_ === "function" ? handleVolunteer_(req) : { ok: false, error: "not-set-up", message: "The volunteer form isn't switched on yet. Please email us instead." });
       default:
+        // Member profiles and the directory (profiles.gs, if it's been added to this project).
+        var profiles = typeof handleProfiles_ === "function" ? handleProfiles_(req) : null;
+        if (profiles) return json_(profiles);
         // The photo gallery (photos.gs, if it's been added to this project) handles its own actions.
         var photos = typeof handlePhotos_ === "function" ? handlePhotos_(req) : null;
         return json_(photos || { ok: false, error: "bad-request" });
