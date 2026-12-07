@@ -363,6 +363,19 @@ share = pagehead("Members' gallery","Share a photo","Add an astrophoto or a phot
 '''
 page("share-photo.html","Share a photo · BSAS","gallery.html",share,scripts=["assets/js/members.js","assets/js/photos.js","assets/js/share-photo.js"])
 
+# ---------------- Member profiles and directory (members only; see apps-script/profiles.gs) ----------------
+prof = pagehead("Members","My profile","Tell other members a little about you. Everything is optional, and you choose what is shown. Your profile is only ever visible to signed-in members.") + '''<div class="content"><div class="wrap">
+<div id="profile-app"><noscript><p>Turn on JavaScript to edit your profile.</p></noscript><p class="loading">Loading…</p></div>
+</div></div>
+'''
+page("profile.html","My profile · BSAS","members.html",prof,scripts=["assets/js/members.js","assets/js/profile.js"])
+
+directory = pagehead("Members","Member directory","Meet your fellow BSAS members. Only profiles their owners chose to share are listed, and only signed-in members can see this page.") + '''<div class="content"><div class="wrap">
+<div id="directory-app"><noscript><p>Turn on JavaScript to see the directory.</p></noscript><p class="loading">Loading…</p></div>
+</div></div>
+'''
+page("directory.html","Member directory · BSAS","members.html",directory,scripts=["assets/js/members.js","assets/js/directory.js"])
+
 # ---------------- Clear Sky Chart (public) ----------------
 clearsky = pagehead("Will it be clear?","Clear Sky Chart","The astronomer's forecast for Nashville: cloud cover, transparency and seeing, hour by hour for the next two days.") + '''<div class="content"><div class="wrap">
 <div class="csc"><a href="https://www.cleardarksky.com/c/NashTEkey.html" target="_blank" rel="noopener"><img src="https://www.cleardarksky.com/c/NashTEcsk.gif?c=468038" alt="Clear Sky Chart for Nashville, Tennessee: hour-by-hour forecast of cloud cover, transparency, seeing, darkness, wind, humidity and temperature" width="1284" height="408" loading="lazy"></a></div>
