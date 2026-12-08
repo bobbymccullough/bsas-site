@@ -438,6 +438,28 @@
       });
       dd.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { dd.open = false; }); });
     });
+    // "Demo date" link in the footer: type any date to see the site as of that day
+    var fb = document.querySelector(".foot-base");
+    if (fb) {
+      var dl = document.createElement("a");
+      dl.href = "#"; dl.id = "demo-date-link"; dl.textContent = "Demo date"; dl.style.marginLeft = "12px";
+      fb.appendChild(dl);
+      var panel = document.createElement("div");
+      panel.className = "demo-date-panel"; panel.hidden = true;
+      panel.innerHTML = '<label>Show the site as of <input type="date" id="demo-date-in" value="' + overrideDate + '"></label> ' +
+        '<button class="btn btn-gold" id="demo-date-go" type="button">Apply</button> <button class="btn btn-ghost" id="demo-date-clr" type="button">Back to today</button>';
+      document.body.appendChild(panel);
+      var reload = function (d) {
+        B.setDateOverride(d);
+        var u = new URL(location.href); u.searchParams.delete("date"); location.href = u.toString();
+      };
+      dl.addEventListener("click", function (e) { e.preventDefault(); panel.hidden = !panel.hidden; if (!panel.hidden) document.getElementById("demo-date-in").focus(); });
+      document.getElementById("demo-date-go").addEventListener("click", function () {
+        var v = document.getElementById("demo-date-in").value;
+        if (DATE_RE.test(v)) reload(v);
+      });
+      document.getElementById("demo-date-clr").addEventListener("click", function () { reload(""); });
+    }
     // Banner on every page while a date override is active
     if (overrideDate) {
       var nice = new Date(overrideDate + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
