@@ -296,6 +296,15 @@ function fetchAotEvents_() {
 
 /* ---- State parks (Tennessee, Kentucky) ------------------------------------ */
 
+/** Run by hand if Tennessee fails: logs exactly what the park site answers to Google's servers. Changes nothing. */
+function testTnAccess() {
+  var res = UrlFetchApp.fetch(OTHER_SETTINGS.TN_URL + "?search=astronomy", { muteHttpExceptions: true, followRedirects: true });
+  var body = res.getContentText("UTF-8");
+  Logger.log("HTTP " + res.getResponseCode() + ", " + body.length + " characters.");
+  Logger.log("Server headers: " + JSON.stringify(res.getHeaders()).slice(0, 600));
+  Logger.log("Start of answer: " + body.replace(/\s+/g, " ").slice(0, 300));
+}
+
 /** Tennessee: ask the park events page for each search word, then read each event's own page. */
 function fetchTnParkEvents_() {
   var S = OTHER_SETTINGS, links = {}, n = 0;
