@@ -729,7 +729,7 @@ Sky &amp; Telescope's [Transit Times of Jupiter's Great Red Spot](https://skyand
 page, and put the longitude and date it gives into `skyEvents.greatRedSpot` in `site/assets/js/config.js`
 (or send them to Claude).
 
-## Events from other groups: Dyer Observatory and Astronomy on Tap (about 10 minutes)
+## Events from other groups: Dyer, Astronomy on Tap and state parks (about 10 minutes)
 
 A second script next to the NSN copy adds events run by other groups to the club calendar, so the site is a
 one-stop shop. They show with the orange NON-BSAS tag as plain "events" (no weather status). Sources:
@@ -738,12 +738,20 @@ Barnard-Seyfert is skipped, because those are ours) and the Nashville chapter of
 [Astronomy on Tap](https://astronomyontap.org/locations/nashville-tn/) (Nashville only). Each event's description
 links back to its source. It's polite to send both groups a short note that the club lists their events.
 
+It also copies astronomy programs (words like astronomy, stargazing, star party, night sky, telescope, planetarium,
+meteor, eclipse) from the [Tennessee State Parks happenings](https://tnstateparks.com/happenings) and
+[Kentucky State Parks events](https://parks.ky.gov/events) pages, but only parks within about 200 miles of Nashville
+(`MAX_MILES` near the top of the file). The park's address puts the event on the site's map and sky box. If the same
+day already has an event at that park on the calendar, the copy is skipped. Other states can be added later with one
+reader function plus one line in `OTHER_SOURCES`. **If you already set this script up, just paste the new file over the
+old one (steps 1-3), run testOtherEvents, and you're done; the existing nightly trigger keeps working.**
+
 1. Open [script.google.com](https://script.google.com/) and click your **BSAS NSN sync** project.
 2. Next to **Files** click **+**, choose **Script**, and name it `other-events-sync`.
 3. Open [apps-script/other-events-sync.gs](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/other-events-sync.gs),
    click **Copy raw file** (top right of the code), paste it over everything in the new file, and click **Save**.
 4. In the function menu pick **testOtherEvents** and click **Run**. Allow permission if asked. The log should list
-   the Dyer events and the Astronomy on Tap Nashville events. If it shows an error, send the log to Claude.
+   the Dyer events, the Astronomy on Tap Nashville events and any state park astronomy events (the state park lists are often empty; that's fine). If it shows an error, send the log to Claude.
 5. Near the top of the file change `DRY_RUN: false` to `DRY_RUN: true`, **Save**, pick **syncOtherEvents** and **Run**.
    The log lists what it *would* add. Nothing changes.
 6. Set `DRY_RUN` back to `false`, **Save**, and **Run** syncOtherEvents again. The events appear in the calendar.

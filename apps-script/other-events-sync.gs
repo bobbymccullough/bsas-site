@@ -8,6 +8,10 @@
  *       because those are our own events and already come from NSN)
  *   2. Astronomy on Tap, Nashville chapter only  https://astronomyontap.org/locations/nashville-tn/
  *      (reads the public data feed of their calendar and keeps only Nashville events)
+ *   3. State park programs within about 200 miles of Nashville: Tennessee State Parks (tnstateparks.com)
+ *      and Kentucky State Parks (parks.ky.gov). Only astronomy-type programs are kept (words like
+ *      astronomy, stargazing, star party, night sky, telescope, planetarium, meteor, eclipse).
+ *      To add another state, write a reader like fetchTnParkEvents_ and add one line to OTHER_SOURCES.
  *
  * Runs once a night (see installOtherEventsTrigger). Like the NSN copy it ADDS new events,
  * UPDATES changed ones and REMOVES future ones that vanished from the source. It only ever
@@ -32,12 +36,33 @@ var OTHER_SETTINGS = {
   AOT_API: "https://astronomyontap.org/wp-json/tribe/events/v1/events?per_page=50&start_date={FROM}",
   AOT_PAGE: "https://astronomyontap.org/locations/nashville-tn/",
 
+  // State parks: keep events whose title or text mention any of these words.
+  PARK_KEYWORDS: /astronom|stargaz|star\s*gaz|star party|night sky|telescope|planetarium|meteor|eclipse|constellation|milky way|comet/i,
+  // The Tennessee site searches by word; we ask it once per word below, then check each event ourselves.
+  TN_URL: "https://tnstateparks.com/happenings",
+  TN_BASE: "https://tnstateparks.com",
+  TN_SEARCH_WORDS: ["astronomy", "stargazing", "star party", "night sky", "telescope", "meteor", "eclipse", "planetarium"],
+  TN_MAX_DETAIL_PAGES: 30,
+  KY_URL: "https://parks.ky.gov/events",
+  // Parks farther than this from Nashville are skipped (needs the address to be found on a map).
+  MAX_MILES: 200,
+  NASHVILLE: { lat: 36.1627, lon: -86.7816 },
+
   // Safety brake: stop if one source would lose more than this many future events in one night.
   MAX_DELETES_PER_SOURCE: 4,
 
   // true = only write to the log what it WOULD do. Use for the first test run.
   DRY_RUN: false
 };
+
+// One line per source. prefix = label inside the invisible event id; dedupe = skip events the calendar already has;
+// allowEmpty = "no matches tonight" is normal (state parks only sometimes run astronomy programs).
+var OTHER_SOURCES = [
+  { prefix: "dyer", name: "Vanderbilt Dyer Observatory", fetch: function () { return fetchDyerEvents_(); } },
+  { prefix: "aot",  name: "Astronomy on Tap Nashville",  fetch: function () { return fetchAotEvents_(); } },
+  { prefix: "tnsp", name: "Tennessee State Parks",       fetch: function () { return fetchTnParkEvents_(); }, dedupe: true, allowEmpty: true },
+  { prefix: "kysp", name: "Kentucky State Parks",        fetch: function () { return fetchKyParkEvents_(); }, dedupe: true, allowEmpty: true }
+];
 
 var OTHER_TAG = "otherEventId";   // invisible label, e.g. "dyer:2026-12-04:telescope-night" or "aot:1234"
 
@@ -46,12 +71,14 @@ function syncOtherEvents() {
   var cal = CalendarApp.getCalendarById(OTHER_SETTINGS.CALENDAR_ID);
   if (!cal) throw new Error("Can't open the club calendar. Check CALENDAR_ID in OTHER_SETTINGS.");
   var errors = [];
-  [["dyer", fetchDyerEvents_], ["aot", fetchAotEvents_]].forEach(function (src) {
+  OTHER_SOURCES.forEach(function (src) {
     try {
-      reconcileSource_(cal, src[0], src[1]());
+      var found = src.fetch();
+      if (src.dedupe) found = dropDuplicates_(cal, found);
+      reconcileSource_(cal, src.prefix, found, src.allowEmpty);
     } catch (e) {
-      Logger.log("PROBLEM with " + src[0] + ": " + e.message);
-      errors.push(src[0] + ": " + e.message);
+      Logger.log("PROBLEM with " + src.prefix + ": " + e.message);
+      errors.push(src.prefix + ": " + e.message);
     }
   });
   if (errors.length) throw new Error(errors.join("  |  "));
@@ -59,12 +86,15 @@ function syncOtherEvents() {
 
 /** Run by hand: shows what each source returns. Changes nothing. */
 function testOtherEvents() {
-  var d = fetchDyerEvents_();
-  Logger.log("Dyer Observatory: " + d.length + " events (own-club ones skipped).");
-  d.forEach(function (e) { Logger.log("  " + describeOther_(e)); });
-  var a = fetchAotEvents_();
-  Logger.log("Astronomy on Tap Nashville: " + a.length + " events.");
-  a.forEach(function (e) { Logger.log("  " + describeOther_(e)); });
+  OTHER_SOURCES.forEach(function (src) {
+    try {
+      var list = src.fetch();
+      Logger.log(src.name + ": " + list.length + " events.");
+      list.forEach(function (e) { Logger.log("  " + describeOther_(e)); });
+    } catch (e) {
+      Logger.log("PROBLEM reading " + src.name + ": " + e.message);
+    }
+  });
 }
 
 /** Run once by hand to schedule the nightly job (about 4 am). */
@@ -79,7 +109,7 @@ function installOtherEventsTrigger() {
 
 /* ------------------------------------------------------------------------- */
 
-function reconcileSource_(cal, prefix, events) {
+function reconcileSource_(cal, prefix, events, allowEmpty) {
   var S = OTHER_SETTINGS;
   var now = new Date();
   var from = new Date(now.getTime() - 24 * 3600 * 1000);
@@ -96,7 +126,7 @@ function reconcileSource_(cal, prefix, events) {
 
   // Brake 1: an empty answer while we hold upcoming events from this source = probably a hiccup.
   var existingCount = Object.keys(existing).length;
-  if (events.length === 0 && existingCount > 0) {
+  if (events.length === 0 && existingCount > 0 && !allowEmpty) {
     throw new Error(prefix + " returned no events but the calendar has " + existingCount +
                     " from it. Nothing was changed. If this repeats for several nights, check the source.");
   }
@@ -239,6 +269,169 @@ function fetchAotEvents_() {
   return out;
 }
 
+/* ---- State parks (Tennessee, Kentucky) ------------------------------------ */
+
+/** Tennessee: ask the park events page for each search word, then read each event's own page. */
+function fetchTnParkEvents_() {
+  var S = OTHER_SETTINGS, links = {}, n = 0;
+  S.TN_SEARCH_WORDS.forEach(function (w) {
+    var res = UrlFetchApp.fetch(S.TN_URL + "?search=" + encodeURIComponent(w), { muteHttpExceptions: true, followRedirects: true });
+    if (res.getResponseCode() !== 200) throw new Error("Tennessee State Parks search failed (HTTP " + res.getResponseCode() + ").");
+    var html = res.getContentText("UTF-8");
+    if (!/happenings/i.test(html)) throw new Error("Tennessee State Parks page looks different (page layout changed?).");
+    var m, re = /href="(\/events\/[^"#?]+)"/g;
+    while ((m = re.exec(html))) links[m[1]] = true;
+  });
+  var out = [], now = new Date(), cut = new Date(now.getTime() - 24 * 3600 * 1000), read = 0, failed = 0;
+  Object.keys(links).slice(0, S.TN_MAX_DETAIL_PAGES).forEach(function (path) {
+    var res = UrlFetchApp.fetch(S.TN_BASE + path, { muteHttpExceptions: true, followRedirects: true });
+    if (res.getResponseCode() !== 200) { failed++; return; }
+    var e = parseTnParkEvent_(res.getContentText("UTF-8"), path);
+    if (!e) { failed++; return; }
+    read++;
+    if (e.start < cut || !S.PARK_KEYWORDS.test(e.title + " " + e.blurb)) return;
+    if (S.DYER_SKIP_WORDS.test(e.title + " " + e.blurb)) return;
+    if (!parkInRange_(e)) return;
+    out.push(e);
+  });
+  if (failed && !read) throw new Error("Couldn't read any Tennessee State Parks event page (page layout changed?).");
+  return out;
+}
+
+function parseTnParkEvent_(html, path) {
+  var S = OTHER_SETTINGS;
+  var title = (/<h2 class="font-semibold">([\s\S]*?)<\/h2>/.exec(html) || [])[1];
+  var dateTxt = (/class="event-date[^"]*"[\s\S]*?<span>([\s\S]*?)<\/span>\s*<\/div>/.exec(html) || [])[1];
+  if (!title || !dateTxt) return null;
+  title = stripTags_(title).replace(/\s*\[[^\]]*\]\s*$/, "");   // "[5:00 PM]" tails are noise
+  dateTxt = stripTags_(dateTxt);
+  var park = stripTags_((/class="event-parks[^"]*"[\s\S]*?<a [^>]*>([\s\S]*?)<\/a>/.exec(html) || [])[1] || "");
+  var d = /([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/.exec(dateTxt.replace(/^[A-Za-z]{3},\s*/, ""));
+  if (!d) return null;
+  var times = dateTxt.match(/(\d{1,2})(?::(\d{2}))?\s*([AP])M/gi) || [];
+  var start = parkDate_(d[1], d[2], d[3], times[0] || "7:00 PM");
+  if (!start) return null;
+  var end = (times[1] && !/[A-Za-z]{3},/.test(dateTxt.split(/ to |–|-/)[1] || "")) ? parkDate_(d[1], d[2], d[3], times[1]) : null;
+  if (!end || end <= start) end = new Date(start.getTime() + 2 * 3600 * 1000);
+  var body = (/Event Details<\/h2>([\s\S]*?)<div class="event-info/.exec(html) || [])[1] || "";
+  var text = stripTags_(body.replace(/<\/(p|li|h\d)>/gi, "\n").replace(/<br\s*\/?>/gi, "\n"));
+  var coords = /Coordinates:\s*(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/i.exec(text);
+  var addr = /(\d+[^\n,]{3,40})\n([A-Za-z .'-]+,\s*TN\s*\d{5})/.exec(text);
+  var place = addr ? (park ? park + ", " : "") + addr[1] + ", " + addr[2] : (park ? park + ", Tennessee" : "Tennessee");
+  var link = (/href="(https:\/\/reserve\.tnstateparks\.com[^"]+)"/.exec(html) || [])[1] || (S.TN_BASE + path);
+  return {
+    id: "tnsp:" + slugOther_(path.split("/").pop()) + ":" + Utilities.formatDate(start, S.TIME_ZONE, "yyyy-MM-dd"),
+    title: title, start: start, end: end, location: place, park: park,
+    lat: coords ? parseFloat(coords[1]) : null, lon: coords ? parseFloat(coords[2]) : null,
+    blurb: text.replace(/\n{3,}/g, "\n\n").slice(0, 700), link: S.TN_BASE + path, register: link !== S.TN_BASE + path ? link : "",
+    source: "Tennessee State Parks", sourcePage: S.TN_BASE + path
+  };
+}
+
+/** Kentucky: the events page carries its whole list as data inside the page, so one fetch is enough. */
+function fetchKyParkEvents_() {
+  var S = OTHER_SETTINGS;
+  var res = UrlFetchApp.fetch(S.KY_URL, { muteHttpExceptions: true, followRedirects: true });
+  if (res.getResponseCode() !== 200) throw new Error("Kentucky State Parks page failed (HTTP " + res.getResponseCode() + ").");
+  var list = extractKyEvents_(res.getContentText("UTF-8"));
+  var out = [], now = new Date(), cut = new Date(now.getTime() - 24 * 3600 * 1000);
+  list.forEach(function (e) {
+    var text = stripTags_((e.content || "").replace(/<\/(p|li|h\d)>/gi, "\n")) + " " + stripTags_(e.summary || e.description || "");
+    if (!S.PARK_KEYWORDS.test(e.title + " " + text)) return;
+    if (S.DYER_SKIP_WORDS.test(e.title + " " + text)) return;
+    var loc = e.location || {};
+    var park = stripTags_(e.locationName || e.resolvedListingTitle || "");
+    var place = [park, loc.street, loc.city, "KY " + (loc.zip || "")].filter(function (x) { return x && x !== "KY "; }).join(", ");
+    var gm = /(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)\s*$/.exec(e.googleMapsLink || "");
+    var tm = /(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M/i.exec(text);
+    var dates = String(e.multiDates || "").split(",").filter(function (x) { return /^\d{8}$/.test(x); });
+    if (!dates.length) {
+      var ds = /([A-Za-z]+)\s+(\d{1,2})\s+(\d{4})/.exec(e.eventStart || "");
+      if (ds) dates = [ds[3] + pad_(monthNum_(ds[1]) + 1) + pad_(ds[2])];
+    }
+    dates.forEach(function (ymd) {
+      var start = Utilities.parseDate(ymd.slice(0, 4) + "-" + ymd.slice(4, 6) + "-" + ymd.slice(6, 8) + " " +
+        (tm ? pad_(parseInt(tm[1], 10) % 12 + (/p/i.test(tm[3]) ? 12 : 0)) + ":" + pad_(tm[2] || "00") : "20:00") + ":00",
+        S.TIME_ZONE, "yyyy-MM-dd HH:mm:ss");
+      if (start < cut) return;
+      var ev = {
+        id: "kysp:" + String(e.id).slice(0, 8) + ":" + ymd, title: stripTags_(e.title), start: start,
+        end: new Date(start.getTime() + 2 * 3600 * 1000), location: place, park: park,
+        lat: gm ? parseFloat(gm[1]) : null, lon: gm ? parseFloat(gm[2]) : null,
+        blurb: text.replace(/\n{3,}/g, "\n\n").trim().slice(0, 700), link: e.url || S.KY_URL,
+        source: "Kentucky State Parks", sourcePage: e.url || S.KY_URL
+      };
+      if (parkInRange_(ev)) out.push(ev);
+    });
+  });
+  return out;
+}
+
+/** Pulls the "events":[ ... ] list out of the Kentucky page (counting brackets, ignoring ones inside quotes). */
+function extractKyEvents_(html) {
+  var at = html.indexOf("ListEvents");
+  var s = at < 0 ? -1 : html.indexOf('"events":[', at);
+  if (s < 0) throw new Error("Kentucky State Parks page has no event list any more (page layout changed?).");
+  var i = s + 9, depth = 0, inStr = false, esc = false;
+  for (; i < html.length; i++) {
+    var c = html.charAt(i);
+    if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true;
+    else if (c === "[" || c === "{") depth++;
+    else if (c === "]" || c === "}") { depth--; if (depth === 0) break; }
+  }
+  try { return JSON.parse(html.slice(s + 9, i + 1)); }
+  catch (e) { throw new Error("Kentucky State Parks event list isn't readable data any more."); }
+}
+
+/** True if the park is within MAX_MILES of Nashville. If its place can't be found on a map, keep it. */
+function parkInRange_(ev) {
+  var S = OTHER_SETTINGS, lat = ev.lat, lon = ev.lon;
+  if (lat == null && typeof Maps !== "undefined") {
+    try {
+      var r = Maps.newGeocoder().setRegion("us").geocode(ev.location);
+      if (r && r.results && r.results.length) { lat = r.results[0].geometry.location.lat; lon = r.results[0].geometry.location.lng; ev.lat = lat; ev.lon = lon; }
+    } catch (e) { /* keep it */ }
+  }
+  if (lat == null) return true;
+  var rad = Math.PI / 180, dLat = (lat - S.NASHVILLE.lat) * rad, dLon = (lon - S.NASHVILLE.lon) * rad;
+  var h = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(S.NASHVILLE.lat * rad) * Math.cos(lat * rad) * Math.pow(Math.sin(dLon / 2), 2);
+  var miles = 3958.8 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  return miles <= S.MAX_MILES;
+}
+
+/** Drops events the calendar already has from someone else (e.g. a joint BSAS or NSN star party at the same park that day). */
+function dropDuplicates_(cal, events) {
+  if (!events.length) return events;
+  var S = OTHER_SETTINGS;
+  var from = new Date(Math.min.apply(null, events.map(function (e) { return e.start.getTime(); })) - 24 * 3600 * 1000);
+  var to = new Date(Math.max.apply(null, events.map(function (e) { return e.end.getTime(); })) + 24 * 3600 * 1000);
+  var mine = cal.getEvents(from, to).filter(function (ev) { return !ev.getTag(OTHER_TAG); });
+  return events.filter(function (e) {
+    var core = String(e.park || "").replace(/\b(state|resort|historic|natural|area|site|park)\b/gi, "").replace(/\s+/g, " ").trim().toLowerCase();
+    var day = Utilities.formatDate(e.start, S.TIME_ZONE, "yyyy-MM-dd");
+    var dup = mine.some(function (ev) {
+      if (Utilities.formatDate(ev.getStartTime(), S.TIME_ZONE, "yyyy-MM-dd") !== day) return false;
+      var blob = (ev.getTitle() + " " + (ev.getLocation() || "") + " " + (ev.getDescription() || "")).toLowerCase();
+      return (core.length > 3 && blob.indexOf(core) >= 0) || blob.indexOf(e.title.toLowerCase()) >= 0;
+    });
+    if (dup) Logger.log("  skipped (already on the calendar): " + describeOther_(e));
+    return !dup;
+  });
+}
+
+function parkDate_(mon, day, year, timeTxt) {
+  var m = monthNum_(mon);
+  var t = /(\d{1,2})(?::(\d{2}))?\s*([AP])M/i.exec(timeTxt);
+  if (m < 0 || !t) return null;
+  var h = parseInt(t[1], 10) % 12 + (/p/i.test(t[3]) ? 12 : 0);
+  return Utilities.parseDate(year + "-" + pad_(m + 1) + "-" + pad_(day) + " " + pad_(h) + ":" + (t[2] || "00") + ":00",
+    OTHER_SETTINGS.TIME_ZONE, "yyyy-MM-dd HH:mm:ss");
+}
+function monthNum_(name) {
+  return ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(String(name).slice(0, 3).toLowerCase());
+}
+
 /* ---- shared helpers --------------------------------------------------------- */
 
 /**
@@ -249,7 +442,9 @@ function descriptionOther_(n) {
   return "NON-BSAS NO STATUS\n" +
          (n.blurb ? n.blurb + "\n\n" : "") +
          "Run by " + n.source + ", not BSAS." +
+         (n.lat != null ? "\nMap: " + n.lat.toFixed(5) + ", " + n.lon.toFixed(5) : "") +
          (n.link ? "\nDetails and tickets: " + n.link : "") +
+         (n.register ? "\nRegister: " + n.register : "") +
          "\nSource: " + n.sourcePage +
          "\n(Copied automatically every night. Change it at the source, not here.)";
 }
