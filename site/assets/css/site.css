@@ -536,3 +536,10 @@ html.search-open{overflow:hidden}
 .demo-date-panel .btn-ghost{background:#fff;color:#3d2400;border:2px solid #5a3500}
 .demo-date-panel .btn-gold{background:#5a3500;color:#fff;border:2px solid #5a3500}
 .demo-date-panel label{color:#111}
+
+/* Star party hero: Tonight's sky and Coming up in the sky sit under the event card, full width, in columns */
+.sky-wide .sky-grid{grid-template-columns:minmax(0,1fr)}
+.sky-wide .tsky dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:10px 18px}
+.sky-wide .skyev ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px}
+.sky-wide .skyev li:first-child{border-top:1px solid #1a1e30}
+@media (max-width:860px){.sky-wide .tsky dl{grid-template-columns:auto minmax(0,1fr)}.sky-wide .skyev ul{display:block}.sky-wide .skyev li:first-child{border-top:0}}

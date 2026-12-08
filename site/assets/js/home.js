@@ -273,6 +273,11 @@
       var layout = pickLayout(res.events, now);
       document.body.setAttribute("data-layout", layout.mode);
       heroSlot.innerHTML = layout.swap ? renderEventHero(layout.feat, now, "", true) + renderTiles(layout.ev) : renderShowcaseHero(layout.ev, now);
+      // Star party hero: bring the sky sections up right under the event card, full width.
+      if (layout.swap && B.isStarParty(layout.feat)) {
+        var sky = $("tonight");
+        if (sky) { sky.classList.add("sky-wide"); heroSlot.parentNode.insertBefore(sky, heroSlot.nextSibling); }
+      }
       if (potm) applyPotm(potm); else potmReady.then(applyPotm);
       $("coming-src").textContent = res.note;
       $("coming-list").innerHTML = (layout.feat && !layout.swap ? renderEventHero(layout.feat, now, "") : "") + renderComingUp(res.events, layout.feat);
