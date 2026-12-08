@@ -62,7 +62,9 @@ var OTHER_SETTINGS = {
 var OTHER_SOURCES = [
   { prefix: "dyer", name: "Vanderbilt Dyer Observatory", fetch: function () { return fetchDyerEvents_(); } },
   { prefix: "aot",  name: "Astronomy on Tap Nashville",  fetch: function () { return fetchAotEvents_(); } },
-  { prefix: "tnsp", name: "Tennessee State Parks",       fetch: function () { return fetchTnParkEvents_(); }, dedupe: true, allowEmpty: true },
+  // Tennessee is OFF: tnstateparks.com answers Google's servers with "403 Forbidden". To turn it back on (after the
+  // park allows it or offers a feed), remove the two slashes in front of the next line.
+  // { prefix: "tnsp", name: "Tennessee State Parks",       fetch: function () { return fetchTnParkEvents_(); }, dedupe: true, allowEmpty: true },
   { prefix: "kysp", name: "Kentucky State Parks",        fetch: function () { return fetchKyParkEvents_(); }, dedupe: true, allowEmpty: true }
 ];
 
