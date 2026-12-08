@@ -739,8 +739,8 @@ Barnard-Seyfert is skipped, because those are ours) and the Nashville chapter of
 links back to its source. It's polite to send both groups a short note that the club lists their events.
 
 It also copies astronomy programs (words like astronomy, stargazing, star party, night sky, telescope, planetarium,
-meteor, eclipse) from the [Tennessee State Parks happenings](https://tnstateparks.com/happenings) and
-[Kentucky State Parks events](https://parks.ky.gov/events) pages, but only parks within about 200 miles of Nashville
+meteor, eclipse) from the [Kentucky State Parks events](https://parks.ky.gov/events) page (the Tennessee State Parks reader is built but switched off:
+their site answers Google's servers with "403 Forbidden"; see `OTHER_SOURCES` in the script to turn it on if they allow it), but only parks within about 200 miles of Nashville
 (`MAX_MILES` near the top of the file). The park's address puts the event on the site's map and sky box. If the same
 day already has an event at that park on the calendar, the copy is skipped. Other states can be added later with one
 reader function plus one line in `OTHER_SOURCES`. **If you already set this script up, just paste the new file over the

@@ -66,7 +66,7 @@ assert.ok(ky[0].location.includes("Cadiz") && ky[0].lat === 36.8);
 assert.strictEqual(ky[0].start.toISOString().slice(11, 16), "02:30", "8:30 pm Central parsed (fake zone -06:00)");
 assert.ok(ctx.descriptionOther_(ky[0]).includes("Map: 36.80000, -87.90000"));
 assert.ok(/^NON-BSAS NO STATUS/.test(ctx.descriptionOther_(ky[0])));
-assert.strictEqual(ctx.OTHER_SOURCES.map(x => x.prefix).join(), "dyer,aot,tnsp,kysp");
+assert.strictEqual(ctx.OTHER_SOURCES.map(x => x.prefix).join(), "dyer,aot,kysp");
 // duplicate check: a hand-added event at the same park that day hides the import
 const fakeCal = { getEvents: () => [{ getTag: () => "", getTitle: () => "BSAS star party", getLocation: () => "Cedars of Lebanon", getDescription: () => "", getStartTime: () => tn[0].start }] };
 assert.strictEqual(ctx.dropDuplicates_(fakeCal, tn).length, 0, "duplicate skipped");
