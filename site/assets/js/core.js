@@ -8,16 +8,23 @@
   /* ---------- "Now", with a test override (?date=2026-12-11) ---------- */
   var params = new URLSearchParams(location.search);
   B.params = params;
+  // The date comes from ?date= in the address, or else the one an admin set on the Members page (kept for this browser tab).
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var SKEY = "bsas-date-override";
+  function stored() { try { return sessionStorage.getItem(SKEY) || ""; } catch (e) { return ""; } }
+  var overrideDate = (params.get("date") && DATE_RE.test(params.get("date"))) ? params.get("date") : (DATE_RE.test(stored()) ? stored() : "");
+  B.dateOverride = function () { return overrideDate; };
+  B.setDateOverride = function (d) { try { if (d) sessionStorage.setItem(SKEY, d); else sessionStorage.removeItem(SKEY); } catch (e) {} };
   B.now = function () {
-    var d = params.get("date");
-    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
+    var d = overrideDate;
+    if (d) {
       // Pretend it's 3 pm Nashville time on that day.
       var p = d.split("-").map(Number);
       return B.zonedToDate(p[0], p[1], p[2], 15, 0);
     }
     return new Date();
   };
-  B.isPreviewDate = function () { return !!params.get("date"); };
+  B.isPreviewDate = function () { return !!overrideDate; };
 
   /* ---------- Time zone helpers ---------- */
   function tzParts(date) {
@@ -331,7 +338,7 @@
   };
   B.eventUrl = function (ev) {
     var u = "event.html?id=" + encodeURIComponent(ev.id);
-    if (B.params.get("date")) u += "&date=" + B.params.get("date");
+    if (overrideDate) u += "&date=" + overrideDate;
     return u;
   };
   // Text to safe HTML where web addresses (and www. addresses) are clickable and open in a new tab.
@@ -431,8 +438,20 @@
       });
       dd.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { dd.open = false; }); });
     });
+    // Banner on every page while a date override is active
+    if (overrideDate) {
+      var nice = new Date(overrideDate + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+      var bar = document.createElement("div");
+      bar.className = "date-banner"; bar.setAttribute("role", "status");
+      bar.innerHTML = "Showing the site as of <b>" + nice + "</b>. <a href=\"#\" id=\"date-back\">Back to today</a>";
+      document.body.insertBefore(bar, document.body.firstChild);
+      document.getElementById("date-back").addEventListener("click", function (e) {
+        e.preventDefault(); B.setDateOverride("");
+        var u = new URL(location.href); u.searchParams.delete("date"); location.href = u.toString();
+      });
+    }
     // Carry a test preview date (?date=YYYY-MM-DD) across internal links
-    var d = B.params.get("date");
+    var d = overrideDate;
     if (d) document.querySelectorAll('a[href$=".html"], a[href*=".html#"]').forEach(function (a) {
       var h = a.getAttribute("href");
       if (/^https?:/.test(h)) return;
