@@ -131,9 +131,22 @@
       ' <a class="card m-card" href="profile.html"><span class="k">You</span><h3>My profile</h3><p class="muted">Add a photo, a short bio and links, and choose what other members can see. Or keep it private.</p></a>' +
       '</div></section>' +
       (admin ? '<section class="m-sec" id="admin"><h2>Admin</h2><div class="cards">' +
+        ' <div class="card m-card" id="m-date"><span class="k">Preview</span><h3>Site date</h3><p class="muted">See the whole site as if it were another day, such as to look at past events. Only you see this, and only in this browser tab.</p>' +
+        '<p><input type="date" id="m-date-in" value="' + esc(window.BSAS.dateOverride()) + '" aria-label="Site date"> <button class="btn btn-gold" id="m-date-go" type="button">Apply</button> <button class="btn btn-ghost" id="m-date-clr" type="button">Back to today</button></p></div>' +
         ' <a class="card m-card" href="admin.html"><span class="k">Manage</span><h3>Site Admin</h3><p class="muted">Manage the website pages you look after: calendar, members, loaners, permit, leadership, links, FAQ and photos.</p></a>' +
         '</div></section>' : "");
     show(html);
+    var dgo = document.getElementById("m-date-go");
+    if (dgo) {
+      dgo.addEventListener("click", function () {
+        var v = document.getElementById("m-date-in").value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { document.getElementById("m-date-in").focus(); return; }
+        window.BSAS.setDateOverride(v); location.href = "events.html?date=" + v;
+      });
+      document.getElementById("m-date-clr").addEventListener("click", function () {
+        window.BSAS.setDateOverride(""); location.href = "members.html";
+      });
+    }
     document.getElementById("m-out").addEventListener("click", function () { signOut(); emailStep(); });
     var pb = document.getElementById("m-permit-btn");
     if (pb) pb.addEventListener("click", function () { getPermit(pb, pass); });
