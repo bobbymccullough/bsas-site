@@ -105,7 +105,7 @@ SKY_SCRIPTS = ["assets/vendor/astronomy.browser.min.js","assets/vendor/satellite
 home = '''<div id="hero-slot"><section class="hero-show"><div class="wrap"><div class="badge">90 years under Nashville skies</div><h1>The sky has been our meeting place since 1928.</h1><p class="lead">Free public star parties, monthly talks, and a community that will help you find your first galaxy.</p><div class="btns"><a class="btn btn-gold" href="faq.html">Start here: your first night out</a><a class="btn btn-ghost" href="events.html">See upcoming events</a></div></div></section></div>
 
 <section class="band" aria-labelledby="coming-h"><div class="wrap">
-  <div class="sec-head"><h2 id="coming-h">Coming up</h2><span class="src" id="coming-src">Club Google Calendar</span></div>
+  <div class="sec-head"><h2 id="coming-h">Coming events</h2><span class="src" id="coming-src">Club Google Calendar</span></div>
   <div id="coming-list"><noscript><p>Turn on JavaScript to see the live calendar, or <a href="events.html">open the events page</a>.</p></noscript><p class="loading">Loading the calendar…</p></div>
   <p style="margin:14px 0 0"><a href="events.html">All events and the cancellation policy &rarr;</a></p>
 </div></section>

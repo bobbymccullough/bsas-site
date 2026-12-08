@@ -1,4 +1,4 @@
-/* Homepage: smart switching hero, Coming up, Tonight's Sky, Sky events, ISS. */
+/* Homepage: smart switching hero, Coming events, Tonight's Sky, Sky events, ISS. */
 (function () {
   "use strict";
   var B = window.BSAS, CFG = window.BSAS_CONFIG, esc = B.esc;
@@ -22,7 +22,7 @@
 
   /* ---------- Smart switching ---------- */
   function pickLayout(events, now) {
-    // A BSAS event within smartSwitchDays takes over the hero. Any other near event is highlighted atop Coming up; the hero stays.
+    // A BSAS event within smartSwitchDays takes over the hero. Any other near event is highlighted atop Coming events; the hero stays.
     var forced = B.params.get("layout");
     var cand = events.filter(function (e) { return e.kind !== "other" && e.end >= now; });
     var near = cand.filter(function (e) { return B.daysBetween(now, e.start) <= CFG.smartSwitchDays; });
