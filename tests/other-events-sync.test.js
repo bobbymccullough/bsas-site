@@ -71,3 +71,30 @@ assert.strictEqual(ctx.OTHER_SOURCES.map(x => x.prefix).join(), "dyer,aot,tnsp,k
 const fakeCal = { getEvents: () => [{ getTag: () => "", getTitle: () => "BSAS star party", getLocation: () => "Cedars of Lebanon", getDescription: () => "", getStartTime: () => tn[0].start }] };
 assert.strictEqual(ctx.dropDuplicates_(fakeCal, tn).length, 0, "duplicate skipped");
 console.log("other-events-sync: ok");
+
+// --- hand-edit protection ---
+{
+  const tags = {};
+  const mk = (id, over) => { const o = { t: "T", s: new Date("2026-12-12T23:00:00Z"), e: new Date("2026-12-13T04:00:00Z"), l: "L", d: "D", tags: { otherEventId: id }, removed: false, ...over };
+    return { getTag: k => o.tags[k] || "", setTag: (k, v) => { o.tags[k] = v; }, getTitle: () => o.t, getStartTime: () => o.s, getEndTime: () => o.e, getLocation: () => o.l, getDescription: () => o.d,
+      setTitle: v => o.t = v, setTime: (a, b) => { o.s = a; o.e = b; }, setLocation: v => o.l = v, setDescription: v => o.d = v, deleteEvent: () => o.removed = true, o }; };
+  const mkctx = () => ctx;
+  const ev1 = mk("tnsp:a:2026-12-12", {}); ev1.o.tags.otherEventSum = ctx.fingerprintOther_("T", ev1.o.s, ev1.o.e, "L", "D"); ev1.o.t = "T (Status: GO)";   // officer edit
+  const ev2 = mk("tnsp:b:2026-12-12", {}); ev2.o.tags.otherEventSum = ctx.fingerprintOther_("T", ev2.o.s, ev2.o.e, "L", "D");                             // untouched, vanished from source
+  const created = [];
+  const cal = { getEvents: () => [ev1, ev2], createEvent: (...a) => { created.push(a[0]); return mk("x", {}); } };
+  const src = [{ id: "tnsp:a:2026-12-12", title: "New title", start: ev1.o.s, end: ev1.o.e, location: "L2", blurb: "", link: "", source: "S", sourcePage: "p" }];
+  ctx.reconcileSource_(cal, "tnsp", src, true);
+  assert.strictEqual(ev1.o.t, "T (Status: GO)", "hand-edited event not overwritten");
+  assert.strictEqual(ev1.o.removed, false);
+  assert.strictEqual(ev2.o.removed, true, "untouched vanished event is removed");
+  // edited event vanishing from the source is kept
+  const ev3 = mk("tnsp:c:2026-12-12", {}); ev3.o.tags.otherEventSum = "123";
+  ctx.reconcileSource_({ getEvents: () => [ev3], createEvent: () => { throw new Error("no"); } }, "tnsp", [], true);
+  assert.strictEqual(ev3.o.removed, false, "edited event kept when source drops it");
+  // same link + day under a new id: not duplicated
+  const ev4 = mk("tnsp:d:2026-12-12", { d: "NON-BSAS\nDetails and tickets: http://x/y" }); ev4.o.tags.otherEventSum = "999";
+  ctx.reconcileSource_({ getEvents: () => [ev4], createEvent: () => { throw new Error("duplicate created"); } }, "tnsp",
+    [{ id: "tnsp:d2:2026-12-12", title: "Moved", start: ev4.o.s, end: ev4.o.e, location: "", blurb: "", link: "http://x/y", source: "S", sourcePage: "p" }], true);
+  console.log("other-events protection: ok");
+}

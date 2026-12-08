@@ -16,6 +16,8 @@
  * Runs once a night (see installOtherEventsTrigger). Like the NSN copy it ADDS new events,
  * UPDATES changed ones and REMOVES future ones that vanished from the source. It only ever
  * touches events it created itself (labelled invisibly), never events officers add by hand.
+ * If an officer edits one of the copied events (title, time, place or description, e.g. to add a status),
+ * the script notices and leaves that event alone from then on: no updates, no removal, no duplicate.
  * Safety brakes: if a source can't be read or looks wrong, nothing from that source is changed
  * and the script owner gets the error email from Google.
  *
@@ -64,6 +66,7 @@ var OTHER_SOURCES = [
   { prefix: "kysp", name: "Kentucky State Parks",        fetch: function () { return fetchKyParkEvents_(); }, dedupe: true, allowEmpty: true }
 ];
 
+var OTHER_SUM_TAG = "otherEventSum";   // invisible fingerprint of what this script last wrote, to notice hand edits
 var OTHER_TAG = "otherEventId";   // invisible label, e.g. "dyer:2026-12-04:telescope-night" or "aot:1234"
 
 /** The nightly job. Also safe to run by hand. A problem with one source doesn't stop the other. */
@@ -124,6 +127,18 @@ function reconcileSource_(cal, prefix, events, allowEmpty) {
     if (id && id.indexOf(prefix + ":") === 0) existing[id] = ev;
   });
 
+  // An event someone has edited by hand since the script wrote it is PROTECTED: never updated, never removed.
+  var protectedEv = {}, protectedKeys = {};
+  Object.keys(existing).forEach(function (id) {
+    var ev = existing[id], sum = ev.getTag(OTHER_SUM_TAG);
+    if (sum && sum !== fingerprintOther_(ev.getTitle(), ev.getStartTime(), ev.getEndTime(), ev.getLocation(), ev.getDescription())) {
+      protectedEv[id] = true;
+      var m = /Details and tickets: (\S+)/.exec(ev.getDescription() || "");
+      protectedKeys[(m ? m[1] : "") + "|" + Utilities.formatDate(ev.getStartTime(), S.TIME_ZONE, "yyyy-MM-dd")] = true;
+    }
+  });
+  var nProtected = Object.keys(protectedEv).length;
+
   // Brake 1: an empty answer while we hold upcoming events from this source = probably a hiccup.
   var existingCount = Object.keys(existing).length;
   if (events.length === 0 && existingCount > 0 && !allowEmpty) {
@@ -132,7 +147,7 @@ function reconcileSource_(cal, prefix, events, allowEmpty) {
   }
   // Brake 2: too many removals at once.
   var toRemove = Object.keys(existing).filter(function (id) {
-    return !byId[id] && existing[id].getStartTime() > now;
+    return !byId[id] && !protectedEv[id] && existing[id].getStartTime() > now;
   });
   if (toRemove.length > S.MAX_DELETES_PER_SOURCE) {
     throw new Error(prefix + ": " + toRemove.length + " events would be removed in one night (limit " +
@@ -144,25 +159,35 @@ function reconcileSource_(cal, prefix, events, allowEmpty) {
     var ev = existing[n.id];
     var desc = descriptionOther_(n);
     if (!ev) {
+      // Same source page on the same day as a protected (hand-edited) event: it's the same event, don't duplicate it.
+      if (protectedKeys[(n.link || "") + "|" + Utilities.formatDate(n.start, S.TIME_ZONE, "yyyy-MM-dd")]) return;
       log.added.push(describeOther_(n));
       if (!S.DRY_RUN) {
         var c = cal.createEvent(n.title, n.start, n.end, { location: n.location, description: desc });
         c.setTag(OTHER_TAG, n.id);
+        c.setTag(OTHER_SUM_TAG, fingerprintOther_(n.title, n.start, n.end, n.location, desc));
       }
       return;
     }
+    if (protectedEv[n.id]) return;
     var changes = [];
     if (ev.getTitle() !== n.title) changes.push("title");
     if (ev.getStartTime().getTime() !== n.start.getTime() || ev.getEndTime().getTime() !== n.end.getTime()) changes.push("time");
     if ((ev.getLocation() || "") !== (n.location || "")) changes.push("place");
     if ((ev.getDescription() || "") !== desc) changes.push("description");
-    if (!changes.length) { log.unchanged++; return; }
+    if (!changes.length) {
+      log.unchanged++;
+      // Events copied before hand-edit protection existed get their fingerprint now.
+      if (!S.DRY_RUN && !ev.getTag(OTHER_SUM_TAG)) ev.setTag(OTHER_SUM_TAG, fingerprintOther_(n.title, n.start, n.end, n.location, desc));
+      return;
+    }
     log.updated.push(describeOther_(n) + " (" + changes.join(", ") + ")");
     if (S.DRY_RUN) return;
     ev.setTitle(n.title);
     ev.setTime(n.start, n.end);
     ev.setLocation(n.location || "");
     ev.setDescription(desc);
+    ev.setTag(OTHER_SUM_TAG, fingerprintOther_(n.title, n.start, n.end, n.location, desc));
   });
   toRemove.forEach(function (id) {
     log.removed.push(existing[id].getTitle() + " on " + fmtOther_(existing[id].getStartTime()));
@@ -171,7 +196,7 @@ function reconcileSource_(cal, prefix, events, allowEmpty) {
 
   Logger.log((S.DRY_RUN ? "DRY RUN (nothing changed). " : "") + prefix + ": " + events.length + " events. Added " +
              log.added.length + ", updated " + log.updated.length + ", removed " + log.removed.length +
-             ", unchanged " + log.unchanged + ".");
+             ", unchanged " + log.unchanged + (nProtected ? ", left alone because edited by hand " + nProtected : "") + ".");
   ["added", "updated", "removed"].forEach(function (k) {
     log[k].forEach(function (line) { Logger.log("  " + k + ": " + line); });
   });
@@ -465,6 +490,12 @@ function decodeEntities_(s) {
   return s.replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(parseInt(n, 10)); })
     .replace(/&#x([0-9a-f]+);/gi, function (m, n) { return String.fromCharCode(parseInt(n, 16)); })
     .replace(/&([a-z]+);/gi, function (m, n) { return named.hasOwnProperty(n.toLowerCase()) ? named[n.toLowerCase()] : m; });
+}
+/** A short fingerprint of an event's text and times. If it no longer matches, someone edited the event by hand. */
+function fingerprintOther_(title, start, end, location, desc) {
+  var str = [title || "", start.getTime(), end.getTime(), location || "", desc || ""].join("|"), h = 5381;
+  for (var i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+  return String(h);
 }
 function slugOther_(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 function pad_(n) { n = String(n); return n.length < 2 ? "0" + n : n; }

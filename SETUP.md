@@ -757,6 +757,13 @@ old one (steps 1-3), run testOtherEvents, and you're done; the existing nightly 
 6. Set `DRY_RUN` back to `false`, **Save**, and **Run** syncOtherEvents again. The events appear in the calendar.
 7. Pick **installOtherEventsTrigger** and **Run**. It now runs every night around 4 am.
 
+**Editing copied events:** officers can edit any copied event in Google Calendar (add a status, fix the title or time,
+add notes, mark it as a club-attended event). The script notices the edit and then leaves that event completely alone:
+no updates, no removal if the source drops it, and no duplicate if the source changes its link. To protect an event with
+no other change, add a harmless word to its description. (If the source moves an edited event to a new date, it appears
+as a new event; delete the old one by hand.) Events you haven't touched keep following the source. The log says how
+many were left alone.
+
 Safety: if a source can't be read or looks different, nothing from it is changed and Google emails you the error;
 if more than 4 events would disappear from one source in one night, it stops. It never touches events added by
 hand or copied from NSN.
