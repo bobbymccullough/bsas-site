@@ -48,7 +48,12 @@
         });
         root.innerHTML = html + "</ul>";
       }
-      draw("all");
+      var want = (new URLSearchParams(location.search).get("filter") || "all").toLowerCase();
+      if (want === "star-parties") want = "observing";
+      var btn = document.querySelector('.filters button[data-f="' + want + '"]');
+      if (!btn) { btn = document.querySelector('.filters button[data-f="all"]'); want = "all"; }
+      document.querySelectorAll(".filters button").forEach(function (x) { x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+      draw(want);
       document.querySelectorAll(".filters button").forEach(function (b) {
         b.addEventListener("click", function () {
           document.querySelectorAll(".filters button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
