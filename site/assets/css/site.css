@@ -530,3 +530,9 @@ html.search-open{overflow:hidden}
 
 .date-banner{background:#7a4b00;color:#fff;text-align:center;padding:8px 12px;font-size:.95rem;position:sticky;top:0;z-index:50}.date-banner a{color:#ffd98a;font-weight:700}
 .demo-date-panel{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#111;border:2px solid #7a4b00;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.4);z-index:100;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}.demo-date-panel[hidden]{display:none}
+.date-banner{background:#5a3500;color:#fff}
+.date-banner a{display:inline-block;margin-left:8px;padding:3px 12px;border-radius:6px;background:#fff;color:#3d2400;font-weight:700;text-decoration:none;border:2px solid #fff}
+.date-banner a:hover,.date-banner a:focus{background:#ffe3a3}
+.demo-date-panel .btn-ghost{background:#fff;color:#3d2400;border:2px solid #5a3500}
+.demo-date-panel .btn-gold{background:#5a3500;color:#fff;border:2px solid #5a3500}
+.demo-date-panel label{color:#111}
