@@ -55,7 +55,9 @@ var SETTING_NAMES = {
   outreachEmail: "outreach email",  // who is emailed about new event requests (star party, talk, etc.) (outreach.gs); never put it in the website
   outreachSheet: "outreach sheet",  // optional link to a separate Sheet for the requests (blank = a tab in this Sheet)
   volunteerEmail: "volunteer email", // who is emailed about new volunteer offers (volunteer.gs); never put it in the website
-  volunteerSheet: "volunteer sheet"  // optional link to a separate Sheet for the offers (blank = a tab in this Sheet)
+  volunteerSheet: "volunteer sheet", // optional link to a separate Sheet for the offers (blank = a tab in this Sheet)
+  feedbackEmail: "feedback email",   // who is emailed about new feedback from the Meet us page (feedback.gs); never put it in the website
+  feedbackSheet: "feedback sheet"    // optional link to a separate Sheet for the feedback (blank = a tab in this Sheet)
 };
 
 /* ---------------- Web app entry points ---------------- */
@@ -79,6 +81,9 @@ function doPost(e) {
       // The public "Request an event" form (outreach.gs, if it's been added to this project).
       case "outreach":
         return json_(typeof handleOutreach_ === "function" ? handleOutreach_(req) : { ok: false, error: "not-set-up", message: "The request form isn't switched on yet. Please email us instead." });
+      // The public feedback form on the Meet us page (feedback.gs, if it's been added to this project).
+      case "feedback":
+        return json_(typeof handleFeedback_ === "function" ? handleFeedback_(req) : { ok: false, error: "not-set-up", message: "The feedback form isn't switched on yet. Please email us instead." });
       // The public volunteer form (volunteer.gs, if it's been added to this project).
       case "volunteer":
         return json_(typeof handleVolunteer_ === "function" ? handleVolunteer_(req) : { ok: false, error: "not-set-up", message: "The volunteer form isn't switched on yet. Please email us instead." });

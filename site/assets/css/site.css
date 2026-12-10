@@ -266,8 +266,8 @@ ul.plain li{margin:0 0 6px}
 
 .offer-form{display:grid;gap:14px;margin:18px 0;padding:20px;background:#0e1222;border:1px solid var(--line2);border-radius:12px}
 .offer-form label{display:grid;gap:6px;font-weight:600;color:#fff}
-.offer-form input,.offer-form textarea{font:inherit;font-weight:400;font-size:16px;color:#fff;background:#151a2c;border:1px solid var(--line2);border-radius:8px;padding:10px 12px}
-.offer-form input:focus,.offer-form textarea:focus,.paypal-form select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.offer-form input,.offer-form textarea,.offer-form select{font:inherit;font-weight:400;font-size:16px;color:#fff;background:#151a2c;border:1px solid var(--line2);border-radius:8px;padding:10px 12px}
+.offer-form input:focus,.offer-form textarea:focus,.offer-form select:focus,.paypal-form select:focus{outline:2px solid var(--gold);outline-offset:1px}
 .offer-form .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .offer-form fieldset{border:1px solid var(--line2);border-radius:8px;padding:10px 14px 12px;margin:0}
 .offer-form legend{padding:0 6px;font-weight:600;color:#fff}

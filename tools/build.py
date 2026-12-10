@@ -21,7 +21,8 @@ SKY_MENU = [("index.html#tonight","Tonight's sky","What's up from Nashville toni
 RESOURCES_MENU = [("faq.html","FAQ","Answers for new visitors and beginners"),
                   ("links.html","Links","Handy astronomy tools, simulators and sites")]
 INVOLVED_MENU = [("volunteer.html","Volunteer","Offer your time and skills to the club"),
-                 ("outreach.html","Request an event","Ask BSAS to bring a telescope or a speaker to your group")]
+                 ("outreach.html","Request an event","Ask BSAS to bring a telescope or a speaker to your group"),
+                 ("meet-us.html","Meet us","Meetings, star parties, and a place to send feedback")]
 
 def drop_menu(label, menu, active):
     cur = any(h==active for h,_,_ in menu)
@@ -455,6 +456,51 @@ join = pagehead("Join and support","Join BSAS","Members keep star parties free f
 '''
 page("join.html","Join BSAS","join.html",join)
 
+
+# ---------------- Meet us (ways to meet the club + public feedback form) ----------------
+meet = pagehead("Meet us","Ways to meet BSAS","The easiest way to meet us is to show up. Everything below is free, and you don't have to be a member to come.") + '''<div class="content"><div class="wrap"><div class="prose">
+<div class="cards" id="meet-next">
+ <div class="card"><span class="k">Next meeting</span><p id="next-meeting" class="loading" style="margin:6px 0 0">Loading the calendar…</p></div>
+ <div class="card"><span class="k">Next star party</span><p id="next-starparty" class="loading" style="margin:6px 0 0">Loading the calendar…</p></div>
+</div>
+<h2>Monthly meetings</h2>
+<p>Unless the <a href="events.html?filter=meeting">calendar</a> says otherwise, BSAS meets on the <b>third Wednesday of each month</b> at <a href="https://warnerparks.org/" target="_blank" rel="noopener">Warner Park Nature Center</a>, 7311 Highway 100. Members or guest speakers talk about some part of astronomy or observing, and there is time to chat. Meetings are also streamed on Zoom for members and on <a href="live.html">YouTube</a>. <b>You don't have to be a member to come.</b></p>
+<h2>Star parties</h2>
+<p>BSAS runs free public star parties at parks around Nashville, often timed to a special sky event such as a lunar eclipse or a meteor shower. Members also lead star parties at area state parks, sharing telescopes with campers and visitors under darker skies. Bring your own telescope or just your eyes; red flashlights are best. Star parties depend on the weather, so each one gets an ON, WEATHER CHECK or CANCELLED word shortly before it starts. Check the <a href="events.html?filter=star-parties">upcoming star parties</a> before you go, and see the <a href="clearsky.html">Clear Sky Chart</a> for the forecast.</p>
+<p>New to all this? <a href="faq.html">Start with the FAQ</a>. Want a star party or a speaker for your own group? <a href="outreach.html">Request an event</a>.</p>
+<h2 id="feedback">Send us feedback</h2>
+<p>Met us, or tried to? Tell us how we're doing. Pick what your message is about, and it goes to the right BSAS member.</p>
+<div id="feedback-app">
+<form id="feedback-form" class="offer-form" novalidate>
+  <label>What is it about?
+    <select name="category" required>
+      <option value="">Choose one…</option>
+      <option value="club">Club</option>
+      <option value="members">Member(s)</option>
+      <option value="website">Website</option>
+      <option value="starparty">Star Party</option>
+      <option value="event">Other Event</option>
+      <option value="other">Something Else</option>
+    </select>
+  </label>
+  <div class="row2">
+    <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+  </div>
+  <label><span>Phone <span class="muted">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+  <label>Subject<input name="subject" maxlength="150" required></label>
+  <label>Description<textarea name="message" rows="6" maxlength="3000" required></textarea></label>
+  <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn btn-gold" type="submit">Send feedback</button>
+  <p class="m-msg" id="feedback-msg" role="status" aria-live="polite"></p>
+  <p class="small muted">We only use what you send to answer you. If you'd like a reply, make sure your email address is right.</p>
+</form>
+</div>
+</div></div></div>
+<noscript><div class="wrap"><p class="stub">The form needs JavaScript. Please <a href="mailto:info@bsasnashville.com">email us</a> instead.</p></div></noscript>
+'''
+page("meet-us.html","Meet us · BSAS","meet-us.html",meet,scripts=["assets/js/meet-us.js"])
+
 # ---------------- Contact ----------------
 contact = pagehead("Contact","Get in touch","Questions about star parties, joining, or bringing BSAS to your school or library.") + '''<div class="content"><div class="wrap"><div class="cards">
  <div class="card"><h3>Email</h3><p><a href="mailto:info@bsasnashville.com">info@bsasnashville.com</a></p><p class="muted" style="margin:0">General questions. We usually reply within a few days.</p></div>
@@ -462,7 +508,7 @@ contact = pagehead("Contact","Get in touch","Questions about star parties, joini
  <div class="card"><h3>Website</h3><p><a href="mailto:webmaster@bsasnashville.com">webmaster@bsasnashville.com</a></p><p class="muted" style="margin:0">Spotted a problem on this site? Let us know.</p></div>
  <div class="card"><h3>Mail</h3><p style="margin:0">Barnard-Seyfert Astronomical Society<br>P.O. Box 150713<br>Nashville, TN 37215-0713</p></div>
  <div class="card"><h3>Request an event</h3><p class="muted" style="margin:0 0 8px">Schools, scouts, libraries and clubs: ask us to bring telescopes or send a speaker.</p><p style="margin:0"><a href="outreach.html">Request an event</a></p></div>
- <div class="card"><h3>Meet us</h3><p class="muted" style="margin:0">The easiest way to meet the club is a monthly meeting or public star party. See the <a href="events.html">events page</a>.</p></div>
+ <a class="card" href="meet-us.html" style="display:block;color:inherit;text-decoration:none"><h3>Meet us</h3><p class="muted" style="margin:0 0 8px">The easiest way to meet the club is a monthly meeting or public star party. See where and when, and send us feedback.</p><p style="margin:0"><span class="link-like" style="color:var(--gold);text-decoration:underline">Ways to meet us &rarr;</span></p></a>
 </div></div></div>
 '''
 page("contact.html","Contact · BSAS","contact.html",contact)
