@@ -438,7 +438,7 @@
         var strip = rows.map(function (r) {
           return '<div class="cc-h" title="' + hr(r.t) + ": " + r.c + '% cloud"><span style="--cc:' + r.c + '"></span><em>' + hr(r.t).replace(/ (am|pm)/, "$1") + "</em></div>";
         }).join("");
-        return '<div class="fc"><h4>Cloud forecast <span class="tag-sky">SKY</span></h4><p class="fc-line"><b>' + B.esc(line) + "</b></p>" +
+        return '<div class="fc"><h4>Cloud forecast for ' + (ev.kind === "meeting" ? "meeting" : B.isStarParty(ev) ? "star party" : "event") + ' <span class="tag-sky">SKY</span></h4><p class="fc-line"><b>' + B.esc(line) + "</b></p>" +
           '<div class="cc-strip" style="grid-template-columns:repeat(' + rows.length + ',1fr)">' + strip + "</div>" +
           '<p class="small muted fc-layers">Low ' + first.lo + "% &middot; Mid " + first.mi + "% &middot; High " + first.hi + "% at " + hr(first.t) +
           ' (darker is clearer)</p><p class="small muted fc-note">A general weather-model forecast for the event\'s location, not the Clear Sky Chart. It can change, so check the status before you go. Data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p></div>';
