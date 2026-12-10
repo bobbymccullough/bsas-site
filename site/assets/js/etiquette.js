@@ -51,7 +51,7 @@
     order.forEach(function (s) {
       var intro = /^(intro|introduction)$/i.test(s) || s === "";
       html += intro ? '<section class="eq-sec prose">' : '<section class="eq-sec prose" id="' + esc(s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) + '"><h2>' + esc(s) + "</h2>";
-      var buf = [];
+      var buf = [], secRows = by[s];
       function flush() { if (buf.length) { html += listHtml(buf); buf = []; } }
       secRows.forEach(function (r) {
         if (r.indent === "p") { flush(); html += "<p>" + fmt(r.text) + "</p>"; } else buf.push(r);
