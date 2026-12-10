@@ -71,7 +71,7 @@
     M.call({ action: "etiquette", token: pass.token }).then(function (r) {
       if (!r.ok) {
         if (r.error === "signed-out") { M.signOut(); root.innerHTML = '<div class="stub">' + esc(r.message || "Please sign in again.") + ' <a class="btn btn-gold" href="members.html?next=etiquette.html">Sign in</a></div>'; }
-        else root.innerHTML = '<p class="stub">The guidelines aren\'t switched on yet. Ask an officer.</p>';
+        else root.innerHTML = '<p class="stub">The guidelines aren\'t switched on yet. Ask an officer.' + (r.message ? ' <span class="muted small">(' + esc(r.message) + ")</span>" : "") + "</p>";
         return;
       }
       render(r);
