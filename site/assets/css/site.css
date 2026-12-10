@@ -547,3 +547,16 @@ html.search-open{overflow:hidden}
 .sky-wide .skyev ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px}
 .sky-wide .skyev li:first-child{border-top:1px solid #1a1e30}
 @media (max-width:860px){.sky-wide .tsky dl{grid-template-columns:auto minmax(0,1fr)}.sky-wide .skyev ul{display:block}.sky-wide .skyev li:first-child{border-top:0}}
+
+/* Admin guide */
+.guide-banner{border-width:2px}
+.howto{margin:8px 0 0;font-size:14px}
+.gtable{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:15px}
+.gtable th,.gtable td{border:1px solid #2a3050;padding:8px 10px;text-align:left;vertical-align:top}
+.gtable th{background:#0b0d18;color:var(--gold)}
+.gtable ol{margin:0;padding-left:20px}
+.gsec{margin:0 0 34px;scroll-margin-top:80px}
+.gsec h3{margin:22px 0 8px}
+.gsec code{background:#0b0d18;padding:1px 5px;border-radius:4px;font-size:.92em}
+.gsec ol,.gsec ul{line-height:1.55}
+@media (max-width:700px){.gtable{display:block;overflow-x:auto}}

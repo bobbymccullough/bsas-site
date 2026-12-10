@@ -88,3 +88,12 @@ Astronomy Engine (MIT licence) and satellite.js (MIT licence) power the sky feat
 Comets: COBS, the Comet Observation Database. Asteroids: NASA JPL Solar System Dynamics. Jupiter's central meridian: Meeus,
 *Astronomical Algorithms*, chapter 43.
 Messier data from d3-celestial by Olaf Frohn (BSD-3-Clause licence).
+
+## Keeping the admin guide current (required)
+
+The Site Admin page links to an **Admin guide** (`site/admin-guide.html`, shown only to signed-in admins) that explains how to
+manage every Google Sheet, the calendars, the permit folder, photos, forms and the nightly jobs. Its content is one file:
+**`tools/admin_guide.py`** (sections of plain HTML). **Any pull request that changes a feature, Sheet, tab or column,
+Settings row, Role word, script in `apps-script/`, timer or admin card must also update the matching section of that file**,
+then run `python3 tools/build.py`. The repository is public: that file must never contain personal emails, phone numbers,
+passwords or keys; link to club files with the `F("configKey", "words")` helper (links come from `config.js`).

@@ -22,6 +22,7 @@ need those when setting something up from scratch.
 6. [When something goes wrong](#6-when-something-goes-wrong)
 7. [Moving to the club Google account (placeholder)](#7-moving-to-the-club-google-account-placeholder)
 8. [Handing over to a new webmaster](#8-handing-over-to-a-new-webmaster)
+9. [Keeping the admin guide current](#9-keeping-the-admin-guide-current-required)
 
 ---
 
@@ -462,3 +463,14 @@ What gets moved (step-by-step instructions are in [SETUP.md → Moving to the cl
 2. Whoever manages the bsasnashville.com domain points it at GitHub (see [SETUP.md Part 4](SETUP.md#part-4-betabsasnashvillecom-optional-any-time)).
 3. The webmaster switches off "test site" mode so search engines can list the site, and updates any links in this handbook.
 4. Remove test rows from the Sheets (for example the "WebMonster" row on the Leadership Sheet and test members).
+
+---
+
+## 9. Keeping the admin guide current (required)
+
+The Site Admin page links to an **Admin guide** (`site/admin-guide.html`, shown only to signed-in admins) that explains how to
+manage every Google Sheet, the calendars, the permit folder, photos, forms and the nightly jobs. Its content is one file:
+**`tools/admin_guide.py`** (sections of plain HTML). **Any pull request that changes a feature, Sheet, tab or column,
+Settings row, Role word, script in `apps-script/`, timer or admin card must also update the matching section of that file**,
+then run `python3 tools/build.py`. The repository is public: that file must never contain personal emails, phone numbers,
+passwords or keys; link to club files with the `F("configKey", "words")` helper (links come from `config.js`).
