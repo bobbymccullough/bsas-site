@@ -33,7 +33,7 @@ function handleEtiquette_(req) {
   if (req.action !== "etiquette") return null;
   var who = checkPass_(req.token);
   if (!who) return signedOut_();
-  var s = settings_(), id = fileId_(s[ETIQUETTE.SETTING]), sh, url = "";
+  var s = settings_(), id = fileId_(s[ETIQUETTE.SETTING.toLowerCase()]), sh, url = "";
   if (id) { var book = SpreadsheetApp.openById(id); sh = book.getSheetByName(ETIQUETTE.TAB) || book.getSheets()[0]; url = book.getUrl(); }
   else sh = SpreadsheetApp.getActive().getSheetByName(ETIQUETTE.TAB);
   if (!sh) return { ok: false, error: "not-set-up", message: "The guidelines aren't set up yet." };
@@ -59,7 +59,7 @@ function handleEtiquette_(req) {
  */
 function setupEtiquette() {
   var s = settings_();
-  if (fileId_(s[ETIQUETTE.SETTING])) { Logger.log("Already set up: " + s[ETIQUETTE.SETTING]); return; }
+  if (fileId_(s[ETIQUETTE.SETTING.toLowerCase()])) { Logger.log("Already set up: " + s[ETIQUETTE.SETTING.toLowerCase()]); return; }
   var book = SpreadsheetApp.create(ETIQUETTE.SHEET_NAME);
   try { if (typeof SHARING !== "undefined" && SHARING.websiteFolder) DriveApp.getFileById(book.getId()).moveTo(DriveApp.getFolderById(SHARING.websiteFolder)); }
   catch (err) { Logger.log("Couldn't open the BSAS Website folder, so the Sheet is in My Drive: " + err.message); }
@@ -99,8 +99,8 @@ function etiquetteSetSetting_(name, value) {
 }
 
 function checkEtiquetteSetup() {
-  var s = settings_(), id = fileId_(s[ETIQUETTE.SETTING]);
-  Logger.log(id ? "Etiquette Sheet: " + s[ETIQUETTE.SETTING] : "Etiquette Sheet: NOT set. Run setupEtiquette first.");
+  var s = settings_(), id = fileId_(s[ETIQUETTE.SETTING.toLowerCase()]);
+  Logger.log(id ? "Etiquette Sheet: " + s[ETIQUETTE.SETTING.toLowerCase()] : "Etiquette Sheet: NOT set. Run setupEtiquette first.");
 }
 
 // The club's guidelines as of December 2026: [Section, Location, Indent, Text]
