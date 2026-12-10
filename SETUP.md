@@ -324,6 +324,46 @@ and an email goes to the address you choose. Do these steps only after the chang
 - **Who gets the emails:** the **Volunteer email** row on the Settings tab. Replying to the email answers the person directly.
 - **Spam:** robots are stopped by a hidden field and a minimum fill-in time; one email can send 3 offers an hour and the form 30 an hour.
 
+## Feedback from the Meet us page (about 10 minutes)
+
+The [Contact page](https://bobbymccullough.github.io/bsas-site/contact.html) has a **Meet us** card that opens
+[the Meet us page](https://bobbymccullough.github.io/bsas-site/meet-us.html): where and when to meet the club, and a feedback form
+(Club, Member(s), Website, Star Party, Other Event, Something Else). Each message becomes a row in a Google Sheet and an email goes to
+the address you choose. Do these steps only after the change is merged (the links below point to the merged files).
+
+### A. Tell the script (the Settings tab)
+
+1. Open the Members Sheet ([Website: Members](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit)) and click the **Settings** tab.
+2. On a new row, type **Feedback email** in column A and **the address that should receive feedback** in column B. Type it yourself;
+   it lives only in this Sheet. Several addresses can be separated by commas.
+3. Optional, to send one category somewhere else: add rows named **Feedback email Club**, **Feedback email Members**,
+   **Feedback email Website**, **Feedback email Star Party**, **Feedback email Other Event** or **Feedback email Something Else**
+   with that category's address in column B. Any category without its own row uses **Feedback email**.
+4. Optional: **Feedback sheet** with a link to a separate Google Sheet. Leave it out and messages go into a **Feedback** tab of the Members Sheet.
+
+### B. Add the scripts
+
+1. In the Members Sheet click **Extensions → Apps Script**.
+2. Open **members-signin.gs**, select all (Ctrl+A) and delete. Open
+   [members-signin.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs),
+   click **Copy raw file**, and paste it in. Click **Save**.
+3. Click **+** next to **Files → Script**, name it **feedback**, then paste in
+   [feedback.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/feedback.gs) the same way. Click **Save**.
+4. Pick **checkFeedbackSetup** in the function menu and click **Run**. If Google asks for permission, click **Review permissions → Allow**.
+   The log must say the feedback email is set.
+5. Click **Deploy → Manage deployments →** the pencil icon → Version **New version** → **Deploy**. The URL stays the same.
+
+### C. Try it
+
+1. Open [the form](https://bobbymccullough.github.io/bsas-site/meet-us.html#feedback) and send a test message.
+2. Within a minute an email arrives, and a row appears in the **Feedback** tab with Status **New**. Delete the test row.
+
+### Day to day
+
+- **Status:** `New`, `Replied`, `Done`, `No action`. Only for keeping track.
+- **Replying:** reply to the email; it goes straight to the visitor.
+- **Spam:** a hidden field and a minimum fill-in time stop robots; one email can send 3 messages an hour and the form 30 an hour.
+
 ## Member profiles and the member directory (about 10 minutes)
 
 Signed-in members can make their own [profile](https://bobbymccullough.github.io/bsas-site/profile.html) (photo, short bio,

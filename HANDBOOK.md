@@ -255,6 +255,13 @@ People offer to help on the [volunteer form](https://bobbymccullough.github.io/b
 - **New offer:** an email goes to the address in the **Volunteer email** row of the Members Sheet's Settings tab (its Reply button answers the person), and a row appears in the **Volunteer offers** tab with Status **New**.
 - **Keep track:** change Status to **Contacted**, **Placed** or **Not now**. Nothing else happens automatically.
 
+### Feedback from the Meet us page
+
+Visitors send feedback from the [Meet us page](https://bobbymccullough.github.io/bsas-site/meet-us.html#feedback), choosing Club, Member(s), Website, Star Party, Other Event or Something Else.
+
+- **New message:** an email goes to the **Feedback email** row of the Members Sheet's Settings tab (or to the category's own row, such as **Feedback email Website**). Reply answers the visitor. A row appears in the **Feedback** tab with Status **New**.
+- **Keep track:** change Status to **Replied**, **Done** or **No action**.
+
 ### Photos (job: `photos`)
 
 Everything is done on the website itself, signed in.
