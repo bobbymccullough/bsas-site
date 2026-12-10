@@ -46,10 +46,12 @@
         (!cancelled ? '<a class="btn btn-ghost" href="' + esc(B.googleCalUrl(ev)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>' +
           '<a class="btn btn-ghost" download="bsas-event.ics" href="' + B.icsDownload(ev) + '">Add to Apple or Outlook calendar</a>' : "") +
         '<button class="btn btn-ghost" type="button" id="share-btn">Share this event</button>' +
+        '<div data-fc></div>' +
         '<div class="tsky" id="ev-sky"><h3 style="font-size:18px">Sky that night</h3><p class="loading">Working it out…</p></div>' +
         "</aside></div>";
       root.innerHTML = html;
 
+      B.fillForecast(root, ev);
       // Work out the sky for the event's own spot: where is it, and how dark is it there?
       var bm = (ev.description || "").match(/\bbortle(?:\s*(?:class|scale))?\s*[:#]?\s*([1-9])\b/i);
       var skyP = ev.membersOnly || !ev.location ? Promise.resolve(null) : Promise.race([B.geocode(ev), new Promise(function (r) { setTimeout(r, 5000, null); })]);
