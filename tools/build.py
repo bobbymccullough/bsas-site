@@ -391,6 +391,13 @@ equip = pagehead("Members","Loaner equipment","Borrow club telescopes, binocular
 '''
 page("equipment.html","Loaner equipment · BSAS","members.html",equip,scripts=["assets/js/members.js","assets/js/equipment.js"])
 
+# ---------------- Star party etiquette (members only; words come from a Sheet, see apps-script/etiquette.gs) ----------------
+etiq = pagehead("Members","Etiquette and Guidelines for BSAS Star Parties","How we share the field: what to bring, when to arrive, and the things that help every star party go smoothly. Members only.") + '''<div class="content"><div class="wrap">
+<div id="etiquette-app"><noscript><p>Turn on JavaScript to read the guidelines.</p></noscript><p class="loading">Loading…</p></div>
+</div></div>
+'''
+page("etiquette.html","Star party etiquette · BSAS","members.html",etiq,scripts=["assets/js/members.js","assets/js/etiquette.js"])
+
 # ---------------- Clear Sky Chart (public) ----------------
 clearsky = pagehead("Will it be clear?","Clear Sky Chart","The astronomer's forecast for Nashville: cloud cover, transparency and seeing, hour by hour for the next two days.") + '''<div class="content"><div class="wrap">
 <div class="csc"><a href="https://www.cleardarksky.com/c/NashTEkey.html" target="_blank" rel="noopener"><img src="https://www.cleardarksky.com/c/NashTEcsk.gif?c=468038" alt="Clear Sky Chart for Nashville, Tennessee: hour-by-hour forecast of cloud cover, transparency, seeing, darkness, wind, humidity and temperature" width="1284" height="408" loading="lazy"></a></div>
@@ -722,6 +729,7 @@ admin = pagehead("Site Admin","Manage the website","Where you manage certain web
  <div class="card" data-job="links"><span class="k">Links</span><h3>Astronomy links page</h3><p>The public Links page. One row per link: Category, Name, Link, Description. New categories appear on their own; leave Link blank to hide a row.</p><p><a data-admin="linksSheet" href="#">Links Sheet</a></p></div>
  <div class="card" data-job="faq"><span class="k">FAQ</span><h3>Questions newcomers ask</h3><p>The FAQ page. One row per question: Group, Question, Short answer, Full answer. Plain text; <b>[words](events.html)</b> makes a link.</p><p><a data-admin="faqSheet" href="#">FAQ Sheet</a></p></div>
  <div class="card" data-job="outreach"><span class="k">Outreach</span><h3>Event requests</h3><p>Requests from the public form land here, one row each, with Status <b>New</b>. Set Status to <b>Accepted</b> to put the event on the members-only calendar (within 15 minutes; its description carries the group's contact details and notes for members), or <b>Declined</b>. You also get an email for each new request.</p><p><a data-admin="outreachSheet" href="#">Outreach requests</a></p></div>
+ <div class="card" data-job="etiquette"><span class="k">Star parties</span><h3>Star party etiquette</h3><p>The members-only "Etiquette and Guidelines for BSAS Star Parties" page. Edit its Google Sheet (one row per line: Section, Location, Indent, Text) and the page follows within a minute.</p><p><a href="etiquette.html">Open the page</a> (it has an edit button for you)</p></div>
  <div class="card" data-job="photos"><span class="k">Photos</span><h3>Gallery and Photo of the month</h3><p>On the Gallery page (signed in) you get buttons on each photo: <b>Make Photo of the month</b>, <b>Keep</b>, <b>Hide</b> and <b>Remove</b>. Add photos for anyone, with their credit, on Share a photo.</p><p><a href="gallery.html">Manage the gallery</a> · <a href="share-photo.html">Share a photo</a></p></div>
 </div>
 <h2>If a link says "You need access"</h2>

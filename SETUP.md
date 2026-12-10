@@ -396,6 +396,20 @@ observer or astrophotographer, links like Instagram and AstroBin, and optional p
 - The **Member profiles** tab holds phone numbers and addresses, so it is seen by anyone the Members Sheet is shared with (the `membership` job and admins).
 - Photos are shrunk to 240 pixels in the member's browser and kept inside the Sheet row, never as a public link.
 
+## Star party etiquette page (about 10 minutes)
+
+Members-only page "Etiquette and Guidelines for BSAS Star Parties" ([etiquette.html](https://bobbymccullough.github.io/bsas-site/etiquette.html)), found in the Members area under **Observe and Image**. Its words live in a Google Sheet ("Website: Star party etiquette"), not in the website, so people with the `etiquette` job (or admins) can edit them. Do these steps only after the change is merged.
+
+1. In the Members Sheet click **Extensions → Apps Script**.
+2. Open **members-signin.gs**, select all, delete, and paste in [members-signin.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/members-signin.gs) (**Copy raw file**). Do the same for **sharing-sync.gs** with [sharing-sync.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/sharing-sync.gs). Save.
+3. Click **+** next to **Files → Script**, name it **etiquette**, paste in [etiquette.gs on GitHub](https://github.com/bobbymccullough/bsas-site/blob/main/apps-script/etiquette.gs). Save.
+4. Pick **setupEtiquette** and click **Run** (allow permissions if asked). It creates the Sheet with today's guidelines in the BSAS Website folder and writes its link in the Settings tab (row "Etiquette sheet").
+5. Click **Deploy → Manage deployments →** pencil → Version **New version** → **Deploy**.
+6. Sign in at [the Members area](https://bobbymccullough.github.io/bsas-site/members.html) and open **Star party etiquette**.
+7. To let an officer edit it, type `etiquette` in their **Role** cell in the [Members Sheet](https://docs.google.com/spreadsheets/d/1tptPgAoDXInfXuMzR3MvVvbBNhtRuEADzWkqDVTQEz0/edit); the hourly sharing sync gives them access.
+
+Editing: one row per line. Columns **Section** (Public Parties, Member Parties; "Intro" is the opening text), **Location** (a park name groups its rows), **Indent** (0, 1, 2, or `p` for a paragraph), **Text** (`**bold**` and `[words](https://link)` work). The Sheet's "How to edit" tab says the same.
+
 ## Officer jobs: who can update what (about 20 minutes)
 
 Each officer job gets its own Google file, so each person can only open the files for their job.
@@ -410,6 +424,7 @@ The website shows each officer only the cards for their jobs on the Site Admin p
 | `leadership` | Officers and directors on the About page | Website: Leadership (Sheet) |
 | `links` | The public Astronomy links page | Website: Links (Sheet) |
 | `faq` | The FAQ page | Website: FAQ (Sheet) |
+| `etiquette` | The members-only star party guidelines page | Website: Star party etiquette (Sheet) |
 | `photos` | Photo of the month (coming later) | Photo folder |
 | `admin` | Everything above | The whole BSAS Website folder |
 

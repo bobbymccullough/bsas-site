@@ -10,7 +10,7 @@
 import html, json, re
 from html.parser import HTMLParser
 
-SKIP = {"admin.html", "share-photo.html", "profile.html", "directory.html", "equipment.html", "stop-scope-creep.html", "event.html"}
+SKIP = {"admin.html", "share-photo.html", "profile.html", "directory.html", "equipment.html", "etiquette.html", "stop-scope-creep.html", "event.html"}
 # Bits of a page that aren't real content: scripts, "Loading..." notes.
 SKIP_TAGS = {"script", "style", "noscript", "svg", "template", "iframe", "button", "select"}
 SKIP_CLASSES = {"toc", "loading", "sr-only", "eyebrow"}

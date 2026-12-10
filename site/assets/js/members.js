@@ -123,6 +123,7 @@
       '<section class="m-sec" id="observe"><h2>Observe and Image</h2>' + (r.loaners && r.loaners.note ? "<p>" + esc(r.loaners.note) + "</p>" : "") +
       '<div class="cards">' +
       ' <a class="card m-card" href="equipment.html"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Browse club telescopes, binoculars and more by type, and reserve what you would like to borrow.</p></a>' +
+      ' <a class="card m-card" href="etiquette.html"><span class="k">Star parties</span><h3>Star party etiquette</h3><p class="muted">Guidelines for public and member star parties, including notes for each park we use.</p></a>' +
       permitCard(r.permit) +
       '</div></section>' +
       '<section class="m-sec" id="community"><h2>Community</h2><div class="cards">' +
