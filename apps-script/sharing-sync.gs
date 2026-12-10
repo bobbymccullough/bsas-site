@@ -147,6 +147,7 @@ function things_() {
     { key: "sheet:links", kind: "file", name: "Website: Links", id: SHARING.linksSheet, jobs: ["links"] },
     { key: "sheet:faq", kind: "file", name: "Website: FAQ", id: SHARING.faqSheet, jobs: ["faq"] },
     { key: "sheet:outreach", kind: "file", name: "Outreach requests", id: fileId_(s[SETTING_NAMES.outreachSheet]), jobs: ["outreach"] },
+    { key: "sheet:etiquette", kind: "file", name: "Website: Star party etiquette", id: fileId_(s["etiquette sheet"]), jobs: ["etiquette"] },
     { key: "folder:photos", kind: "folder", name: "Photo gallery folder", id: folderId_(s["photo folder"]) || SHARING.photoFolder, jobs: ["photos"] },
     { key: "sheet:photos", kind: "file", name: "Website: Photos", id: fileId_(s["photo sheet"]), jobs: ["photos"] }
   ];

@@ -15,7 +15,7 @@
  * The Members Sheet's tabs:
  *   Members   Email | Name | Role
  *             Role is left blank for members. Officers get one or more jobs, separated
- *             by commas: calendar, membership, loaners, permit, leadership, links, faq, photos, outreach.
+ *             by commas: calendar, membership, loaners, permit, leadership, links, faq, photos, outreach, etiquette.
  *             "admin" means every job. Jobs decide which cards the Site Admin page shows,
  *             and (with sharing-sync.gs) which Google files are shared with them.
  *   Settings  Setting | Value    (see SETTING_NAMES below)
@@ -41,7 +41,7 @@ var SIGNIN = {
   CLUB_NAME: "BSAS (Barnard-Seyfert Astronomical Society)"
 };
 
-var JOBS = ["calendar", "membership", "loaners", "permit", "leadership", "links", "faq", "photos", "outreach"];
+var JOBS = ["calendar", "membership", "loaners", "permit", "leadership", "links", "faq", "photos", "outreach", "etiquette"];
 
 var SETTING_NAMES = {
   permit: "permit file",           // Drive link (or ID) of the Natchez Trace permit
@@ -91,6 +91,9 @@ function doPost(e) {
         // Loaner equipment page and reservations (equipment.gs, if it's been added to this project).
         var equipment = typeof handleEquipment_ === "function" ? handleEquipment_(req) : null;
         if (equipment) return json_(equipment);
+        // Star party etiquette and guidelines page (etiquette.gs, if it's been added to this project).
+        var etiquette = typeof handleEtiquette_ === "function" ? handleEtiquette_(req) : null;
+        if (etiquette) return json_(etiquette);
         // Member profiles and the directory (profiles.gs, if it's been added to this project).
         var profiles = typeof handleProfiles_ === "function" ? handleProfiles_(req) : null;
         if (profiles) return json_(profiles);
@@ -287,7 +290,7 @@ function jobsFrom_(cell) {
   var words = String(cell || "").toLowerCase().split(/[\s,;\/+&]+/).filter(String);
   if (words.indexOf("admin") >= 0) return ["admin"].concat(JOBS);
   var aliases = { loaner: "loaners", loan: "loaners", loans: "loaners", members: "membership", member_list: "membership",
-                  events: "calendar", photo: "photos", officers: "leadership", board: "leadership", permits: "permit", link: "links", resources: "links", faqs: "faq", questions: "faq", talks: "outreach", talk: "outreach" };
+                  events: "calendar", photo: "photos", officers: "leadership", board: "leadership", permits: "permit", link: "links", resources: "links", faqs: "faq", questions: "faq", talks: "outreach", talk: "outreach", starparty: "etiquette", guidelines: "etiquette" };
   var out = [];
   words.forEach(function (w) { w = aliases[w] || w; if (JOBS.indexOf(w) >= 0 && out.indexOf(w) < 0) out.push(w); });
   return out;

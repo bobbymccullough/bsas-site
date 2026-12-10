@@ -109,6 +109,7 @@ file. Clear the job and the access is taken away again.
 | `faq` | FAQ page | Website: FAQ Sheet |
 | `photos` | Gallery and Photo of the month | Photo gallery folder and Website: Photos Sheet |
 | `outreach` | Event requests (star parties, talks) | Website: Outreach requests Sheet |
+| `etiquette` | Members-only star party guidelines page | Website: Star party etiquette Sheet |
 | `admin` | Everything above | The whole BSAS Website folder |
 
 Several jobs go in one cell with commas, for example `calendar, loaners`.
