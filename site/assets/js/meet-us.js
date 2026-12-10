@@ -19,7 +19,13 @@
       var now = B.now(), up = res.events.filter(function (e) { return e.end >= now && e.status !== "CANCELLED" && !e.membersOnly && e.source !== "MEMBER ONLY"; });
       m.className = ""; s.className = "";
       m.innerHTML = line(up.filter(function (e) { return e.kind === "meeting"; })[0]);
-      s.innerHTML = line(up.filter(function (e) { return B.isStarParty(e); })[0]);
+      // Soonest star party; if a BSAS one falls on the same day, the BSAS one wins.
+      var sp = up.filter(function (e) { return B.isStarParty(e); }), pick = sp[0];
+      if (pick && pick.source !== "BSAS") {
+        var club = sp.filter(function (e) { return e.source === "BSAS" && B.dayKey(e.start) === B.dayKey(pick.start); })[0];
+        if (club) pick = club;
+      }
+      s.innerHTML = line(pick);
     }, function () {
       m.className = s.className = ""; m.innerHTML = s.innerHTML = '<a href="events.html">See the events page</a>.';
     });
