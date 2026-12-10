@@ -126,9 +126,10 @@
       permitCard(r.permit) +
       '</div></section>' +
       '<section class="m-sec" id="community"><h2>Community</h2><div class="cards">' +
-      ' <a class="card m-card" href="directory.html"><span class="k">Meet</span><h3>Member directory</h3><p class="muted">Find fellow members: what they observe or photograph, and how to reach them if they\'ve chosen to share.</p></a>' +
-      ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add an astrophoto or a club event photo to the members\' gallery. It could be the next Photo of the month.</p></a>' +
       ' <a class="card m-card" href="profile.html"><span class="k">You</span><h3>My profile</h3><p class="muted">Add a photo, a short bio and links, and choose what other members can see. Or keep it private.</p></a>' +
+      ' <a class="card m-card" href="directory.html"><span class="k">Meet</span><h3>Member directory</h3><p class="muted">Find fellow members: what they observe or photograph, and how to reach them if they\'ve chosen to share.</p></a>' +
+      ' <a class="card m-card" href="https://groups.google.com/g/bsasnashville" target="_blank" rel="noopener"><span class="k">Discuss</span><h3>Members\' Google Group</h3><p class="muted">Join or read the member discussion group: ask questions, share observing reports and keep up with club news.</p></a>' +
+      ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add an astrophoto or a club event photo to the members\' gallery. It could be the next Photo of the month.</p></a>' +
       '</div></section>' +
       (admin ? '<section class="m-sec" id="admin"><h2>Admin</h2><div class="cards">' +
         ' <div class="card m-card" id="m-date"><span class="k">Preview</span><h3>Site date</h3><p class="muted">See the whole site as if it were another day, such as to look at past events. Only you see this, and only in this browser tab.</p>' +
