@@ -116,10 +116,21 @@
     });
   }
 
+  // For now, people with the full admin role see the Admin section first.
+  // To undo: set this to false (everyone then sees Admin last, as before).
+  var ADMIN_FIRST_FOR_ADMINS = true;
+
   function hub(r, pass) {
     var admin = (r.jobs && r.jobs.length > 0) || r.role === "admin";
+    var adminHtml = (admin ? '<section class="m-sec" id="admin"><h2>Admin</h2><div class="cards">' +
+        ' <div class="card m-card" id="m-date"><span class="k">Preview</span><h3>Site date</h3><p class="muted">See the whole site as if it were another day, such as to look at past events. Only you see this, and only in this browser tab.</p>' +
+        '<p><input type="date" id="m-date-in" value="' + esc(window.BSAS.dateOverride()) + '" aria-label="Site date"> <button class="btn btn-gold" id="m-date-go" type="button">Apply</button> <button class="btn btn-ghost" id="m-date-clr" type="button">Back to today</button></p></div>' +
+        ' <a class="card m-card" href="admin.html"><span class="k">Manage</span><h3>Site Admin</h3><p class="muted">Manage the website pages you look after: calendar, members, loaners, permit, leadership, links, FAQ and photos.</p></a>' +
+        '</div></section>' : "");
+    var adminFirst = ADMIN_FIRST_FOR_ADMINS && r.role === "admin";
     var html = '<div class="m-who"><span>Signed in as <b>' + esc(r.name || r.email) + '</b>' + (admin ? ' <span class="status go">Site Admin</span>' : "") + '</span>' +
       '<button class="btn btn-ghost" id="m-out" type="button">Sign out</button></div>' +
+      (adminFirst ? adminHtml : "") +
       '<section class="m-sec" id="observe"><h2>Observe and Image</h2>' + (r.loaners && r.loaners.note ? "<p>" + esc(r.loaners.note) + "</p>" : "") +
       '<div class="cards">' +
       ' <a class="card m-card" href="equipment.html"><span class="k">Borrow</span><h3>Loaner equipment</h3><p class="muted">Browse club telescopes, binoculars and more by type, and reserve what you would like to borrow.</p></a>' +
@@ -132,11 +143,7 @@
       ' <a class="card m-card" href="https://groups.google.com/g/bsasnashville" target="_blank" rel="noopener"><span class="k">Discuss</span><h3>BSAS Google Group</h3><p class="muted">Join or read the member discussion group: ask questions, share observing reports and keep up with club news.</p></a>' +
       ' <a class="card m-card" href="share-photo.html"><span class="k">Share</span><h3>Share a photo</h3><p class="muted">Add an astrophoto or a club event photo to the members\' gallery. It could be the next Photo of the month.</p></a>' +
       '</div></section>' +
-      (admin ? '<section class="m-sec" id="admin"><h2>Admin</h2><div class="cards">' +
-        ' <div class="card m-card" id="m-date"><span class="k">Preview</span><h3>Site date</h3><p class="muted">See the whole site as if it were another day, such as to look at past events. Only you see this, and only in this browser tab.</p>' +
-        '<p><input type="date" id="m-date-in" value="' + esc(window.BSAS.dateOverride()) + '" aria-label="Site date"> <button class="btn btn-gold" id="m-date-go" type="button">Apply</button> <button class="btn btn-ghost" id="m-date-clr" type="button">Back to today</button></p></div>' +
-        ' <a class="card m-card" href="admin.html"><span class="k">Manage</span><h3>Site Admin</h3><p class="muted">Manage the website pages you look after: calendar, members, loaners, permit, leadership, links, FAQ and photos.</p></a>' +
-        '</div></section>' : "");
+      (adminFirst ? "" : adminHtml);
     show(html);
     var dgo = document.getElementById("m-date-go");
     if (dgo) {
