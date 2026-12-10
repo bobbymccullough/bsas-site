@@ -408,6 +408,49 @@
       return r;
     }).catch(function () { return null; });
   };
+
+  /* ---------- Cloud forecast for an event (Open-Meteo, free, no key; CC BY 4.0) ----------
+     Shows total cloud and the low/mid/high layers for the event's start hour and the hours after.
+     Open-Meteo only forecasts about 16 days ahead; if anything fails the block simply stays hidden.
+     Only the event's rounded coordinates (about 1 km) are sent to Open-Meteo. */
+  function ccWord(c) { return c <= 10 ? "Clear" : c <= 30 ? "Mostly clear" : c <= 60 ? "Partly cloudy" : c <= 85 ? "Mostly cloudy" : "Overcast"; }
+  B.cloudForecast = function (ev) {
+    if (!ev || ev.membersOnly || !ev.location || ev.status === "CANCELLED" || !window.fetch) return Promise.resolve("");
+    var real = Date.now();
+    if (ev.end.getTime() < real || ev.start.getTime() > real + 15.5 * 864e5) return Promise.resolve("");
+    return Promise.race([B.geocode(ev), new Promise(function (r) { setTimeout(r, 5000, null); })]).then(function (ll) {
+      if (!ll) return "";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + ll[0].toFixed(2) + "&longitude=" + ll[1].toFixed(2) +
+        "&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high&forecast_days=16&timezone=GMT";
+      return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        var H = d.hourly, t0 = Math.floor(ev.start.getTime() / 36e5) * 36e5, rows = [];
+        for (var i = 0; i < H.time.length && rows.length < 6; i++) {
+          var t = Date.parse(H.time[i] + ":00Z");
+          if (t < t0 || H.cloud_cover[i] == null) continue;
+          if (rows.length && t >= Math.max(ev.end.getTime(), t0 + 3 * 36e5)) break;
+          rows.push({ t: new Date(t), c: H.cloud_cover[i], lo: H.cloud_cover_low[i], mi: H.cloud_cover_mid[i], hi: H.cloud_cover_high[i] });
+        }
+        if (!rows.length) return "";
+        var first = rows[0], best = rows.reduce(function (a, r) { return r.c < a.c ? r : a; }, first);
+        var hr = function (d) { return B.time(d).replace(/:00 /, " "); };
+        var line = ccWord(first.c) + ", " + first.c + "% clouds at " + hr(first.t) +
+          (rows.length > 1 && best !== first && best.c + 15 <= first.c ? ". Clearest around " + hr(best.t) + " (" + best.c + "%)" : "") + ".";
+        var strip = rows.map(function (r) {
+          return '<div class="cc-h" title="' + hr(r.t) + ": " + r.c + '% cloud"><span style="--cc:' + r.c + '"></span><em>' + hr(r.t).replace(/ (am|pm)/, "$1") + "</em></div>";
+        }).join("");
+        return '<div class="fc"><h4>Cloud forecast <span class="tag-sky">SKY</span></h4><p class="fc-line"><b>' + B.esc(line) + "</b></p>" +
+          '<div class="cc-strip" style="grid-template-columns:repeat(' + rows.length + ',1fr)">' + strip + "</div>" +
+          '<p class="small muted fc-layers">Low ' + first.lo + "% &middot; Mid " + first.mi + "% &middot; High " + first.hi + "% at " + hr(first.t) +
+          ' (darker is clearer)</p><p class="small muted fc-note">A general weather-model forecast for the event\'s location, not the Clear Sky Chart. It can change, so check the status before you go. Data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>.</p></div>';
+      });
+    }).catch(function () { return ""; });
+  };
+  // Fills every <div data-fc> inside root; stays empty (hidden) when no forecast is available.
+  B.fillForecast = function (root, ev) {
+    var els = (root || document).querySelectorAll("[data-fc]");
+    if (!els.length) return;
+    B.cloudForecast(ev).then(function (h) { for (var i = 0; i < els.length; i++) els[i].innerHTML = h; });
+  };
   B.mapEmbed = function (ev) {
     var ll = B.PLACES[B.placeName(ev)] || B.coordsIn(ev);
     if (!ll) {

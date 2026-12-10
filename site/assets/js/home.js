@@ -62,7 +62,7 @@
     html += '<div class="map-box">' + (map || '<div style="flex:1;display:grid;place-items:center;color:#8a92ad;padding:20px;text-align:center">' +
       (ev.membersOnly ? "Members get directions to the dark-sky site by email." : "Map appears here when the place is known.") + "</div>") +
       '<div class="map-cap">' + esc(B.placeName(ev) || "Location") + "</div></div>";
-    html += "</div>" + (why ? '<p class="mode-note">' + why + "</p>" : "") + "</div></section>";
+    html += "</div>" + (why ? '<p class="mode-note">' + why + "</p>" : "") + "</div></section>" + (asHero ? '<div class="wrap fc-wrap" data-fc></div>' : "");
     return html;
   }
 
@@ -278,6 +278,7 @@
         var sky = $("tonight");
         if (sky) { sky.classList.add("sky-wide"); heroSlot.parentNode.insertBefore(sky, heroSlot.nextSibling); }
       }
+      if (layout.swap && layout.feat) B.fillForecast(heroSlot, layout.feat);
       if (potm) applyPotm(potm); else potmReady.then(applyPotm);
       $("coming-src").textContent = res.note;
       $("coming-list").innerHTML = (layout.feat && !layout.swap ? renderEventHero(layout.feat, now, "") : "") + renderComingUp(res.events, layout.feat);
