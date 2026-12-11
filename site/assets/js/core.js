@@ -107,6 +107,10 @@
     });
     desc = desc.replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li)>/gi, "\n").replace(/<[^>]+>/g, "")
       .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    // A status word (ON: / WEATHER CHECK: / CANCELLED: ) typed at the very start of the description counts like one in the title
+    var dm = desc.match(STATUS_RE);
+    if (dm && !status) { status = normStatus(dm[1]); }
+    if (dm) desc = desc.replace(STATUS_RE, "");
     var fromNSN = /\bfrom nsn\b|\bnsn event\b|nightsky\.jpl\.nasa\.gov/i.test(desc);
     // A "NON-BSAS" label typed into an event is for the website only: hide it
 
