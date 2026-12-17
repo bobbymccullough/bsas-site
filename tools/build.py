@@ -12,7 +12,7 @@ ROBOTS = "noindex, nofollow" if TEST_SITE else "index, follow"
 STAMP = " · Test site" if TEST_SITE else ""
 
 NAV = [("events.html","Events"),"SKY",("gallery.html","Gallery"),("about.html","About"),"RESOURCES","INVOLVED",
-       ("members.html","Members"),("contact.html","Contact")]
+       "MEMBERS",("contact.html","Contact")]
 # "The Sky" menu item opens a small chooser with these three pages.
 SKY_MENU = [("index.html#tonight","Tonight's sky","What's up from Nashville tonight"),
             ("sky.html","Sky this month","Moon phases, planets, meteor showers and more"),
@@ -23,6 +23,34 @@ RESOURCES_MENU = [("faq.html","FAQ","Answers for new visitors and beginners"),
 INVOLVED_MENU = [("volunteer.html","Volunteer","Offer your time and skills to the club"),
                  ("outreach.html","Request an event","Ask BSAS to bring a telescope or a speaker to your group"),
                  ("meet-us.html","Meet us","Meetings, star parties, and a place to send feedback")]
+
+# "Members" is a split item: the word goes to the members page, the arrow opens this list so people can skip it.
+# Entries marked "admin" are only shown (by core.js) to signed-in people with a site job; "ext" opens in a new tab.
+MEMBERS_MENU = [("Observe and Image",None,None,None),
+                ("equipment.html","Loaner equipment","Browse and reserve club gear",""),
+                ("etiquette.html","Star party etiquette","Guidelines for star parties",""),
+                ("members.html#permit","Natchez Trace permit","Download this year's permit",""),
+                ("Community",None,None,None),
+                ("profile.html","My profile","Photo, bio and what others see",""),
+                ("directory.html","Member directory","Find fellow members",""),
+                ("share-photo.html","Share a photo","Add to the members' gallery",""),
+                ("https://groups.google.com/g/bsasnashville","BSAS Google Group","Member discussion","ext"),
+                ("Admin",None,None,"admin"),
+                ("admin.html","Site Admin","Manage the site's pages and content","admin")]
+
+def members_drop(active):
+    items = ""
+    for h,t,d,f in MEMBERS_MENU:
+        if t is None:
+            items += f'<div class="drop-head"{" data-admin-only" if f=="admin" else ""}>{h}</div>'
+        else:
+            ext = ' target="_blank" rel="noopener"' if f=="ext" else ""
+            adm = " data-admin-only" if f=="admin" else ""
+            cur = ' aria-current="page"' if h==active else ""
+            items += f'<a href="{h}"{ext}{adm}{cur}><b>{t}</b><span>{d}</span></a>'
+    cur = ' class="current"' if active=="members.html" else ""
+    return (f'<details class="nav-drop nav-members"><summary{cur}><a href="members.html"{" aria-current=\"page\"" if active=="members.html" else ""}>Members</a></summary>'
+            f'<div class="drop-panel">{items}</div></details>')
 
 def drop_menu(label, menu, active):
     cur = any(h==active for h,_,_ in menu)
@@ -35,7 +63,7 @@ DROPS = {"SKY":("The Sky",SKY_MENU),"RESOURCES":("Resources",RESOURCES_MENU),"IN
 LOGO = '<img class="logo-img" src="assets/img/bsas-logo.webp" width="48" height="48" alt="">'
 
 def head(title, active, desc="Barnard-Seyfert Astronomical Society: Nashville's amateur astronomy club since 1928. Free public star parties, monthly meetings, and help with your first telescope."):
-    links = "".join(drop_menu(*DROPS[n][:1],DROPS[n][1],active) if n in DROPS else f'<a href="{n[0]}"{" aria-current=\"page\"" if n[0]==active else ""}>{n[1]}</a>' for n in NAV)
+    links = "".join(members_drop(active) if n=="MEMBERS" else drop_menu(*DROPS[n][:1],DROPS[n][1],active) if n in DROPS else f'<a href="{n[0]}"{" aria-current=\"page\"" if n[0]==active else ""}>{n[1]}</a>' for n in NAV)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>

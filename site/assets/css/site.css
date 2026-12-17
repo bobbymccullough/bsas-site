@@ -560,3 +560,12 @@ html.search-open{overflow:hidden}
 .gsec code{background:#0b0d18;padding:1px 5px;border-radius:4px;font-size:.92em}
 .gsec ol,.gsec ul{line-height:1.55}
 @media (max-width:700px){.gtable{display:block;overflow-x:auto}}
+
+/* Members split menu: the word is a link, the arrow opens the list */
+.nav-members summary a{color:inherit;text-decoration:none}
+.nav-members summary{gap:8px}
+[data-admin-only]{display:none!important}
+body.is-site-admin [data-admin-only]{display:revert!important}
+body.is-site-admin a[data-admin-only]{display:block!important}
+.drop-head{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);padding:8px 12px 2px}
+.nav-members summary::after{flex:none}
