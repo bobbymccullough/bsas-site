@@ -477,6 +477,11 @@
       var open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    // Members menu: show the admin entries only to signed-in people with a site job
+    try {
+      var mp = JSON.parse(localStorage.getItem("bsas.memberPass") || "null");
+      if (mp && mp.expires > Date.now() && (mp.role === "admin" || (mp.jobs && mp.jobs.length))) document.body.classList.add("is-site-admin");
+    } catch (e) {}
     // "The Sky" chooser: close it on a click elsewhere, on Escape, or once a choice is made
     document.querySelectorAll(".nav-drop").forEach(function (dd) {
       document.addEventListener("click", function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
