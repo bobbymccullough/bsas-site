@@ -40,6 +40,9 @@ function run(url2body) {
     return { getResponseCode: () => 200, getContentText: () => b };
   };
   const ctx = { Utilities, Logger: { log() {} }, console, UrlFetchApp: { fetch } };
+  // Freeze "now" at 8 Dec 2026 so the fixtures' dates stay in the future whenever the tests run.
+  const RealDate = Date, FIXED = new RealDate("2026-12-08T15:00:00Z").getTime();
+  ctx.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(FIXED); } static now() { return FIXED; } };
   vm.createContext(ctx); vm.runInContext(code, ctx); return ctx;
 }
 const ctx = run();
